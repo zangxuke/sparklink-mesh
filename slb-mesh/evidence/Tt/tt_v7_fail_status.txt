@@ -1,0 +1,8 @@
+node=Tt role=tnode profile=tnode0
+link=DEGRADED active_g=None bssid=None rssi=None ema=-57.0
+radio_ready=True reason=ready private_ioctl=True
+vendor_integrity=True reason=ready
+dataplane=RECOVERING peer=G1 failures=0 rtt_ms=15.672 recovery=FAST_FAILOVER last_recovery=FAST_FAILOVER recovery_count=1
+usb_power_guard=True
+udp=RUNNING rx=0 tx=0 drop=0 target=None
+last_switch=G2->G1 success=False trigger_to_connected_ms=None reason=completion_driven_fullscan

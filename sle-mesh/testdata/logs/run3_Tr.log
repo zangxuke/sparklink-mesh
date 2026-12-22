@@ -1,0 +1,479 @@
+2.876	APP|[SYS INFO] mem: used:104456, free:261980; log: drop/all[0/2], at_recv 0.
+5.979	[Disconnected]
+5.982	addr:01:**:**:**:05:64, conn_id:00
+5.990	[sle uart server] connect state changed conn_id:0x00, conn_state:0x2, pair_state:0x1, disc_reason:0x7
+5.996	[sle uart server] addr:01:**:**:**:05:a13898
+5.998	[sle uart server] disconnected, re-start announce
+6.004	[ACore] sle start announce in, adv_id:1
+6.007	[ACore] sle adv cbk in, event:0 status:0
+6.010	[ACore] sle adv cbk in, event:1 status:0
+6.015	[ACore] sle adv cbk in, event:2 status:0
+6.018	[ACore] sle adv cbk in, event:3 status:0
+6.022	[sle uart server] announce enable cbk id:01, status:0
+6.084	[Connected]
+6.087	addr:01:**:**:**:05:64, conn_id:00
+6.090	[ACore] sle adv cbk in, event:7 status:0
+6.101	[sle uart server] connect state changed conn_id:0x00, conn_state:0x1, pair_state:0x1, disc_reason:0x0
+6.103	[sle uart server] addr:01:**:**:**:05:a13898
+6.107	[sle uart server] connected, conn_id=0x00
+6.111	[sle uart server] announce terminal cbk id:01
+6.503	[sle uart server] ssaps_mtu_changed_cbk server_id:0, conn_id:0, mtu_size:fb, status:0
+12.563	[sle uart server] recv 5 bytes from client: PD047
+12.629	PD047
+12.713	[sle uart server] recv 5 bytes from client: PD048
+12.769	PD048
+12.877	APP|[SYS INFO] mem: used:104600, free:261836; log: drop/all[0/3], at_recv 0.
+12.913	[sle uart server] recv 5 bytes from client: PD049
+12.970	PD049
+13.164	[sle uart server] recv 5 bytes from client: PD050
+13.217	PD050
+13.326	[sle uart server] recv 5 bytes from client: PD051
+13.386	PD051
+13.513	[sle uart server] recv 5 bytes from client: PD052
+13.571	PD052
+13.713	[sle uart server] recv 5 bytes from client: PD053
+13.773	PD053
+13.913	[sle uart server] recv 5 bytes from client: PD054
+13.975	PD054
+14.113	[sle uart server] recv 5 bytes from client: PD055
+14.177	PD055
+14.325	[sle uart server] recv 5 bytes from client: PD056
+14.378	PD056
+14.513	[sle uart server] recv 5 bytes from client: PD057
+14.578	PD057
+14.713	[sle uart server] recv 5 bytes from client: PD058
+14.778	PD058
+14.913	[sle uart server] recv 5 bytes from client: PD059
+14.965	PD059
+15.113	[sle uart server] recv 5 bytes from client: PD060
+15.165	PD060
+15.325	[sle uart server] recv 5 bytes from client: PD061
+15.380	PD061
+15.525	[sle uart server] recv 5 bytes from client: PD062
+15.579	PD062
+15.726	[sle uart server] recv 5 bytes from client: PD063
+15.779	PD063
+15.926	[sle uart server] recv 5 bytes from client: PD064
+15.981	PD064
+16.126	[sle uart server] recv 5 bytes from client: PD065
+16.181	PD065
+16.326	[sle uart server] recv 5 bytes from client: PD066
+16.384	PD066
+16.525	[sle uart server] recv 5 bytes from client: PD067
+16.586	PD067
+16.726	[sle uart server] recv 5 bytes from client: PD068
+16.786	PD068
+16.926	[sle uart server] recv 5 bytes from client: PD069
+16.986	PD069
+17.138	[sle uart server] recv 5 bytes from client: PD070
+17.202	PD070
+17.325	[sle uart server] recv 5 bytes from client: PD071
+17.389	PD071
+17.526	[sle uart server] recv 5 bytes from client: PD072
+17.590	PD072
+17.725	[sle uart server] recv 5 bytes from client: PD073
+17.777	PD073
+17.938	[sle uart server] recv 5 bytes from client: PD074
+17.993	PD074
+18.163	[sle uart server] recv 5 bytes from client: PD075
+18.224	PD075
+18.338	[sle uart server] recv 5 bytes from client: PD076
+18.394	PD076
+18.538	[sle uart server] recv 5 bytes from client: PD077
+18.596	PD077
+18.751	[sle uart server] recv 5 bytes from client: PD078
+18.814	PD078
+18.951	[sle uart server] recv 5 bytes from client: PD079
+19.013	PD079
+19.151	[sle uart server] recv 5 bytes from client: PD080
+19.215	PD080
+19.338	[sle uart server] recv 5 bytes from client: PD081
+19.403	PD081
+19.538	[sle uart server] recv 5 bytes from client: PD082
+19.605	PD082
+19.738	[sle uart server] recv 5 bytes from client: PD083
+19.803	PD083
+19.938	[sle uart server] recv 5 bytes from client: PD084
+19.989	PD084
+20.138	[sle uart server] recv 5 bytes from client: PD085
+20.191	PD085
+20.338	[sle uart server] recv 5 bytes from client: PD086
+20.395	PD086
+20.713	[sle uart server] recv 5 bytes from client: PD087
+20.769	PD087
+20.776	[sle uart server] recv 5 bytes from client: PD088
+20.830	PD088
+20.950	[sle uart server] recv 5 bytes from client: PD089
+21.016	PD089
+21.275	[sle uart server] recv 5 bytes from client: PD090
+21.338	PD090[sle uart server] recv 5 bytes from client: PD091
+21.389	PD091
+21.563	[sle uart server] recv 5 bytes from client: PD092
+21.623	PD092
+21.738	[sle uart server] recv 5 bytes from client: PD093
+21.794	PD093
+21.951	[sle uart server] recv 5 bytes from client: PD094
+22.010	PD094
+22.163	[sle uart server] recv 5 bytes from client: PD095
+22.224	PD095
+22.376	[sle uart server] recv 5 bytes from client: PD096
+22.439	PD096
+22.550	[sle uart server] recv 5 bytes from client: PD097
+22.608	PD097
+22.750	[sle uart server] recv 5 bytes from client: PD098
+22.807	PD098
+22.876	APP|[SYS INFO] mem: used:104500, free:261936; log: drop/all[0/3], at_recv 0.
+22.963	[sle uart server] recv 5 bytes from client: PD099
+23.025	PD099
+23.163	[sle uart server] recv 5 bytes from client: PD100
+23.228	PD100
+23.350	[sle uart server] recv 5 bytes from client: PD101
+23.414	PD101
+23.551	[sle uart server] recv 5 bytes from client: PD102
+23.614	PD102
+23.788	[sle uart server] recv 5 bytes from client: PD103
+23.847	PD103
+23.950	[sle uart server] recv 5 bytes from client: PD104
+24.017	PD104
+24.275	[sle uart server] recv 5 bytes from client: PD105
+24.327	PD105
+24.525	[sle uart server] recv 5 bytes from client: PD106
+24.592	PD106
+24.726	[sle uart server] recv 5 bytes from client: PD107
+24.779	PD107
+24.901	[sle uart server] recv 5 bytes from client: PD108
+24.966	PD108
+25.026	[sle uart server] recv 5 bytes from client: PD109
+25.090	PD109
+25.163	[sle uart server] recv 5 bytes from client: PD110
+25.228	PD110
+25.363	[sle uart server] recv 5 bytes from client: PD111
+25.428	PD111
+25.575	[sle uart server] recv 5 bytes from client: PD112
+25.629	PD112
+25.763	[sle uart server] recv 5 bytes from client: PD113
+25.814	PD113
+25.976	[sle uart server] recv 5 bytes from client: PD114
+26.032	PD114
+26.201	[sle uart server] recv 5 bytes from client: PD115
+26.264	PD115
+26.401	[sle uart server] recv 5 bytes from client: PD116
+26.466	PD116
+26.563	[sle uart server] recv 5 bytes from client: PD117
+26.622	PD117
+26.788	[sle uart server] recv 5 bytes from client: PD118
+26.840	PD118
+26.963	[sle uart server] recv 5 bytes from client: PD119
+27.027	PD119
+27.225	[sle uart server] recv 5 bytes from client: PD120
+27.291	PD120
+27.363	[sle uart server] recv 5 bytes from client: PD121
+27.428	PD121
+27.588	[sle uart server] recv 5 bytes from client: PD122
+27.642	PD122
+27.800	[sle uart server] recv 5 bytes from client: PD123
+27.859	PD123
+28.001	[sle uart server] recv 5 bytes from client: PD124
+28.059	PD124
+28.175	[sle uart server] recv 5 bytes from client: PD125
+28.230	PD125
+28.363	[sle uart server] recv 5 bytes from client: PD126
+28.429	PD126
+28.563	[sle uart server] recv 5 bytes from client: PD127
+28.614	PD127
+28.763	[sle uart server] recv 5 bytes from client: PD128
+28.815	PD128
+28.988	[sle uart server] recv 5 bytes from client: PD129
+29.048	PD129
+29.188	[sle uart server] recv 5 bytes from client: PD130
+29.247	PD130
+29.388	[sle uart server] recv 5 bytes from client: PD131
+29.450	PD131
+29.600	[sle uart server] recv 5 bytes from client: PD132
+29.666	PD132
+29.800	[sle uart server] recv 5 bytes from client: PD133
+29.866	PD133
+30.000	[sle uart server] recv 5 bytes from client: PD134
+30.052	PD134
+30.176	[sle uart server] recv 5 bytes from client: PD135
+30.238	PD135
+30.400	[sle uart server] recv 5 bytes from client: PD136
+30.455	PD136
+30.613	[sle uart server] recv 5 bytes from client: PD137
+30.671	PD137
+30.813	[sle uart server] recv 5 bytes from client: PD138
+30.869	PD138
+30.988	[sle uart server] recv 5 bytes from client: PD139
+31.040	PD139
+31.188	[sle uart server] recv 5 bytes from client: PD140
+31.241	PD140
+31.401	[sle uart server] recv 5 bytes from client: PD141
+31.457	PD141
+31.625	[sle uart server] recv 5 bytes from client: PD142
+31.688	PD142
+31.776	[sle uart server] recv 5 bytes from client: PD143
+31.828	PD143
+31.976	[sle uart server] recv 5 bytes from client: PD144
+32.028	PD144
+32.201	[sle uart server] recv 5 bytes from client: PD145
+32.261	PD145
+32.388	[sle uart server] recv 5 bytes from client: PD146
+32.447	PD146
+32.588	[sle uart server] recv 5 bytes from client: PD147
+32.648	PD147
+32.788	[sle uart server] recv 5 bytes from client: PD148
+32.848	PD148
+32.877	APP|[SYS INFO] mem: used:104548, free:261888; log: drop/all[0/3], at_recv 0.
+32.988	[sle uart server] recv 5 bytes from client: PD149
+33.049	PD149
+33.188	[sle uart server] recv 5 bytes from client: PD150
+33.251	PD150
+33.425	[sle uart server] recv 5 bytes from client: PD151
+33.483	PD151
+33.588	[sle uart server] recv 5 bytes from client: PD152
+33.639	PD152
+33.800	[sle uart server] recv 5 bytes from client: PD153
+33.854	PD153
+33.988	[sle uart server] recv 5 bytes from client: PD154
+34.053	PD154
+34.213	[sle uart server] recv 5 bytes from client: PD155
+34.273	PD155
+34.388	[sle uart server] recv 5 bytes from client: PD156
+34.442	PD156
+34.588	[sle uart server] recv 5 bytes from client: PD157
+34.642	PD157
+34.788	[sle uart server] recv 5 bytes from client: PD158
+34.844	PD158
+35.013	[sle uart server] recv 5 bytes from client: PD159
+35.078	PD159
+35.225	[sle uart server] recv 5 bytes from client: PD160
+35.281	PD160
+35.425	[sle uart server] recv 5 bytes from client: PD161
+35.480	PD161
+35.600	[sle uart server] recv 5 bytes from client: PD162
+35.666	PD162
+35.800	[sle uart server] recv 5 bytes from client: PD163
+35.851	PD163
+36.013	[sle uart server] recv 5 bytes from client: PD164
+36.068	PD164
+36.237	[sle uart server] recv 5 bytes from client: PD165
+36.302	PD165
+36.413	[sle uart server] recv 5 bytes from client: PD166
+36.474	PD166
+36.613	[sle uart server] recv 5 bytes from client: PD167
+36.674	PD167
+36.800	[sle uart server] recv 5 bytes from client: PD168
+36.860	PD168
+37.000	[sle uart server] recv 5 bytes from client: PD169
+37.061	PD169
+37.200	[sle uart server] recv 5 bytes from client: PD170
+37.263	PD170
+37.400	[sle uart server] recv 5 bytes from client: PD171
+37.464	PD171
+37.600	[sle uart server] recv 5 bytes from client: PD172
+37.666	PD172
+37.813	[sle uart server] recv 5 bytes from client: PD173
+37.869	PD173
+38.038	[sle uart server] recv 5 bytes from client: PD174
+38.102	PD174
+38.213	[sle uart server] recv 5 bytes from client: PD175
+38.273	PD175
+38.413	[sle uart server] recv 5 bytes from client: PD176
+38.473	PD176
+38.613	[sle uart server] recv 5 bytes from client: PD177
+38.672	PD177
+38.825	[sle uart server] recv 5 bytes from client: PD178
+38.887	PD178
+39.050	[sle uart server] recv 5 bytes from client: PD179
+39.103	PD179
+39.250	[sle uart server] recv 5 bytes from client: PD180
+39.304	PD180
+39.425	[sle uart server] recv 5 bytes from client: PD181
+39.490	PD181
+39.612	[sle uart server] recv 5 bytes from client: PD182
+39.673	PD182
+39.837	[sle uart server] recv 5 bytes from client: PD183
+39.890	PD183
+40.013	[sle uart server] recv 5 bytes from client: PD184
+40.073	PD184
+40.213	[sle uart server] recv 5 bytes from client: PD185
+40.273	PD185
+40.413	[sle uart server] recv 5 bytes from client: PD186
+40.473	PD186
+40.613	[sle uart server] recv 5 bytes from client: PD187
+40.675	PD187
+40.825	[sle uart server] recv 5 bytes from client: PD188
+40.878	PD188
+41.025	[sle uart server] recv 5 bytes from client: PD189
+41.079	PD189
+41.225	[sle uart server] recv 5 bytes from client: PD190
+41.283	PD190
+41.413	[sle uart server] recv 5 bytes from client: PD191
+41.469	PD191
+41.637	[sle uart server] recv 5 bytes from client: PD192
+41.702	PD192
+41.812	[sle uart server] recv 5 bytes from client: PD193
+41.874	PD193
+42.013	[sle uart server] recv 5 bytes from client: PD194
+42.073	PD194
+42.238	[sle uart server] recv 5 bytes from client: PD195
+42.291	PD195
+42.425	[sle uart server] recv 5 bytes from client: PD196
+42.479	PD196
+42.650	[sle uart server] recv 5 bytes from client: PD197
+42.710	PD197
+42.825	[sle uart server] recv 5 bytes from client: PD198
+42.877	PD198APP|[SYS INFO] mem: used:104528, free:261908; log: drop/all[0/3], at_recv 0.
+43.025	[sle uart server] recv 5 bytes from client: PD199
+43.083	PD199
+43.225	[sle uart server] recv 5 bytes from client: PD200
+43.284	PD200
+43.438	[sle uart server] recv 5 bytes from client: PD201
+43.501	PD201
+43.637	[sle uart server] recv 5 bytes from client: PD202
+43.702	PD202
+43.838	[sle uart server] recv 5 bytes from client: PD203
+43.902	PD203
+44.038	[sle uart server] recv 5 bytes from client: PD204
+44.102	PD204
+44.225	[sle uart server] recv 5 bytes from client: PD205
+44.291	PD205
+44.425	[sle uart server] recv 5 bytes from client: PD206
+44.480	PD206
+44.650	[sle uart server] recv 5 bytes from client: PD207
+44.709	PD207
+44.837	[sle uart server] recv 5 bytes from client: PD208
+44.895	PD208
+45.050	[sle uart server] recv 5 bytes from client: PD209
+45.111	PD209
+45.238	[sle uart server] recv 5 bytes from client: PD210
+45.299	PD210
+45.463	[sle uart server] recv 5 bytes from client: PD211
+45.516	PD211
+45.662	[sle uart server] recv 5 bytes from client: PD212
+45.718	PD212
+45.850	[sle uart server] recv 5 bytes from client: PD213
+45.902	PD213
+46.037	[sle uart server] recv 5 bytes from client: PD214
+46.103	PD214
+46.251	[sle uart server] recv 5 bytes from client: PD215
+46.304	PD215
+46.437	[sle uart server] recv 5 bytes from client: PD216
+46.490	PD216
+46.663	[sle uart server] recv 5 bytes from client: PD217
+46.721	PD217
+46.850	[sle uart server] recv 5 bytes from client: PD218
+46.906	PD218
+47.038	[sle uart server] recv 5 bytes from client: PD219
+47.092	PD219
+47.237	[sle uart server] recv 5 bytes from client: PD220
+47.293	PD220
+47.463	[sle uart server] recv 5 bytes from client: PD221
+47.527	PD221
+47.637	[sle uart server] recv 5 bytes from client: PD222
+47.698	PD222
+47.862	[sle uart server] recv 5 bytes from client: PD223
+47.917	PD223
+48.050	[sle uart server] recv 5 bytes from client: PD224
+48.101	PD224
+48.262	[sle uart server] recv 5 bytes from client: PD225
+48.317	PD225
+48.450	[sle uart server] recv 5 bytes from client: PD226
+48.503	PD226
+48.650	[sle uart server] recv 5 bytes from client: PD227
+48.703	PD227
+48.850	[sle uart server] recv 5 bytes from client: PD228
+48.904	PD228
+49.062	[sle uart server] recv 5 bytes from client: PD229
+49.124	PD229
+49.250	[sle uart server] recv 5 bytes from client: PD230
+49.310	PD230
+49.450	[sle uart server] recv 5 bytes from client: PD231
+49.511	PD231
+49.650	[sle uart server] recv 5 bytes from client: PD232
+49.711	PD232
+49.850	[sle uart server] recv 5 bytes from client: PD233
+49.912	PD233
+50.050	[sle uart server] recv 5 bytes from client: PD234
+50.113	PD234
+50.275	[sle uart server] recv 5 bytes from client: PD235
+50.329	PD235
+50.450	[sle uart server] recv 5 bytes from client: PD236
+50.513	PD236
+50.662	[sle uart server] recv 5 bytes from client: PD237
+50.727	PD237
+50.850	[sle uart server] recv 5 bytes from client: PD238
+50.913	PD238
+51.062	[sle uart server] recv 5 bytes from client: PD239
+51.114	PD239
+51.262	[sle uart server] recv 5 bytes from client: PD240
+51.318	PD240
+51.463	[sle uart server] recv 5 bytes from client: PD241
+51.521	PD241
+51.663	[sle uart server] recv 5 bytes from client: PD242
+51.720	PD242
+51.875	[sle uart server] recv 5 bytes from client: PD243
+51.940	PD243
+52.100	[sle uart server] recv 5 bytes from client: PD244
+52.156	PD244
+52.275	[sle uart server] recv 5 bytes from client: PD245
+52.338	PD245
+52.475	[sle uart server] recv 5 bytes from client: PD246
+52.538	PD246
+52.662	[sle uart server] recv 5 bytes from client: PD247
+52.725	PD247
+52.863	[sle uart server] recv 5 bytes from client: PD248
+52.877	PD248APP|[SYS INFO] mem: used:104528, free:261908; log: drop/all[0/3], at_recv 0.
+53.062	[sle uart server] recv 5 bytes from client: PD249
+53.127	PD249
+53.263	[sle uart server] recv 5 bytes from client: PD250
+53.328	PD250
+53.463	[sle uart server] recv 5 bytes from client: PD251
+53.529	PD251
+53.675	[sle uart server] recv 5 bytes from client: PD252
+53.730	PD252
+53.900	[sle uart server] recv 5 bytes from client: PD253
+53.961	PD253
+54.100	[sle uart server] recv 5 bytes from client: PD254
+54.162	PD254
+54.275	[sle uart server] recv 5 bytes from client: PD255
+54.332	PD255
+54.462	[sle uart server] recv 5 bytes from client: PD256
+54.519	PD256
+54.687	[sle uart server] recv 5 bytes from client: PD257
+54.750	PD257
+54.913	[sle uart server] recv 5 bytes from client: PD258
+54.967	PD258
+55.088	[sle uart server] recv 5 bytes from client: PD259
+55.152	PD259
+55.337	[sle uart server] recv 5 bytes from client: PD260
+55.400	PD260
+55.487	[sle uart server] recv 5 bytes from client: PD261
+55.539	PD261
+55.700	[sle uart server] recv 5 bytes from client: PD262
+55.758	PD262
+55.876	[sle uart server] recv 5 bytes from client: PD263
+55.928	PD263
+56.075	[sle uart server] recv 5 bytes from client: PD264
+56.130	PD264
+56.275	[sle uart server] recv 5 bytes from client: PD265
+56.330	PD265
+56.475	[sle uart server] recv 5 bytes from client: PD266
+56.532	PD266
+56.675	[sle uart server] recv 5 bytes from client: PD267
+56.732	PD267
+56.875	[sle uart server] recv 5 bytes from client: PD268
+56.934	PD268
+57.087	[sle uart server] recv 5 bytes from client: PD269
+57.149	PD269
+57.300	[sle uart server] recv 5 bytes from client: PD270
+57.351	PD270
+57.475	[sle uart server] recv 5 bytes from client: PD271
+57.535	PD271
+57.687	[sle uart server] recv 5 bytes from client: PD272
+57.739	PD272
+57.925	[sle uart server] recv 5 bytes from client: PD273
+57.987	PD273
+58.112	[sle uart server] recv 5 bytes from client: PD274
+58.172	PD274
+58.312	[sle uart server] recv 5 bytes from client: PD275

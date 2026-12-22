@@ -1,0 +1,3 @@
+vap0      cfg:[SUCC]vap_role[1], vap_state[4], user_num[0]
+user_idx mac_addr
+

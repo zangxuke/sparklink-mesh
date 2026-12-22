@@ -1,0 +1,47 @@
++++ readlink -f /data/load_gt_unified.sh
+++ dirname /data/load_gt_unified.sh
++ SCRIPT_PATH=/data
++ FILES_LIST='cfg_hi5601_hi1161_asic.ini gt_asic_cfg gle_cfg wifi_cfg bfgx_and_wifi_cfg bfgx_cfg gt_gf61.ko         GT_RAM.bin plat_gf61.ko dsp0_data_image.bin dsp0_code_image.bin dsp1_data_image.bin dsp1_code_image.bin oam_hisi          load_gt.sh uspd '
++ gnode0_cfg=' 88:66:55:44:11:00     192.168.1.213   1875      80        1       2        gnode_070      1          1              2         0'
++ gnode1_cfg=' 88:66:55:44:22:00     192.168.1.214   375       20        1       2        gnode_071      1          1              2         0'
++ gnode2_cfg=' 88:66:55:44:33:00     192.168.1.215   2563      20        1       2        gnode_072      1          1              2         0'
++ tnode0_cfg=' d4:a1:48:68:8f:00     192.168.1.100   2813      20        1'
++ tnode1_cfg=' d4:a1:48:68:8f:01     192.168.1.101   2813      20        1'
++ tnode2_cfg=' d4:a1:48:68:8f:02     192.168.1.102   2813      20        1'
++ tnode3_cfg=' d4:a1:48:68:8f:03     192.168.1.103   2813      20        1'
++ tnode4_cfg=' d4:a1:48:68:8f:04     192.168.1.104   2813      20        1'
++ tnode5_cfg=' d4:a1:48:68:8f:05     192.168.1.105   2813      20        1'
++ tnode6_cfg=' d4:a1:48:68:8f:06     192.168.1.106   2813      20        1'
++ tnode7_cfg=' d4:a1:48:68:8f:07     192.168.1.107   2813      20        1'
++ tnode8_cfg=' d4:a1:48:68:8f:08     192.168.1.108   2813      20        1'
++ tnode9_cfg=' d4:a1:48:68:8f:09     192.168.1.109   2813      20        1'
++ tnode10_cfg='d4:a1:48:68:8f:0a     192.168.1.110   2813      20        1'
++ tnode11_cfg='d4:a1:48:68:8f:0b     192.168.1.111   2813      20        1'
++ tnode12_cfg='d4:a1:48:68:8f:0c     192.168.1.112   2813      20        1'
++ tnode13_cfg='d4:a1:48:68:8f:0d     192.168.1.113   2813      20        1'
++ tnode14_cfg='d4:a1:48:68:8f:0e     192.168.1.114   2813      20        1'
++ tnode15_cfg='d4:a1:48:68:8f:0f      192.168.1.115   2813      20        1'
++ tnode16_cfg='d4:a1:48:68:8f:10      192.168.1.116   2813      20        1'
++ tnode17_cfg='d4:a1:48:68:8f:11      192.168.1.117   2813      20        1'
++ cd /data
++ main tnode3 usb
++ local usb_wait=0
++ lsusb
++ grep -q 12d1:1443
+++ eval echo '$tnode3_cfg'
++++ echo d4:a1:48:68:8f:03 192.168.1.103 2813 20 1
++ cfg='d4:a1:48:68:8f:03 192.168.1.103 2813 20 1'
++ [[ d4:a1:48:68:8f:03 192.168.1.103 2813 20 1 == '' ]]
++ ko_load
++ echo 'bustype : usb'
+bustype : usb
++ lsmod
++ grep -q '^ksecurec'
++ lsmod
++ grep -q '^plat_gf61'
++ insmod /data/plat_gf61.ko
+insmod: ERROR: could not insert module /data/plat_gf61.ko: Invalid parameters
++ return 1
++ echo 'load KOs failed'
+load KOs failed
++ exit 1

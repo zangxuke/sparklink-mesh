@@ -1,0 +1,370 @@
+0.030	>>> 0SYN000
+0.035	
+0.037	 sle_uart_client_read_int_handler: 0
+0.040	[G] write handle:17 conn:0 len:6
+0.088	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+1.231	>>> 0SYN001
+1.235	
+1.238	 sle_uart_client_read_int_handler: 0
+1.240	[G] write handle:17 conn:0 len:6
+1.263	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+2.432	>>> 0SYN002
+2.436	
+2.439	 sle_uart_client_read_int_handler: 0
+2.441	[G] write handle:17 conn:0 len:6
+2.463	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+3.632	>>> 0SYN003
+3.637	
+3.639	 sle_uart_client_read_int_handler: 0
+3.647	[G] write handle:17 conn:0 len:6
+3.663	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+3.907	APP|[SYS INFO] mem: used:95848, free:270364; log: drop/all[0/1], at_recv 0.
+4.814	xo update temp:3,diff:0,xo:0x3083c
+4.833	>>> 0SYN004
+4.837	
+4.840	 sle_uart_client_read_int_handler: 0
+4.842	[G] write handle:17 conn:0 len:6
+4.863	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+6.033	>>> 0SYN005
+6.037	
+6.040	 sle_uart_client_read_int_handler: 0
+6.042	[G] write handle:17 conn:0 len:6
+6.075	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+6.814	xo update temp:4,diff:0,xo:0x3083c
+7.234	>>> 0SYN006
+7.239	
+7.242	 sle_uart_client_read_int_handler: 0
+7.243	[G] write handle:17 conn:0 len:6
+7.262	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+8.435	>>> 0SYN007
+8.439	
+8.442	 sle_uart_client_read_int_handler: 0
+8.444	[G] write handle:17 conn:0 len:6
+9.635	>>> 0SYN008
+9.639	
+9.642	 sle_uart_client_read_int_handler: 0
+9.644	[G] write handle:17 conn:0 len:6
+10.836	>>> 0SYN009
+10.840	
+10.843	 sle_uart_client_read_int_handler: 0
+10.845	[G] write handle:17 conn:0 len:6
+12.037	>>> 0SYN010
+12.041	
+12.044	 sle_uart_client_read_int_handler: 0
+12.046	[G] write handle:17 conn:0 len:6
+13.238	>>> 0SYN011
+13.242	
+13.245	 sle_uart_client_read_int_handler: 0
+13.247	[G] write handle:17 conn:0 len:6
+13.418	[Disconnected]
+13.421	addr:01:**:**:**:05:62, conn_id:00
+13.426	[sle uart client] conn state changed disc_reason:0x7
+13.429	[sle uart client] SLE_ACB_STATE_DISCONNECTED
+13.435	[sle uart client] [CONN] del addr ...0562, total:0
+13.440	[sle uart client] [DIAG] start_seek ret:0x8000600a (conn_num:0)
+13.444	[sle uart client] [DIAG] seek_enable status:0
+13.908	APP|[SYS INFO] mem: used:93136, free:273076; log: drop/all[0/1], at_recv 0.
+14.438	>>> 0SYN012
+14.442	
+14.445	 sle_uart_client_read_int_handler: 0
+14.447	[G] write handle:17 conn:0 len:6
+15.096	[adv_report] event_type: 0x03, addr_type: 0x0000, addr: 01:**:**:**:05:63
+15.102	[adv_report] event_type: 0x0b, addr_type: 0x0000, addr: 01:**:**:**:05:63
+15.638	>>> 0SYN013
+15.642	
+15.645	 sle_uart_client_read_int_handler: 0
+15.647	[G] write handle:17 conn:0 len:6
+15.875	[SLE Client] primary 0x62 miss, allow backup 0x63
+15.888	[sle uart client] target hit ...63 (BACKUP), connecting (links:0)
+15.891	[sle uart client] [DIAG] stop_seek ret:0x0
+15.894	[sle uart client] [DIAG] seek_disable status:0
+15.900	[sle uart client] [DIAG] connect_remote_device ret:0x0 (conn_num:0)
+15.920	[Connected]
+15.922	addr:01:**:**:**:05:63, conn_id:00
+15.928	[sle uart client] conn state changed disc_reason:0x0
+15.931	[sle uart client] SLE_ACB_STATE_CONNECTED
+15.936	[sle uart client] [CONN] add addr ...0563, total:1
+15.940	[sle uart client] all 1 nodes connected, stop seek
+15.982	ssapc exchange info, conn_id:0, err_code:0
+15.988	[sle uart client] exchange_info_cbk,pair complete client id:0 status:0
+15.993	[sle uart client] exchange mtu, mtu size: 251, version: 1.
+16.041	[sle uart client] sle_uart_client_sample_find_property_cbk, client id: 0, conn id: 0, operate ind: 13, descriptors count: 1 status:0 property->handle 17
+16.050	[sle uart client] sle_uart_client_sample_find_structure_cmp_cbk,client id:0 status:0 type:3 uuid len:0
+16.840	>>> 0SYN014
+16.844	
+16.847	 sle_uart_client_read_int_handler: 0
+16.849	[G] write handle:17 conn:0 len:6
+16.875	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+18.041	>>> 0SYN015
+18.045	
+18.048	 sle_uart_client_read_int_handler: 0
+18.050	[G] write handle:17 conn:0 len:6
+18.075	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+19.241	>>> 0SYN016
+19.245	
+19.248	 sle_uart_client_read_int_handler: 0
+19.250	[G] write handle:17 conn:0 len:6
+19.274	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+20.442	>>> 0SYN017
+20.446	
+20.449	 sle_uart_client_read_int_handler: 0
+20.451	[G] write handle:17 conn:0 len:6
+20.475	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+21.642	>>> 0SYN018
+21.646	
+21.649	 sle_uart_client_read_int_handler: 0
+21.651	[G] write handle:17 conn:0 len:6
+21.675	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+22.842	>>> 0SYN019
+22.847	
+22.850	 sle_uart_client_read_int_handler: 0
+22.852	[G] write handle:17 conn:0 len:6
+22.874	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+23.908	APP|[SYS INFO] mem: used:96200, free:270012; log: drop/all[0/2], at_recv 0.
+24.043	>>> 0SYN020
+24.047	
+24.050	 sle_uart_client_read_int_handler: 0
+24.052	[G] write handle:17 conn:0 len:6
+24.075	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+25.243	>>> 0SYN021
+25.247	
+25.250	 sle_uart_client_read_int_handler: 0
+25.252	[G] write handle:17 conn:0 len:6
+25.274	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+26.444	>>> 0SYN022
+26.448	
+26.451	 sle_uart_client_read_int_handler: 0
+26.453	[G] write handle:17 conn:0 len:6
+26.474	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+27.645	>>> 0SYN023
+27.649	
+27.652	 sle_uart_client_read_int_handler: 0
+27.654	[G] write handle:17 conn:0 len:6
+27.674	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+28.846	>>> 0SYN024
+28.850	
+28.853	 sle_uart_client_read_int_handler: 0
+28.855	[G] write handle:17 conn:0 len:6
+28.875	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+30.047	>>> 0SYN025
+30.051	
+30.054	 sle_uart_client_read_int_handler: 0
+30.056	[G] write handle:17 conn:0 len:6
+30.074	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+31.248	>>> 0SYN026
+31.252	
+31.255	 sle_uart_client_read_int_handler: 0
+31.257	[G] write handle:17 conn:0 len:6
+31.287	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+32.448	>>> 0SYN027
+32.452	
+32.455	 sle_uart_client_read_int_handler: 0
+32.457	[G] write handle:17 conn:0 len:6
+32.499	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+33.649	>>> 0SYN028
+33.653	
+33.656	 sle_uart_client_read_int_handler: 0
+33.658	[G] write handle:17 conn:0 len:6
+33.687	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+33.908	APP|[SYS INFO] mem: used:96196, free:270016; log: drop/all[0/2], at_recv 0.
+34.850	>>> 0SYN029
+34.854	
+34.857	 sle_uart_client_read_int_handler: 0
+34.859	[G] write handle:17 conn:0 len:6
+34.887	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+36.051	>>> 0SYN030
+36.055	
+36.058	 sle_uart_client_read_int_handler: 0
+36.060	[G] write handle:17 conn:0 len:6
+36.087	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+37.251	>>> 0SYN031
+37.256	
+37.258	 sle_uart_client_read_int_handler: 0
+37.261	[G] write handle:17 conn:0 len:6
+37.287	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+38.452	>>> 0SYN032
+38.456	
+38.459	 sle_uart_client_read_int_handler: 0
+38.461	[G] write handle:17 conn:0 len:6
+38.487	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+39.653	>>> 0SYN033
+39.657	
+39.660	 sle_uart_client_read_int_handler: 0
+39.662	[G] write handle:17 conn:0 len:6
+39.687	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+40.854	>>> 0SYN034
+40.858	
+40.861	 sle_uart_client_read_int_handler: 0
+40.863	[G] write handle:17 conn:0 len:6
+40.887	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+42.054	>>> 0SYN035
+42.059	
+42.061	 sle_uart_client_read_int_handler: 0
+42.063	[G] write handle:17 conn:0 len:6
+42.086	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+43.255	>>> 0SYN036
+43.260	
+43.262	 sle_uart_client_read_int_handler: 0
+43.264	[G] write handle:17 conn:0 len:6
+43.286	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+43.908	APP|[SYS INFO] mem: used:96248, free:269964; log: drop/all[0/2], at_recv 0.
+44.457	>>> 0SYN037
+44.461	
+44.464	 sle_uart_client_read_int_handler: 0
+44.466	[G] write handle:17 conn:0 len:6
+44.486	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+45.657	>>> 0SYN038
+45.661	
+45.664	 sle_uart_client_read_int_handler: 0
+45.666	[G] write handle:17 conn:0 len:6
+45.687	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+46.858	>>> 0SYN039
+46.862	
+46.865	 sle_uart_client_read_int_handler: 0
+46.867	[G] write handle:17 conn:0 len:6
+46.887	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+48.058	>>> 0SYN040
+48.062	
+48.065	 sle_uart_client_read_int_handler: 0
+48.067	[G] write handle:17 conn:0 len:6
+48.086	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+49.259	>>> 0SYN041
+49.263	
+49.266	 sle_uart_client_read_int_handler: 0
+49.268	[G] write handle:17 conn:0 len:6
+49.286	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+50.460	>>> 0SYN042
+50.464	
+50.467	 sle_uart_client_read_int_handler: 0
+50.469	[G] write handle:17 conn:0 len:6
+50.499	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+50.814	xo update temp:3,diff:0,xo:0x3083c
+51.660	>>> 0SYN043
+51.665	
+51.667	 sle_uart_client_read_int_handler: 0
+51.670	[G] write handle:17 conn:0 len:6
+51.699	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+52.861	>>> 0SYN044
+52.866	
+52.868	 sle_uart_client_read_int_handler: 0
+52.870	[G] write handle:17 conn:0 len:6
+52.899	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+53.908	APP|[SYS INFO] mem: used:96104, free:270108; log: drop/all[0/2], at_recv 0.
+54.062	>>> 0SYN045
+54.067	
+54.069	 sle_uart_client_read_int_handler: 0
+54.072	[G] write handle:17 conn:0 len:6
+54.099	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+54.814	xo update temp:4,diff:0,xo:0x3083c
+55.264	>>> 0SYN046
+55.268	
+55.271	 sle_uart_client_read_int_handler: 0
+55.273	[G] write handle:17 conn:0 len:6
+55.299	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+56.464	>>> 0SYN047
+56.469	
+56.471	 sle_uart_client_read_int_handler: 0
+56.473	[G] write handle:17 conn:0 len:6
+56.511	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+57.665	>>> 0SYN048
+57.669	
+57.672	 sle_uart_client_read_int_handler: 0
+57.674	[G] write handle:17 conn:0 len:6
+57.711	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+58.814	xo update temp:3,diff:0,xo:0x3083c
+58.865	>>> 0SYN049
+58.869	
+58.872	 sle_uart_client_read_int_handler: 0
+58.874	[G] write handle:17 conn:0 len:6
+58.899	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+60.065	>>> 0SYN050
+60.070	
+60.072	 sle_uart_client_read_int_handler: 0
+60.075	[G] write handle:17 conn:0 len:6
+60.099	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+61.267	>>> 0SYN051
+61.271	
+61.274	 sle_uart_client_read_int_handler: 0
+61.276	[G] write handle:17 conn:0 len:6
+61.298	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+62.467	>>> 0SYN052
+62.472	
+62.474	 sle_uart_client_read_int_handler: 0
+62.476	[G] write handle:17 conn:0 len:6
+62.498	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+62.814	xo update temp:4,diff:0,xo:0x3083c
+63.668	>>> 0SYN053
+63.672	
+63.675	 sle_uart_client_read_int_handler: 0
+63.677	[G] write handle:17 conn:0 len:6
+63.698	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+63.908	APP|[SYS INFO] mem: used:96172, free:270040; log: drop/all[0/2], at_recv 0.
+64.815	xo update temp:3,diff:0,xo:0x3083c
+64.869	>>> 0SYN054
+64.873	
+64.876	 sle_uart_client_read_int_handler: 0
+64.878	[G] write handle:17 conn:0 len:6
+64.898	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+66.070	>>> 0SYN055
+66.074	
+66.077	 sle_uart_client_read_int_handler: 0
+66.079	[G] write handle:17 conn:0 len:6
+66.098	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+67.271	>>> 0SYN056
+67.275	
+67.278	 sle_uart_client_read_int_handler: 0
+67.280	[G] write handle:17 conn:0 len:6
+67.298	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+68.472	>>> 0SYN057
+68.476	
+68.479	 sle_uart_client_read_int_handler: 0
+68.481	[G] write handle:17 conn:0 len:6
+68.511	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+68.815	xo update temp:4,diff:0,xo:0x3083c
+69.673	>>> 0SYN058
+69.678	
+69.680	 sle_uart_client_read_int_handler: 0
+69.682	[G] write handle:17 conn:0 len:6
+69.711	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+70.874	>>> 0SYN059
+70.878	
+70.881	 sle_uart_client_read_int_handler: 0
+70.883	[G] write handle:17 conn:0 len:6
+70.911	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+72.074	>>> 0SYN060
+72.078	
+72.081	 sle_uart_client_read_int_handler: 0
+72.083	[G] write handle:17 conn:0 len:6
+72.111	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+72.814	xo update temp:3,diff:0,xo:0x3083c
+73.275	>>> 0SYN061
+73.279	
+73.282	 sle_uart_client_read_int_handler: 0
+73.284	[G] write handle:17 conn:0 len:6
+73.311	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+73.909	APP|[SYS INFO] mem: used:96136, free:270076; log: drop/all[0/2], at_recv 0.
+74.476	>>> 0SYN062
+74.480	
+74.484	 sle_uart_client_read_int_handler: 0
+74.485	[G] write handle:17 conn:0 len:6
+74.511	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+75.677	>>> 0SYN063
+75.681	
+75.684	 sle_uart_client_read_int_handler: 0
+75.686	[G] write handle:17 conn:0 len:6
+75.711	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+76.877	>>> 0SYN064
+76.881	
+76.884	 sle_uart_client_read_int_handler: 0
+76.886	[G] write handle:17 conn:0 len:6
+76.911	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+78.078	>>> 0SYN065
+78.082	
+78.085	 sle_uart_client_read_int_handler: 0
+78.087	[G] write handle:17 conn:0 len:6
+78.110	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00
+79.278	>>> 0SYN066
+79.282	
+79.285	 sle_uart_client_read_int_handler: 0
+79.287	[G] write handle:17 conn:0 len:6
+79.310	[sle uart client] sle_uart_client_sample_write_cfm_cb, conn_id:0 client id:0 status:0 handle:11 type:00

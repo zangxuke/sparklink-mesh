@@ -1,0 +1,574 @@
+{
+  "version": "4.0.9-unified-eight-board-ppt-topology",
+  "global": {
+    "sparklink_interface": "vap0",
+    "radio_transport": "usb",
+    "radio_ready_timeout_sec": 8.0,
+    "state_write_interval_sec": 0.5,
+    "http": {
+      "port": 8765,
+      "token": "slb-poc-change-me"
+    },
+    "scan": {
+      "bands": "5.2G 5.4G 5.8G",
+      "wait_sec": 15.0
+    },
+    "fast_link": {
+      "poll_interval_sec": 0.05,
+      "association_check_interval_sec": 0.1,
+      "rssi_ema_alpha": 0.45,
+      "rssi_low_dbm": -78,
+      "rssi_recover_dbm": -72,
+      "rssi_low_consecutive": 3,
+      "missing_metric_consecutive": 2,
+      "fast_join_verify_timeout_sec": 0.65,
+      "startup_direct_join_timeout_sec": 3.0,
+      "target_trigger_to_connected_ms": 1000,
+      "failback": {
+        "enabled": false,
+        "interval_sec": 15,
+        "minimum_backup_dwell_sec": 5
+      },
+      "prime_candidate_scan_on_boot": true,
+      "startup_join_command_timeout_sec": 10.0,
+      "startup_join_verify_timeout_sec": 3.0,
+      "fast_join_command_timeout_sec": 0.6
+    },
+    "udp": {
+      "socket_buffer_bytes": 4194304,
+      "max_datagram_bytes": 65507,
+      "recommended_video_payload_bytes": 1316,
+      "source_local_port": 7001,
+      "sink_local_port": 7000
+    },
+    "control": {
+      "port": 6300,
+      "heartbeat_interval_sec": 1.0,
+      "trace_interval_sec": 0.25
+    },
+    "wired_network": {
+      "management_probe_sec": 15.0,
+      "poll_interval_sec": 1.0,
+      "networkmanager_safe": true,
+      "preserve_management_ipv4": true
+    },
+    "radio_boot_grace_sec": 6.0,
+    "vendor_integrity": {
+      "manifest": "/opt/slb-mesh/vendor/vendor_manifest.json",
+      "required": true
+    },
+    "radio_loaders": {
+      "tnode": "/data/load_gt.sh",
+      "gnode": "/data/load_gt_gext.sh"
+    },
+    "dataplane_watchdog": {
+      "enabled": true,
+      "probe_port": 6311,
+      "probe_interval_sec": 1.0,
+      "probe_timeout_sec": 0.5,
+      "failure_threshold": 3,
+      "boot_grace_sec": 45.0,
+      "tnode_auto_failover": true,
+      "tnode_rejoin_same_g": true,
+      "tnode_recovery_cooldown_sec": 8.0,
+      "gnode_auto_reboot": true,
+      "gnode_auto_reboot_min_users": 1,
+      "gnode_stall_signature_consecutive": 2,
+      "gnode_auto_reboot_max_per_window": 1,
+      "gnode_auto_reboot_window_sec": 900.0,
+      "confirm_probe_attempts": 3,
+      "confirm_probe_timeout_sec": 0.6,
+      "confirm_probe_spacing_sec": 0.05
+    },
+    "branch_guard": {
+      "enabled": true,
+      "port": 6321,
+      "report_interval_sec": 0.05,
+      "stale_sec": 0.25,
+      "unhealthy_consecutive": 2,
+      "healthy_consecutive": 10,
+      "rssi_low_dbm": -78,
+      "rssi_recover_dbm": -72
+    }
+  },
+  "hardware_aliases": {
+    "82:fd:96:27:ac:39": "T2",
+    "4a:25:54:ee:08:86": "G3",
+    "ae:f8:3e:8a:a0:38": "T3",
+    "6a:84:11:fc:31:e0": "Tr"
+  },
+  "nodes": {
+    "Tt": {
+      "logical_owner": "Tt",
+      "role": "tnode",
+      "profile": "tnode0",
+      "sparklink_ip": "192.168.1.100",
+      "sparklink_mac": "d4:a1:48:68:8f:00",
+      "selection_enabled": true,
+      "trace_source": true,
+      "candidates": [
+        {
+          "g_id": "G1",
+          "ssid": "gnode_070",
+          "bssid": "88:66:55:44:11:00",
+          "sparklink_ip": "192.168.1.213",
+          "priority": 10
+        },
+        {
+          "g_id": "G2",
+          "ssid": "gnode_071",
+          "bssid": "88:66:55:44:22:00",
+          "sparklink_ip": "192.168.1.214",
+          "priority": 20
+        }
+      ],
+      "wired": {
+        "enabled": false
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "127.0.0.1",
+          "port": 7001
+        },
+        "next": {
+          "mode": "active_g",
+          "port": 6001,
+          "device": "vap0"
+        }
+      },
+      "control_next": {
+        "mode": "active_g",
+        "port": 6300,
+        "device": "vap0"
+      }
+    },
+    "G1": {
+      "logical_owner": "B1",
+      "role": "gnode",
+      "profile": "gnode0",
+      "sparklink_ip": "192.168.1.213",
+      "sparklink_mac": "88:66:55:44:11:00",
+      "candidates": [],
+      "wired": {
+        "enabled": true,
+        "interface": "eth0",
+        "local_cidr": "172.20.12.1/30",
+        "peer_node_id": "T1",
+        "peer_ip": "172.20.12.2"
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "192.168.1.213",
+          "port": 6001,
+          "device": "vap0"
+        },
+        "next": {
+          "mode": "branch_guard",
+          "primary": {
+            "mode": "fixed",
+            "ip": "172.20.12.2",
+            "port": 6002,
+            "device": "eth0"
+          },
+          "backup": {
+            "mode": "fixed_node_sparklink",
+            "node_id": "T2",
+            "port": 6001,
+            "device": "vap0"
+          }
+        }
+      },
+      "control_next": {
+        "mode": "branch_guard",
+        "primary": {
+          "mode": "fixed",
+          "ip": "172.20.12.2",
+          "port": 6300,
+          "device": "eth0"
+        },
+        "backup": {
+          "mode": "fixed_node_sparklink",
+          "node_id": "T2",
+          "port": 6300,
+          "device": "vap0"
+        }
+      },
+      "ssid": "gnode_070",
+      "branch_guard": {
+        "enabled": true,
+        "source_node_id": "T1",
+        "listen_ip": "172.20.12.1",
+        "port": 6321,
+        "device": "eth0"
+      }
+    },
+    "T1": {
+      "logical_owner": "B1",
+      "role": "tnode",
+      "profile": "tnode2",
+      "sparklink_ip": "192.168.1.102",
+      "sparklink_mac": "d4:a1:48:68:8f:02",
+      "selection_enabled": true,
+      "candidates": [
+        {
+          "g_id": "G3",
+          "ssid": "gnode_072",
+          "bssid": "88:66:55:44:33:00",
+          "sparklink_ip": "192.168.1.215",
+          "priority": 10
+        }
+      ],
+      "wired": {
+        "enabled": true,
+        "interface": "eth0",
+        "local_cidr": "172.20.12.2/30",
+        "peer_node_id": "G1",
+        "peer_ip": "172.20.12.1"
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "172.20.12.2",
+          "port": 6002,
+          "device": "eth0"
+        },
+        "next": {
+          "mode": "active_g",
+          "port": 6001,
+          "device": "vap0"
+        }
+      },
+      "control_next": {
+        "mode": "active_g",
+        "port": 6300,
+        "device": "vap0"
+      },
+      "branch_report": {
+        "enabled": true,
+        "watched_g_id": "G3",
+        "target_node_id": "G1",
+        "target_ip": "172.20.12.1",
+        "port": 6321,
+        "device": "eth0"
+      }
+    },
+    "G2": {
+      "logical_owner": "B2",
+      "role": "gnode",
+      "profile": "gnode1",
+      "sparklink_ip": "192.168.1.214",
+      "sparklink_mac": "88:66:55:44:22:00",
+      "candidates": [],
+      "wired": {
+        "enabled": true,
+        "interface": "eth0",
+        "local_cidr": "172.20.22.1/30",
+        "peer_node_id": "T2",
+        "peer_ip": "172.20.22.2"
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "0.0.0.0",
+          "port": 6001
+        },
+        "next": {
+          "mode": "fixed_node_sparklink",
+          "node_id": "T3",
+          "port": 6001,
+          "device": "vap0"
+        }
+      },
+      "control_next": {
+        "mode": "fixed_node_sparklink",
+        "node_id": "T3",
+        "port": 6300,
+        "device": "vap0"
+      },
+      "ssid": "gnode_071"
+    },
+    "T2": {
+      "logical_owner": "B2",
+      "role": "tnode",
+      "profile": "tnode3",
+      "sparklink_ip": "192.168.1.103",
+      "sparklink_mac": "d4:a1:48:68:8f:03",
+      "selection_enabled": true,
+      "candidates": [
+        {
+          "g_id": "G1",
+          "ssid": "gnode_070",
+          "bssid": "88:66:55:44:11:00",
+          "sparklink_ip": "192.168.1.213",
+          "priority": 10
+        }
+      ],
+      "wired": {
+        "enabled": true,
+        "interface": "eth0",
+        "local_cidr": "172.20.22.2/30",
+        "peer_node_id": "G2",
+        "peer_ip": "172.20.22.1"
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "192.168.1.103",
+          "port": 6001,
+          "device": "vap0"
+        },
+        "next": {
+          "mode": "fixed",
+          "ip": "172.20.22.1",
+          "port": 6001,
+          "device": "eth0"
+        }
+      },
+      "control_next": {
+        "mode": "fixed",
+        "ip": "172.20.22.1",
+        "port": 6300,
+        "device": "eth0"
+      }
+    },
+    "G3": {
+      "logical_owner": "B3",
+      "role": "gnode",
+      "profile": "gnode2",
+      "sparklink_ip": "192.168.1.215",
+      "sparklink_mac": "88:66:55:44:33:00",
+      "candidates": [],
+      "wired": {
+        "enabled": true,
+        "interface": "eth0",
+        "local_cidr": "172.20.32.1/30",
+        "peer_node_id": "T3",
+        "peer_ip": "172.20.32.2"
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "0.0.0.0",
+          "port": 6001
+        },
+        "next": {
+          "mode": "fixed_node_sparklink",
+          "node_id": "Tr",
+          "port": 6003,
+          "device": "vap0"
+        }
+      },
+      "control_next": {
+        "mode": "fixed_node_sparklink",
+        "node_id": "Tr",
+        "port": 6300,
+        "device": "vap0"
+      },
+      "ssid": "gnode_072"
+    },
+    "T3": {
+      "logical_owner": "B3",
+      "role": "tnode",
+      "profile": "tnode4",
+      "sparklink_ip": "192.168.1.104",
+      "sparklink_mac": "d4:a1:48:68:8f:04",
+      "selection_enabled": true,
+      "candidates": [
+        {
+          "g_id": "G2",
+          "ssid": "gnode_071",
+          "bssid": "88:66:55:44:22:00",
+          "sparklink_ip": "192.168.1.214",
+          "priority": 10
+        }
+      ],
+      "wired": {
+        "enabled": true,
+        "interface": "eth0",
+        "local_cidr": "172.20.32.2/30",
+        "peer_node_id": "G3",
+        "peer_ip": "172.20.32.1"
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "192.168.1.104",
+          "port": 6001,
+          "device": "vap0"
+        },
+        "next": {
+          "mode": "fixed",
+          "ip": "172.20.32.1",
+          "port": 6001,
+          "device": "eth0"
+        }
+      },
+      "control_next": {
+        "mode": "fixed",
+        "ip": "172.20.32.1",
+        "port": 6300,
+        "device": "eth0"
+      }
+    },
+    "Tr": {
+      "logical_owner": "Tr",
+      "role": "tnode",
+      "profile": "tnode5",
+      "sparklink_ip": "192.168.1.105",
+      "sparklink_mac": "d4:a1:48:68:8f:05",
+      "selection_enabled": true,
+      "candidates": [
+        {
+          "g_id": "G3",
+          "ssid": "gnode_072",
+          "bssid": "88:66:55:44:33:00",
+          "sparklink_ip": "192.168.1.215",
+          "priority": 10
+        }
+      ],
+      "wired": {
+        "enabled": false
+      },
+      "business": {
+        "enabled": true,
+        "listen": {
+          "ip": "192.168.1.105",
+          "port": 6003,
+          "device": "vap0"
+        },
+        "next": {
+          "mode": "fixed",
+          "ip": "127.0.0.1",
+          "port": 7000
+        }
+      },
+      "control_next": {
+        "mode": "sink"
+      }
+    }
+  },
+  "viewer": {
+    "node_order": [
+      "Tt",
+      "G1",
+      "T1",
+      "G2",
+      "T2",
+      "G3",
+      "T3",
+      "Tr"
+    ],
+    "blocks": {
+      "B1": [
+        "G1",
+        "T1"
+      ],
+      "B2": [
+        "G2",
+        "T2"
+      ],
+      "B3": [
+        "G3",
+        "T3"
+      ]
+    },
+    "possible_edges": [
+      {
+        "a": "Tt",
+        "b": "G1",
+        "type": "wireless"
+      },
+      {
+        "a": "Tt",
+        "b": "G2",
+        "type": "wireless"
+      },
+      {
+        "a": "G1",
+        "b": "T1",
+        "type": "wired"
+      },
+      {
+        "a": "T1",
+        "b": "G3",
+        "type": "wireless"
+      },
+      {
+        "a": "T1",
+        "b": "G2",
+        "type": "wireless"
+      },
+      {
+        "a": "G2",
+        "b": "T2",
+        "type": "wired"
+      },
+      {
+        "a": "T2",
+        "b": "G3",
+        "type": "wireless"
+      },
+      {
+        "a": "G3",
+        "b": "T3",
+        "type": "wired"
+      },
+      {
+        "a": "G3",
+        "b": "Tr",
+        "type": "wireless"
+      }
+    ],
+    "expected_paths": {
+      "normal": [
+        "Tt",
+        "G1",
+        "T1",
+        "G3",
+        "Tr"
+      ],
+      "B1_B3_obstructed": [
+        "Tt",
+        "G1",
+        "T2",
+        "G2",
+        "T3",
+        "G3",
+        "Tr"
+      ],
+      "B1_failed": [
+        "Tt",
+        "G2",
+        "T3",
+        "G3",
+        "Tr"
+      ]
+    },
+    "ppt_logical_paths": {
+      "normal": [
+        "Tt",
+        "G1",
+        "T1",
+        "G3",
+        "Tr"
+      ],
+      "B1_B3_obstructed": [
+        "Tt",
+        "G1",
+        "T2",
+        "G2",
+        "T3",
+        "Tr"
+      ],
+      "B1_failed": [
+        "Tt",
+        "G2",
+        "T3",
+        "G3",
+        "Tr"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -u
+
+IFACE=vap0
+G2_BSSID=88:66:55:44:22:00
+HIPRIV=/sys/hisys/hipriv_gt
+TAG=tt-g2-release-v12
+
+log() {
+  logger -t "$TAG" -- "$*" 2>/dev/null || true
+  printf '%s\n' "$*"
+}
+
+[[ "$(tr -d '[:space:]' </etc/slb-mesh/node_id 2>/dev/null)" == Tt ]] || exit 0
+peer="$(timeout 1 iwconfig "$IFACE" 2>/dev/null || true)"
+printf '%s\n' "$peer" | grep -Fqi "Access Point: $G2_BSSID" || {
+  log 'SKIP: Tt is not associated with G2'
+  exit 0
+}
+
+users="$(timeout 1 iwpriv "$IFACE" cfg 'view_users' 2>/dev/null || true)"
+printf '%s\n' "$users" | grep -q '\[SUCC\]' || {
+  log 'SKIP: view_users is not trustworthy'
+  exit 0
+}
+printf '%s\n' "$users" | grep -q 'user_num\[1\]' || {
+  log 'SKIP: Tt does not have exactly one live radio user'
+  exit 0
+}
+
+# This GF61 build contains a start_deauth command name, but disassembly proves
+# wal_start_deauth is a no-op.  Closing the VAP uses the implemented down_vap
+# path, which removes the local user and sends the peer-side release.
+if ! timeout 2 ifconfig "$IFACE" down; then
+  log 'FAIL: vap0 down was rejected'
+  exit 1
+fi
+
+for _ in 1 2 3 4 5 6 7 8; do
+  sleep 0.20
+  users="$(timeout 1 iwpriv "$IFACE" cfg 'view_users' 2>/dev/null || true)"
+  peer="$(timeout 1 iwconfig "$IFACE" 2>/dev/null || true)"
+  if printf '%s\n' "$users" | grep -q '\[SUCC\]' &&
+     printf '%s\n' "$users" | grep -q 'user_num\[0\]' &&
+     ! ip link show "$IFACE" 2>/dev/null | grep -q '<[^>]*UP[,>]'; then
+    log 'PASS: G2 association released through down_vap'
+    exit 0
+  fi
+done
+
+log 'WARN: down_vap sent but local user removal was not confirmed in 1.6 s'
+exit 1

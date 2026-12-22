@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "version": "4.0.9-unified-eight-board-ppt-topology",
+  "nodes": [
+    "G1",
+    "G2",
+    "G3",
+    "T1",
+    "T2",
+    "T3",
+    "Tr",
+    "Tt"
+  ]
+}
+test_G1_defaults_to_backup_until_T1_health_is_confirmed (test_unified.BranchGuardRegressionTests.test_G1_defaults_to_backup_until_T1_health_is_confirmed) ... ok
+test_G1_returns_primary_only_after_stable_health (test_unified.BranchGuardRegressionTests.test_G1_returns_primary_only_after_stable_health) ... ok
+test_G1_switches_backup_after_two_unhealthy_reports (test_unified.BranchGuardRegressionTests.test_G1_switches_backup_after_two_unhealthy_reports) ... ok
+test_T1_has_no_G2_failover_candidate (test_unified.BranchGuardRegressionTests.test_T1_has_no_G2_failover_candidate) ... ok
+test_manual_branch_override_is_reversible (test_unified.BranchGuardRegressionTests.test_manual_branch_override_is_reversible) ... ok
+test_atomic_state_files_are_local_desktop_readable (test_unified.DataPlaneGuardRegressionTests.test_atomic_state_files_are_local_desktop_readable) ... ok
+test_auto_reboot_guard_rate_limits_restart_storm (test_unified.DataPlaneGuardRegressionTests.test_auto_reboot_guard_rate_limits_restart_storm) ... ok
+test_bundled_udp_source_uses_deadline_pacing (test_unified.DataPlaneGuardRegressionTests.test_bundled_udp_source_uses_deadline_pacing) ... ok
+test_global_zombie_signature_reboots_only_after_confirmation (test_unified.DataPlaneGuardRegressionTests.test_global_zombie_signature_reboots_only_after_confirmation) ... ok
+test_gnode_load_spike_recovers_by_confirm_without_neighbor_flush (test_unified.DataPlaneGuardRegressionTests.test_gnode_load_spike_recovers_by_confirm_without_neighbor_flush) ... ok
+test_gnode_masked_users_map_to_t1_and_tr (test_unified.DataPlaneGuardRegressionTests.test_gnode_masked_users_map_to_t1_and_tr) ... ok
+test_gnode_neighbor_refresh_requires_failed_or_incomplete_neighbor (test_unified.DataPlaneGuardRegressionTests.test_gnode_neighbor_refresh_requires_failed_or_incomplete_neighbor) ... ok
+test_install_has_socket_buffers_and_usb_power_hardening (test_unified.DataPlaneGuardRegressionTests.test_install_has_socket_buffers_and_usb_power_hardening) ... ok
+test_no_runtime_kernel_module_recovery_added (test_unified.DataPlaneGuardRegressionTests.test_no_runtime_kernel_module_recovery_added) ... ok
+test_one_live_gnode_peer_is_degraded_not_rebooted (test_unified.DataPlaneGuardRegressionTests.test_one_live_gnode_peer_is_degraded_not_rebooted) ... ok
+test_probe_failure_with_healthy_radio_metrics_never_auto_reboots (test_unified.DataPlaneGuardRegressionTests.test_probe_failure_with_healthy_radio_metrics_never_auto_reboots) ... ok
+test_recovery_action_is_current_not_sticky_history (test_unified.DataPlaneGuardRegressionTests.test_recovery_action_is_current_not_sticky_history) ... ok
+test_single_candidate_tnode_rejoins_without_scan (test_unified.DataPlaneGuardRegressionTests.test_single_candidate_tnode_rejoins_without_scan) ... ok
+test_tnode_hidden_data_failure_uses_backup_g (test_unified.DataPlaneGuardRegressionTests.test_tnode_hidden_data_failure_uses_backup_g) ... ok
+test_tnode_load_spike_does_not_false_failover (test_unified.DataPlaneGuardRegressionTests.test_tnode_load_spike_does_not_false_failover) ... ok
+test_tr_heartbeat_marks_large_clock_skew_without_affecting_receive_time (test_unified.DataPlaneGuardRegressionTests.test_tr_heartbeat_marks_large_clock_skew_without_affecting_receive_time) ... ok
+test_viewer_distinguishes_dataplane_dead_from_heartbeat_fresh (test_unified.DataPlaneGuardRegressionTests.test_viewer_distinguishes_dataplane_dead_from_heartbeat_fresh) ... ok
+test_viewer_uses_ppt_strict_cross_links (test_unified.DataPlaneGuardRegressionTests.test_viewer_uses_ppt_strict_cross_links) ... ok
+test_watchdog_config_is_load_tolerant (test_unified.DataPlaneGuardRegressionTests.test_watchdog_config_is_load_tolerant) ... ok
+test_masked_mac_match (test_unified.ParserTests.test_masked_mac_match) ... ok
+test_rssi_key_value (test_unified.ParserTests.test_rssi_key_value) ... ok
+test_rssi_table (test_unified.ParserTests.test_rssi_table) ... ok
+test_rssi_unparseable_is_safe (test_unified.ParserTests.test_rssi_unparseable_is_safe) ... ok
+test_scan (test_unified.ParserTests.test_scan) ... ok
+test_view_users_masked_mac (test_unified.ParserTests.test_view_users_masked_mac) ... ok
+test_g3_strict_health_requires_ip_mac_private_ioctl_and_ssid (test_unified.RadioRuntimeRegressionTests.test_g3_strict_health_requires_ip_mac_private_ioctl_and_ssid) ... ok
+test_ip_only_is_not_radio_ready_without_private_ioctls (test_unified.RadioRuntimeRegressionTests.test_ip_only_is_not_radio_ready_without_private_ioctls) ... ok
+test_vendor_script_contains_static_g2_g3_and_ioctl_gate (test_unified.RadioRuntimeRegressionTests.test_vendor_script_contains_static_g2_g3_and_ioctl_gate) ... ok
+test_wrong_g_ssid_fails_strict_health (test_unified.RadioRuntimeRegressionTests.test_wrong_g_ssid_fails_strict_health) ... ok
+test_G1_branch_resolves_primary_and_backup (test_unified.ResolverTests.test_G1_branch_resolves_primary_and_backup) ... ok
+test_G3_to_Tr (test_unified.ResolverTests.test_G3_to_Tr) ... ok
+test_T1_has_only_G3_resolution (test_unified.ResolverTests.test_T1_has_only_G3_resolution) ... ok
+test_Tt_active_g_resolution (test_unified.ResolverTests.test_Tt_active_g_resolution) ... ok
+test_g_extension_has_no_runtime_rmmod (test_unified.StableBaseSafetyTests.test_g_extension_has_no_runtime_rmmod) ... ok
+test_g_extension_is_g_only (test_unified.StableBaseSafetyTests.test_g_extension_is_g_only) ... ok
+test_install_repairs_vendor_files_atomically (test_unified.StableBaseSafetyTests.test_install_repairs_vendor_files_atomically) ... ok
+test_no_automatic_driver_reload_after_start_failure (test_unified.StableBaseSafetyTests.test_no_automatic_driver_reload_after_start_failure) ... ok
+test_recovery_tool_does_not_rmmod (test_unified.StableBaseSafetyTests.test_recovery_tool_does_not_rmmod) ... ok
+test_reference_manifest_matches_packaged_files (test_unified.StableBaseSafetyTests.test_reference_manifest_matches_packaged_files) ... ok
+test_runtime_has_vendor_integrity_gate (test_unified.StableBaseSafetyTests.test_runtime_has_vendor_integrity_gate) ... ok
+test_runtime_integrity_rejects_zero_byte_driver (test_unified.StableBaseSafetyTests.test_runtime_integrity_rejects_zero_byte_driver) ... ok
+test_tnode_loader_is_original_vendor (test_unified.StableBaseSafetyTests.test_tnode_loader_is_original_vendor) ... ok
+test_masked_user_row_overrides_early_target_ssid (test_unified.TNodeAssociationRegressionTests.test_masked_user_row_overrides_early_target_ssid) ... ok
+test_single_candidate_tnode_primes_scan_before_first_join (test_unified.TNodeAssociationRegressionTests.test_single_candidate_tnode_primes_scan_before_first_join) ... ok
+test_startup_join_allows_blocking_vendor_ioctl (test_unified.TNodeAssociationRegressionTests.test_startup_join_allows_blocking_vendor_ioctl) ... ok
+test_view_users_masked_mac_can_identify_target_even_without_ssid (test_unified.TNodeAssociationRegressionTests.test_view_users_masked_mac_can_identify_target_even_without_ssid) ... ok
+test_view_users_plus_ssid_overrides_transient_iwconfig_not_associated (test_unified.TNodeAssociationRegressionTests.test_view_users_plus_ssid_overrides_transient_iwconfig_not_associated) ... ok
+test_all_nodes (test_unified.TopologyTests.test_all_nodes) ... ok
+test_config_derives_b1_failed_path (test_unified.TopologyTests.test_config_derives_b1_failed_path) ... ok
+test_config_derives_normal_path (test_unified.TopologyTests.test_config_derives_normal_path) ... ok
+test_config_derives_obstruction_path (test_unified.TopologyTests.test_config_derives_obstruction_path) ... ok
+test_existing_old_roles_preserved (test_unified.TopologyTests.test_existing_old_roles_preserved) ... ok
+test_expected_paths (test_unified.TopologyTests.test_expected_paths) ... ok
+test_fast_target (test_unified.TopologyTests.test_fast_target) ... ok
+test_gnode_ssids_are_explicit (test_unified.TopologyTests.test_gnode_ssids_are_explicit) ... ok
+test_new_board_mac_aliases (test_unified.TopologyTests.test_new_board_mac_aliases) ... ok
+test_new_role_profiles (test_unified.TopologyTests.test_new_role_profiles) ... ok
+test_ppt_candidate_matrix_is_strict (test_unified.TopologyTests.test_ppt_candidate_matrix_is_strict) ... ok
+test_role_specific_vendor_loaders_are_selected (test_unified.TopologyTests.test_role_specific_vendor_loaders_are_selected) ... ok
+test_unique_sparklink_addresses (test_unified.TopologyTests.test_unique_sparklink_addresses) ... ok
+test_validate (test_unified.TopologyTests.test_validate) ... ok
+test_video_ports (test_unified.TopologyTests.test_video_ports) ... ok
+test_wired_network_safety_policy (test_unified.TopologyTests.test_wired_network_safety_policy) ... ok
+test_healthy_radio_missing_uspd_never_invokes_vendor_loader (test_unified.VendorLauncherRegressionTests.test_healthy_radio_missing_uspd_never_invokes_vendor_loader) ... ok
+test_healthy_radio_with_missing_uspd_restarts_userspace_only (test_unified.VendorLauncherRegressionTests.test_healthy_radio_with_missing_uspd_restarts_userspace_only) ... ok
+test_logged_launcher_does_not_wait_for_background_child_pipe_eof (test_unified.VendorLauncherRegressionTests.test_logged_launcher_does_not_wait_for_background_child_pipe_eof) ... ok
+test_strict_health_overrides_false_launcher_timeout (test_unified.VendorLauncherRegressionTests.test_strict_health_overrides_false_launcher_timeout) ... ok
+test_g3_boot_with_carrier_waits_for_dhcp (test_unified.WiredRuntimeRegressionTests.test_g3_boot_with_carrier_waits_for_dhcp) ... ok
+test_g3_management_address_is_never_replaced (test_unified.WiredRuntimeRegressionTests.test_g3_management_address_is_never_replaced) ... ok
+test_g3_no_carrier_makes_no_eth0_write (test_unified.WiredRuntimeRegressionTests.test_g3_no_carrier_makes_no_eth0_write) ... ok
+test_g3_p2p_sets_nm_unmanaged_before_static_address (test_unified.WiredRuntimeRegressionTests.test_g3_p2p_sets_nm_unmanaged_before_static_address) ... ok
+test_boot_probe_waits_before_p2p (test_unified.WiredSafetyTests.test_boot_probe_waits_before_p2p) ... ok
+test_dual_address_is_idempotent (test_unified.WiredSafetyTests.test_dual_address_is_idempotent) ... ok
+test_existing_mesh_address_is_idempotent (test_unified.WiredSafetyTests.test_existing_mesh_address_is_idempotent) ... ok
+test_link_local_is_not_mistaken_for_management (test_unified.WiredSafetyTests.test_link_local_is_not_mistaken_for_management) ... ok
+test_management_dhcp_address_is_preserved_then_mesh_is_secondary (test_unified.WiredSafetyTests.test_management_dhcp_address_is_preserved_then_mesh_is_secondary) ... ok
+test_no_carrier_never_writes_mesh_address (test_unified.WiredSafetyTests.test_no_carrier_never_writes_mesh_address) ... ok
+test_p2p_only_after_probe_expires (test_unified.WiredSafetyTests.test_p2p_only_after_probe_expires) ... ok
+
+----------------------------------------------------------------------
+Ran 83 tests in 1.773s
+
+OK
+PACKAGED VENDOR BASELINE OK
+VALIDATION OK

@@ -1,0 +1,260 @@
+0.383	[PORT] stat n1: 64/1/2 63/1/1 61/1/0 seek:0 pend:10
+6.056	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+6.059	BAS000[FWD] in=61 out=64 len=6
+6.114	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+7.676	APP|[SYS INFO] mem: used:107572, free:258768; log: drop/all[0/3], at_recv 0.
+8.380	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+8.383	BAS001[FWD] in=61 out=64 len=6
+8.452	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+10.693	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+10.695	BAS002[FWD] in=61 out=64 len=6
+11.602	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+12.980	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+12.983	BAS003[FWD] in=61 out=64 len=6
+13.139	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+13.813	[PORT] stat n1: 64/1/2 63/1/1 61/1/0 seek:0 pend:10
+15.293	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+15.295	BAS004[FWD] in=61 out=64 len=6
+15.489	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+17.617	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+17.621	BAS005[FWD] in=61 out=64 len=6
+17.676	APP|[SYS INFO] mem: used:107900, free:258440; log: drop/all[0/3], at_recv 0.
+17.739	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+19.893	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+19.896	BAS006[FWD] in=61 out=64 len=6
+19.952	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+22.231	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+22.233	BAS007[FWD] in=61 out=64 len=6
+22.302	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+24.498	>>> #D64
+24.504	[TEST] force down ...64 (simulate block)
+24.530	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+24.535	SWP000[FWD] in=61 primary down, use backup 63
+24.537	[FWD] in=61 out=63 len=6
+24.551	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+25.844	[PORT] seek enable status:0
+25.854	[PORT] target hit 64, connect ret:0x0
+26.514	[PORT] stat n1: 64/0/65535 63/1/1 61/1/0 seek:0 pend:1
+26.681	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+26.686	SWP001[FWD] in=61 primary down, use backup 63
+26.687	[FWD] in=61 out=63 len=6
+26.726	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+27.676	APP|[SYS INFO] mem: used:107772, free:258568; log: drop/all[0/3], at_recv 0.
+28.830	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+28.836	SWP002[FWD] in=61 primary down, use backup 63
+28.837	[FWD] in=61 out=63 len=6
+28.851	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+31.005	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+31.010	SWP003[FWD] in=61 primary down, use backup 63
+31.012	[FWD] in=61 out=63 len=6
+31.025	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+33.142	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+33.147	SWP004[FWD] in=61 primary down, use backup 63
+33.149	[FWD] in=61 out=63 len=6
+33.188	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+35.331	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+35.335	SWP005[FWD] in=61 primary down, use backup 63
+35.337	[FWD] in=61 out=63 len=6
+35.350	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+37.468	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+37.473	SWP006[FWD] in=61 primary down, use backup 63
+37.475	[FWD] in=61 out=63 len=6
+37.488	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+37.676	APP|[SYS INFO] mem: used:107456, free:258884; log: drop/all[0/3], at_recv 0.
+39.642	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+39.648	SWP007[FWD] in=61 primary down, use backup 63
+39.649	[FWD] in=61 out=63 len=6
+39.663	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+40.584	[PORT] stat n1: 64/0/65535 63/1/1 61/1/0 seek:0 pend:10
+41.829	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+41.835	SWP008[FWD] in=61 primary down, use backup 63
+41.837	[FWD] in=61 out=63 len=6
+41.850	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+41.883	[PORT] seek enable status:0
+41.931	[PORT] target hit 64, connect ret:0x0
+43.942	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+43.947	SWP009[FWD] in=61 primary down, use backup 63
+43.950	[FWD] in=61 out=63 len=6
+43.963	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+46.080	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+46.085	SWP010[FWD] in=61 primary down, use backup 63
+46.087	[FWD] in=61 out=63 len=6
+46.101	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+47.677	APP|[SYS INFO] mem: used:107328, free:259012; log: drop/all[0/3], at_recv 0.
+48.242	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+48.248	SWP011[FWD] in=61 primary down, use backup 63
+48.250	[FWD] in=61 out=63 len=6
+48.263	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+50.405	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+50.411	SWP012[FWD] in=61 primary down, use backup 63
+50.412	[FWD] in=61 out=63 len=6
+50.426	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+52.580	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+52.585	SWP013[FWD] in=61 primary down, use backup 63
+52.587	[FWD] in=61 out=63 len=6
+52.601	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+53.915	[PORT] stat n1: 64/0/65535 63/1/1 61/1/0 seek:0 pend:9
+54.704	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+54.710	SWP014[FWD] in=61 primary down, use backup 63
+54.711	[FWD] in=61 out=63 len=6
+54.725	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+56.879	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+56.885	SWP015[FWD] in=61 primary down, use backup 63
+56.886	[FWD] in=61 out=63 len=6
+56.900	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+57.677	APP|[SYS INFO] mem: used:107476, free:258864; log: drop/all[0/3], at_recv 0.
+57.924	[PORT] seek enable status:0
+58.187	[PORT] target hit 64, connect ret:0x0
+59.016	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+59.022	SWP016[FWD] in=61 primary down, use backup 63
+59.024	[FWD] in=61 out=63 len=6
+59.038	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+61.167	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+61.172	SWP017[FWD] in=61 primary down, use backup 63
+61.174	[FWD] in=61 out=63 len=6
+61.188	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+63.341	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+63.347	SWP018[FWD] in=61 primary down, use backup 63
+63.349	[FWD] in=61 out=63 len=6
+63.388	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+63.948	[Disconnected]
+63.951	addr:01:**:**:**:05:64, conn_id:02
+63.962	[sle uart server] connect state changed callback conn_id:0x02, conn_state:0x2, pair_state:0x1,         disc_reason:0x7
+63.968	[sle uart server] connect state changed callback addr:01:**:**:**:05:a138b8
+63.972	[sle uart server] [-] conn_id:0x02, total:2
+64.177	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040562
+64.180	[sle uart server] set_local_addr tail:62 ret:0x0
+64.186	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x62
+64.194	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+64.200	[ACore] sle set announce param, own addr:0x01:**:**:**:05:62
+64.205	[sle uart server] data.announce_data_len = 6
+64.210	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+64.213	[sle uart server] local_name_len = 15
+64.224	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+64.227	[sle uart server] data.seek_rsp_data_len = 20
+64.238	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+64.244	[sle uart server] set announce data success.
+64.247	[ACore] sle start announce in, adv_id:1
+64.252	[sle uart server] start_announce ret:8000600a
+64.255	[sle uart server] restart announce try 1 fail :8000600a
+64.262	[sle uart server] restart announce end, ret:0x8000600a, try:1
+65.479	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+65.484	SWP019[FWD] in=61 primary down, use backup 63
+65.486	[FWD] in=61 out=63 len=6
+65.500	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+66.715	[PORT] stat n1: 64/0/65535 63/1/1 61/1/0 seek:0 pend:7
+67.629	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+67.635	SWP020[FWD] in=61 primary down, use backup 63
+67.637	[FWD] in=61 out=63 len=6
+67.651	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+67.677	APP|[SYS INFO] mem: used:106196, free:260144; log: drop/all[0/3], at_recv 0.
+69.779	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+69.785	SWP021[FWD] in=61 primary down, use backup 63
+69.788	[FWD] in=61 out=63 len=6
+69.800	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+71.941	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+71.947	SWP022[FWD] in=61 primary down, use backup 63
+71.950	[FWD] in=61 out=63 len=6
+71.963	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+72.744	[PORT] seek enable status:0
+72.773	[PORT] target hit 64, connect ret:0x0
+72.811	[Connected]
+72.814	addr:01:**:**:**:05:64, conn_id:02
+72.824	[sle uart server] connect state changed callback conn_id:0x02, conn_state:0x1, pair_state:0x1,         disc_reason:0x0
+72.830	[sle uart server] connect state changed callback addr:01:**:**:**:05:a138b8
+72.835	[sle uart server] [+] conn_id:0x02, total:3
+72.839	[PORT] client up ...64 conn:2 (discover deferred)
+72.844	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040562
+72.849	[sle uart server] set_local_addr tail:62 ret:0x0
+72.855	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x62
+72.864	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+72.869	[ACore] sle set announce param, own addr:0x01:**:**:**:05:62
+72.872	[sle uart server] data.announce_data_len = 6
+72.880	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+72.883	[sle uart server] local_name_len = 15
+72.891	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+72.897	[sle uart server] data.seek_rsp_data_len = 20
+72.908	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+72.913	[sle uart server] set announce data success.
+72.916	[ACore] sle start announce in, adv_id:1
+72.920	[sle uart server] start_announce ret:8000600a
+74.116	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+74.119	SWP023[FWD] in=61 out=64 len=6
+74.163	[FWD] write cfm client:0 conn:2 status:0x4 handle:0x00
+74.497	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040562
+74.500	[sle uart server] set_local_addr tail:62 ret:0x0
+74.505	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x62
+74.514	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+74.520	[ACore] sle set announce param, own addr:0x01:**:**:**:05:62
+74.526	[sle uart server] data.announce_data_len = 6
+74.531	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+74.533	[sle uart server] local_name_len = 15
+74.544	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+74.547	[sle uart server] data.seek_rsp_data_len = 20
+74.558	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+74.564	[sle uart server] set announce data success.
+74.566	[ACore] sle start announce in, adv_id:1
+74.572	[sle uart server] start_announce ret:8000600a
+74.575	[sle uart server] restart announce try 1 fail :8000600a
+74.581	[sle uart server] restart announce end, ret:0x8000600a, try:1
+74.584	[PORT] discover start conn:2
+74.612	ssapc exchange info, conn_id:2, err_code:0
+74.824	[PORT] 64 handle:0x11 conn:2
+76.254	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+76.257	SWP024[FWD] in=61 out=64 len=6
+76.351	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+77.677	APP|[SYS INFO] mem: used:107552, free:258788; log: drop/all[0/4], at_recv 0.
+78.404	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+78.406	SWP025[FWD] in=61 out=64 len=6
+78.488	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+78.775	[PORT] stat n1: 64/1/2 63/1/1 61/1/0 seek:0 pend:5
+80.566	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+80.569	SWP026[FWD] in=61 out=64 len=6
+80.726	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+82.754	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+82.756	SWP027[FWD] in=61 out=64 len=6
+82.863	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+84.879	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+84.881	SWP028[FWD] in=61 out=64 len=6
+84.988	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+87.041	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+87.044	SWP029[FWD] in=61 out=64 len=6
+87.113	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+87.677	APP|[SYS INFO] mem: used:107300, free:259040; log: drop/all[0/4], at_recv 0.
+89.203	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+89.206	SWP030[FWD] in=61 out=64 len=6
+89.225	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+91.379	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+91.382	SWP031[FWD] in=61 out=64 len=6
+91.689	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+92.845	[PORT] stat n1: 64/1/2 63/1/1 61/1/0 seek:0 pend:10
+93.541	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+93.544	SWP032[FWD] in=61 out=64 len=6
+93.638	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+95.666	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+95.668	SWP033[FWD] in=61 out=64 len=6
+95.726	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+97.678	APP|[SYS INFO] mem: used:107372, free:258968; log: drop/all[0/4], at_recv 0.
+97.816	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+97.818	SWP034[FWD] in=61 out=64 len=6
+98.001	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+99.966	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+99.969	SWP035[FWD] in=61 out=64 len=6
+100.026	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+102.140	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+102.143	SWP036[FWD] in=61 out=64 len=6
+102.251	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+104.291	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+104.293	SWP037[FWD] in=61 out=64 len=6
+104.351	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+106.428	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+106.431	SWP038[FWD] in=61 out=64 len=6
+106.526	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+106.656	[PORT] stat n1: 64/1/2 63/1/1 61/1/0 seek:0 pend:10
+107.678	APP|[SYS INFO] mem: used:107268, free:259072; log: drop/all[0/4], at_recv 0.
+108.591	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+108.593	SWP039[FWD] in=61 out=64 len=6
+108.675	[FWD] write cfm client:0 conn:2 status:0x0 handle:0x11
+117.678	APP|[SYS INFO] mem: used:107440, free:258900; log: drop/all[0/4], at_recv 0.
+118.976	[PORT] stat n1: 64/1/2 63/1/1 61/1/0 seek:0 pend:10
+127.679	APP|[SYS INFO] mem: used:107316, free:259024; log: drop/all[0/4], at_recv 0.

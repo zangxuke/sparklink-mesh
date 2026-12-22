@@ -1,0 +1,135 @@
+6.090	[sle uart server] recv 6 bytes from client: BAS000
+6.143	BAS000
+8.402	[sle uart server] recv 6 bytes from client: BAS001
+8.464	BAS001
+9.290	APP|[SYS INFO] mem: used:104484, free:261952; log: drop/all[0/1], at_recv 0.
+10.815	[sle uart server] recv 6 bytes from client: BAS002
+10.879	BAS002
+13.152	[sle uart server] recv 6 bytes from client: BAS003
+13.210	BAS003
+15.452	[sle uart server] recv 6 bytes from client: BAS004
+15.511	BAS004
+17.652	[sle uart server] recv 6 bytes from client: BAS005
+17.715	BAS005
+19.291	APP|[SYS INFO] mem: used:104448, free:261988; log: drop/all[0/1], at_recv 0.
+19.928	[sle uart server] recv 6 bytes from client: BAS006
+19.989	BAS006
+22.290	[sle uart server] recv 6 bytes from client: BAS007
+22.344	BAS007
+24.589	[sle uart server] recv 6 bytes from client: SWP000
+24.651	SWP000
+26.790	[sle uart server] recv 6 bytes from client: SWP001
+26.849	SWP001
+28.864	[sle uart server] recv 6 bytes from client: SWP002
+28.921	SWP002
+29.291	APP|[SYS INFO] mem: used:104536, free:261900; log: drop/all[0/1], at_recv 0.
+31.039	[sle uart server] recv 6 bytes from client: SWP003
+31.103	SWP003
+33.214	[sle uart server] recv 6 bytes from client: SWP004
+33.269	SWP004
+35.377	[sle uart server] recv 6 bytes from client: SWP005
+35.434	SWP005
+37.515	[sle uart server] recv 6 bytes from client: SWP006
+37.570	SWP006
+39.291	APP|[SYS INFO] mem: used:104440, free:261996; log: drop/all[0/1], at_recv 0.
+39.702	[sle uart server] recv 6 bytes from client: SWP007
+39.753	SWP007
+41.914	[sle uart server] recv 6 bytes from client: SWP008
+41.969	SWP008
+44.014	[sle uart server] recv 6 bytes from client: SWP009
+44.076	SWP009
+46.140	[sle uart server] recv 6 bytes from client: SWP010
+46.201	SWP010
+48.314	[sle uart server] recv 6 bytes from client: SWP011
+48.369	SWP011
+49.291	APP|[SYS INFO] mem: used:104548, free:261888; log: drop/all[0/1], at_recv 0.
+50.489	[sle uart server] recv 6 bytes from client: SWP012
+50.542	SWP012
+52.665	[sle uart server] recv 6 bytes from client: SWP013
+52.717	SWP013
+54.776	[sle uart server] recv 6 bytes from client: SWP014
+54.834	SWP014
+56.939	[sle uart server] recv 6 bytes from client: SWP015
+56.997	SWP015
+59.291	APP|[SYS INFO] mem: used:104444, free:261992; log: drop/all[0/1], at_recv 0.
+63.925	[Disconnected]
+63.928	addr:01:**:**:**:05:64, conn_id:00
+63.937	[sle uart server] connect state changed conn_id:0x00, conn_state:0x2, pair_state:0x1, disc_reason:0x7
+63.942	[sle uart server] addr:01:**:**:**:05:a13898
+63.945	[sle uart server] disconnected, re-start announce
+63.950	[ACore] sle start announce in, adv_id:1
+63.953	[ACore] sle adv cbk in, event:0 status:0
+63.955	[ACore] sle adv cbk in, event:1 status:0
+63.961	[ACore] sle adv cbk in, event:2 status:0
+63.964	[ACore] sle adv cbk in, event:3 status:0
+63.968	[sle uart server] announce enable cbk id:01, status:0
+64.130	[Connected]
+64.132	addr:01:**:**:**:05:64, conn_id:00
+64.135	[ACore] sle adv cbk in, event:7 status:0
+64.146	[sle uart server] connect state changed conn_id:0x00, conn_state:0x1, pair_state:0x1, disc_reason:0x0
+64.149	[sle uart server] addr:01:**:**:**:05:a13898
+64.152	[sle uart server] connected, conn_id=0x00
+64.157	[sle uart server] announce terminal cbk id:01
+64.210	[Disconnected]
+64.213	addr:01:**:**:**:05:64, conn_id:00
+64.221	[sle uart server] connect state changed conn_id:0x00, conn_state:0x2, pair_state:0x1, disc_reason:0x1c
+64.226	[sle uart server] addr:01:**:**:**:05:a13898
+64.229	[sle uart server] disconnected, re-start announce
+64.235	[ACore] sle start announce in, adv_id:1
+64.238	[ACore] sle adv cbk in, event:0 status:0
+64.240	[ACore] sle adv cbk in, event:1 status:0
+64.246	[ACore] sle adv cbk in, event:2 status:0
+64.249	[ACore] sle adv cbk in, event:3 status:0
+64.253	[sle uart server] announce enable cbk id:01, status:0
+64.309	[Connected]
+64.312	addr:01:**:**:**:05:64, conn_id:00
+64.315	[ACore] sle adv cbk in, event:7 status:0
+64.326	[sle uart server] connect state changed conn_id:0x00, conn_state:0x1, pair_state:0x1, disc_reason:0x0
+64.329	[sle uart server] addr:01:**:**:**:05:a13898
+64.331	[sle uart server] connected, conn_id=0x00
+64.336	[sle uart server] announce terminal cbk id:01
+64.728	[sle uart server] ssaps_mtu_changed_cbk server_id:0, conn_id:0, mtu_size:fb, status:0
+67.663	[sle uart server] recv 6 bytes from client: SWP020
+67.725	SWP020
+69.291	APP|[SYS INFO] mem: used:104504, free:261932; log: drop/all[0/2], at_recv 0.
+69.826	[sle uart server] recv 6 bytes from client: SWP021
+69.886	SWP021
+71.976	[sle uart server] recv 6 bytes from client: SWP022
+72.035	SWP022
+76.288	[sle uart server] recv 6 bytes from client: SWP024
+76.354	SWP024
+78.463	[sle uart server] recv 6 bytes from client: SWP025
+78.528	SWP025
+79.292	APP|[SYS INFO] mem: used:104488, free:261948; log: drop/all[0/2], at_recv 0.
+80.688	[sle uart server] recv 6 bytes from client: SWP026
+80.740	SWP026
+82.776	[sle uart server] recv 6 bytes from client: SWP027
+82.842	SWP027
+84.963	[sle uart server] recv 6 bytes from client: SWP028
+85.029	SWP028
+87.075	[sle uart server] recv 6 bytes from client: SWP029
+87.133	SWP029
+89.238	[sle uart server] recv 6 bytes from client: SWP030
+89.291	SWP030APP|[SYS INFO] mem: used:104552, free:261884; log: drop/all[0/2], at_recv 0.
+91.488	[sle uart server] recv 6 bytes from client: SWP031
+91.547	SWP031
+93.613	[sle uart server] recv 6 bytes from client: SWP032
+93.669	SWP032
+95.713	[sle uart server] recv 6 bytes from client: SWP033
+95.772	SWP033
+97.925	[sle uart server] recv 6 bytes from client: SWP034
+97.985	SWP034
+99.292	APP|[SYS INFO] mem: used:104456, free:261980; log: drop/all[0/2], at_recv 0.
+100.013	[sle uart server] recv 6 bytes from client: SWP035
+100.070	SWP035
+102.175	[sle uart server] recv 6 bytes from client: SWP036
+102.233	SWP036
+104.313	[sle uart server] recv 6 bytes from client: SWP037
+104.368	SWP037
+106.500	[sle uart server] recv 6 bytes from client: SWP038
+106.553	SWP038
+108.650	[sle uart server] recv 6 bytes from client: SWP039
+108.704	SWP039
+109.292	APP|[SYS INFO] mem: used:104500, free:261936; log: drop/all[0/2], at_recv 0.
+119.292	APP|[SYS INFO] mem: used:104504, free:261932; log: drop/all[0/2], at_recv 0.
+129.292	APP|[SYS INFO] mem: used:104456, free:261980; log: drop/all[0/2], at_recv 0.

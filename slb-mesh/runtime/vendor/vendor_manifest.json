@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "source": "known-good data_new baseline supplied by user",
+  "files": {
+    "load_gt.sh": {
+      "path": "/data/load_gt.sh",
+      "sha256": "e961e9ebf8e8e05070eb3ad19f66eb8b9d297ad79b6be01022ec8fe9598f63d4",
+      "size": 7341,
+      "mode": "0644"
+    },
+    "uspd": {
+      "path": "/data/uspd",
+      "sha256": "d1a87db0913ca0a10ccc2cfab96dedf1513bcad4698b7717f398065ee7e87504",
+      "size": 3285208,
+      "mode": "0755"
+    },
+    "ksecurec.ko": {
+      "path": "/data/ksecurec.ko",
+      "sha256": "90021affaa867e1fc2952a0f32b644817ca3df6d58e994c6cae5bbaff789931e",
+      "size": 22936,
+      "mode": "0644"
+    },
+    "plat_gf61.ko": {
+      "path": "/data/plat_gf61.ko",
+      "sha256": "2f730c52bfdd86c51e2d0752a785eb4fee92b2babf6aeab240d0a180efb54c60",
+      "size": 3154408,
+      "mode": "0644"
+    },
+    "gt_gf61.ko": {
+      "path": "/data/gt_gf61.ko",
+      "sha256": "6e6be9deebbb16d206363436279e76faa60a05dee99b2d80d96f0269a27982fc",
+      "size": 1511512,
+      "mode": "0644"
+    }
+  }
+}

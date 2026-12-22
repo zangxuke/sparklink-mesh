@@ -1,0 +1,9 @@
+﻿# order test 2026-11-30T17:31:20.9533737+08:00
+[COM12 +6.2s] [Disconnected] | addr:ee:**:**:**:8d:5c, conn_id:00 | [sle uart server] connect state changed callback conn_id:0x00, conn_state:0x2, pair_state:0x1,         disc_reason:0x7 | [sle uart server] connect state changed callback addr:ee:**:**:**:8d:a13f74 | [sle uart server] [-] conn_id:0x00, total:0
+[COM4 +8.5s] [ACore] sle enable cbk in, result:0 | sle enable | [GT] client cbks registered | [T1] seek enable status:0 | [sle uart server] [T1] seek started ret:0x0 | [sle uart server] init ok
+[COM4 +8.5s] [T1] target hit, connect ret:0x0
+[COM4 +8.6s] 1:**:**:**:38:a13f84 | [sle uart server] [+] conn_id:0x00, total:1 | [GT] T link conn:0 (discover deferred)
+[COM12 +8.6s] ver] connect state changed callback addr:ee:**:**:**:8d:a13f74 | [sle uart server] [+] conn_id:0x00, total:1 | [sle uart server] sle announce terminal callback id:01
+[COM4 +8.9s] tus:0 | [sle uart server] sle announce enable callback id:01, state:0 | [sle uart server] restart announce end, ret:0x00, try:1 | [GT] discover start conn:0 | [GT] task loop alive | ssapc exchange info, conn_id:0, err_code:0
+[COM4 +9s] discovery character cbk in | discovery character cbk complete in | [GT] T handle:0x02 conn:0
+[COM4 +15.5s] [Connected] | addr:ee:**:**:**:8d:5c, conn_id:01 | [ACore] sle adv cbk in, event:7 status:0 | [sle uart server] connect state changed callback conn_id:0x01, conn_state:0x1, pair_state:0x1,         disc_reason:0x0 | [sle uart server] connect state changed callback addr:ee:**:**:**:8d:a13f84 | [sle uart server] [+] conn_id:0x01, total:2 | [GT] G link conn:1

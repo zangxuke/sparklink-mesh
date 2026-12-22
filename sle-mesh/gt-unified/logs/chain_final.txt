@@ -1,0 +1,26 @@
+﻿# chain final 2026-11-30T18:12:16.5017417+08:00
+[COM4 +3.3s] [GT] wd tick 2
+[COM4 +7.3s] [GT] wd tick 3 | [GT] watchdog: no link, force rescan | [T1] seek enable status:0 | [T1] rearm seek
+[COM4 +7.3s] [T1] target hit, connect ret:0x0
+[COM10 +10.5s] [SLE Client] try enable. | [ACore] sle enable cbk in, result:0 | sle enable: 0. | sle enable | [GT] wait T link, skip announce | [REV] reg_cbks:0x0 adv_init:0x0
+[COM4 +11.3s] [GT] wd tick 1
+[COM10 +11.5s] [sle uart client] target hit ...62, connecting (links:0) | [sle uart client] [DIAG] stop_seek ret:0x0 | [sle uart client] [DIAG] seek_disable status:0 | [sle uart 
+[COM4 +11.6s] [Connected] | addr:ee:**:**:**:8d:5c, conn_id:01 | [ACore] sle adv cbk in, event:7 status:0 | [sle uart server] connect state changed callback conn_id:0x01, conn_s
+[COM10 +11.6s] client] [DIAG] connect_remote_device ret:0x0 (conn_num:0) | [Connected] | addr:01:**:**:**:38:62, conn_id:00 | [sle uart client] conn state changed disc_reason:0x0 | [sle uart client] SLE_ACB_STATE_CONNECTED | [sle uart clie
+[COM4 +11.6s] tate:0x1, pair_state:0x1,         disc_reason:0x0 | [sle uart server] connect state changed callback addr:ee:**:**:**:8d:a13f84 | [sle uart server] [+] conn_id:0x01, total:2 | [GT] G link conn:1 | [sle uart server] sle announce terminal callback id:01 | [sle uart server] ssaps ssaps_mtu_changed_cbk callback server_id:0, conn_id:1, mtu_size:208, status:0
+[COM10 +11.6s] nt] [CONN] add addr ...3862, total:1 | [sle uart client] next target ...62 (task will rescan) | [sle uart client] [DIAG] start_seek ret:0x0 (conn_num:1) | [sle uart client] [DIAG] seek_enable status:0 | ssapc exchange info, conn_id:0, err_code:0 | [sle uart client] exchange_info_cbk,pair complete client id:0 status:0 | [sle uart cl
+[COM10 +11.6s] ient] exchange mtu, mtu size: 520, version: 1. | discovery character cbk in | discovery character cbk complete in | [sle uart client] sle_uart_client_sample_find_property_cbk, client id: 0, conn id: 0, operate ind: 9, descriptors count: 1 status:0 property->handle 2 | [sle uart client] sle_uart_client_sample_find_structure_cmp_cbk,client id:0 status:0 type:3 uuid len:0 
+[COM4 +13.5s] [GT] wait T link, skip announce | [sle uart server] restart announce end, ret:0x00, try:1 | [GT] wd tick 2
+[COM4 +17.5s] [GT] wd tick 3 | [GT] watchdog: no link, force rescan | [T1] seek enable status:0 | [T1] rearm seek
+[COM4 +17.5s] [T1] target hit, connect ret:0x0
+[COM4 +21.5s] [GT] wd tick 1
+[COM4 +25.5s] [GT] wd tick 2
+[COM4 +29.5s] [GT] wd tick 3 | [GT] watchdog: no link, force rescan | [T1] seek enable status:0 | [T1] rearm seek | [T1] target hit, connect ret:0x0
+[COM4 +33.5s] [GT] wd tick 1
+[COM4 +37.6s] [GT] wd tick 2
+[COM4 +41.5s] [GT] wd tick 3 | [GT] watchdog: no link, force rescan | [T1] seek enable status:0 | [T1] rearm seek
+[COM4 +41.6s] [T1] target hit, connect ret:0x0
+[COM4 +45.6s] [GT] wd tick 1
+[COM4 +49.6s] [GT] wd tick 2
+[COM4 +53.6s] [GT] wd tick 3 | [GT] watchdog: no link, force rescan | [T1] seek enable status:0 | [T1] rearm seek
+[COM4 +53.6s] [T1] target hit, connect ret:0x0

@@ -1,0 +1,36 @@
+﻿# monitor2 2026-11-30T18:01:08.2363063+08:00
+[COM4 +0s] o?
+[COM12 +0s] ;B??
+[COM12 +12.2s] APP|dbg uart init ok.
+[COM12 +12.4s] [UPG] upgrade init OK! | APP|init_sle_mac, mac_addr:0x 0,0x 0,0x 0,0x19,0x**,0x**, | APP|init_dev_addr, mac_addr:0x 0,0x16,0x3e,0x2b,0x**,0x**, | xo_trim_temp_comp val:0 0
+[COM12 +12.4s] los_at_plt_cmd_register EXCUTE
+[COM12 +12.5s] APP|thread[11] func null | cpu 0 entering scheduler
+[COM12 +12.6s] APP|btc open | [RADAR_LOG] alg ctrl read from nv [1][2][0][0][1][1][20] | fe_rf_initialize
+[COM12 +12.6s] [ACore] sle enable cbk in, result:0 | sle enable | [sle uart server] sle uart add service in | [sle uart server] sle uart add service, server_id:1, service_handle:1, property_handle:2 | [sle uart server] start service cbk callback server_id:1, handle:1, status:0 | [sle uart server] sle uart add service out | [sle uart server] node addr: ma
+[COM12 +12.7s] c_ret:0x0 offset:0x02 tail:ce3861 | [sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0xce 0x38 0x61  | [ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18 | [ACore] sle set announce param, own addr:0x01:**:**:**:38:61 | [ACore] sle set announce param, peer addr:0x00:**:**:**:00:00 | [sle uart server] data.announce_data_len = 6 | [sle uart server] local_name_len = 15 | [sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 
+[COM12 +12.7s] 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72  | [sle uart server] data.seek_rsp_data_len = 20 | [sle uart server] set announce data success. | [ACore] sle start announce in, adv_id:1 | [ACore] sle adv cbk in, event:0
+[COM12 +12.7s]  status:0 | [ACore] sle adv cbk in, event:1 status:0 | [ACore] sle adv cbk in, event:2 status:0 | [ACore] sle adv cbk in, event:3 status:0 | [sle uart server] sle announce enable callback id:01, state:0 | [sle uart server] init ok
+[COM4 +15.5s] APP|dbg uart init ok. | [UPG] upgrade init OK! | APP|init_sle_mac, mac_addr:0x50,0x6a,0x1d,0x85,0x**,0x**, | APP|init_dev_
+[COM4 +15.5s] addr, mac_addr:0x50,0x6a,0x1d,0xc0,0x**,0x**, | xo_trim_temp_comp val:0 0 | los_at_plt_cmd_register EXCUTE | APP|thread[11] func null | cpu 0 entering scheduler
+[COM4 +15.6s] APP|btc open | [RADAR_LOG] alg ctrl read from nv [1][2][0][0][1][1][20]
+[COM4 +15.6s] fa2] | fe_rf_initialize | [ACore] sle enable cbk in, result:0 | sle enable | [GT] client cbks registered | [T1] seek enable status:0 | [sle uart server] [T1] seek started ret:0x0 | [sle uart server] init ok
+[COM4 +15.7s] [T1] 
+[COM4 +15.7s] target hit, connect ret:0x0 | [Connected] | addr:01:**:**:**:38:61, conn_id:00 | [sle uart server] connect state changed callbac
+[COM12 +15.7s] [Connected] | addr:ee:**:**:**:8d:5c, conn_id:00 | [ACore] sle adv cbk in, event:7 status:0 | [sle uart server] connect state chang
+[COM4 +15.8s] k conn_id:0x00, conn_state:0x1, pair_state:0x1,         disc_reason:0x0 | [sle uart server] connect state changed callback addr:01:**:**:**:38:a13f84 | [sle uart server] [+] conn_id:0x00, total:1 | [GT] T link conn:0 (discover deferred)
+[COM12 +15.8s] ed callback conn_id:0x00, conn_state:0x1, pair_state:0x1,         disc_reason:0x0 | [sle uart server] connect state changed callback addr:ee:**:**:**:8d:a13f74 | [sle uart server] [+] conn_id:0x00, total:1 | [sle uart server] sle announce terminal callback id:01
+[COM4 +16s] [sle uart server] sle uart add service in | [sle uart server] sle uart add service, server_id:1, service_handle:1, property_handle:2 | [sle uart server] start service cbk callback server_id:1, handle:1, status:0 | [sle uart server] sle uart add service out | [sle uart server] node addr: mac_ret:0x0 offset:0x01 tail:ce3862 | [sle uart server] sle_uart_loca
+[COM12 +16s] [ACore] sle start announce in, adv_id:1 | [ACore] sle adv cbk in, event:0 status:0 | [ACore] sle adv cbk in, event:1 status:0 | [ACore] sle adv cbk in, event:2 status:0 | [ACore] sle adv cbk in, event:3 status:0 | [sle uart server] sle announce enable callback 
+[COM4 +16s] l addr: 0x01 0x02 0x03 0xce 0x38 0x62  | [ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18 | [ACore] sle set announce param, own addr:0x01:**:**:**:38:62 | [ACore] sle set announce param, peer addr:0x00:**:**:**:00:00 | [sle uart server] data.announce_data_len = 6 | [sle uart server] local_name_len = 15 | [sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72  | [sle uart server] d
+[COM12 +16s] id:01, state:0 | [sle uart server] restart announce end, ret:0x00, try:1
+[COM4 +16s] ata.seek_rsp_data_len = 20 | [sle uart server] set announce data success. | [ACore] sle start announce in, adv_id:1 | [ACore] sle adv cbk in, event:0 status:0 | [ACore] sle adv cbk in, event:1 status:0 | [ACore] sle adv cbk in, event:2 status:0 | [ACore] sle adv cbk in, event:3 status:0 | [sle uart server] sle announce enable callback id:01, state:0 | [sle uart server] restart announce end, ret:0x00, try:1 | [
+[COM4 +16.1s] GT] discover start conn:0 | [GT] task loop alive | ssapc exchange info, conn_id:0, err_code:0
+[COM12 +16.1s] [sle uart server] ssaps ssaps_mtu_changed_cbk callback server_id:0, conn_id:0, mtu_size:208, status:0
+[COM4 +16.1s] discovery character cbk in | discovery character cbk complete in | [GT] T handle:0x02 conn:0 | [sle uart server] node addr: mac_ret:0x0 offset:0x01 tail:ce3862 | [sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0xce 0x38 0x62  | [ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18 | [ACore] sle set announce param, own addr:0x01:**:**:**:38:62 | [ACore] sle set announce param, peer addr:0x00:**:**:**:00:
+[COM4 +16.2s] 00 | [sle uart server] data.announce_data_len = 6 | [sle uart server] local_name_len = 15 | [sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72  | [sle uart server] data.seek_rsp_data_len = 20 | [sle uart server] set announce data success. | [ACore] sle s
+[COM4 +16.2s] tart announce in, adv_id:1 | [sle uart server] sle_uart_server_adv_init,sle_start_announce fail :8000600a
+[COM12 +16.5s] xo update temp:3,diff:0,xo:0x3083c
+[COM4 +19.5s] xo update temp:3,diff:0,xo:0x30000
+[COM4 +26.6s]  free:261752; log: drop/all[0/0], at_recv 0.
+[COM12 +33.6s]  free:265140; log: drop/all[0/0], at_recv 0.
+[COM4 +36.6s]  free:261808; log: drop/all[0/0], at_recv 0.

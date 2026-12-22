@@ -1,0 +1,80 @@
+@GT patch info
+PARA_VERSION=00060100 November 18 2021;
+
+@gcpu cfg
+ADDR_FILE_FILES=1,0x500081c0,GT_RAM.bin;
+
+@clear gt pcie ctlr sharemem寄存器(PCIE_CTRL_RB_HOST_DEVICE_REG0_REG)内容，防止与WIFI共存时未清除
+PARA_WRITEM=4,0x531082d8,0x0;
+
+@打开DSP的时钟源门控
+PARA_WRITEM=4,0x51c4211c,1;
+
+@打开DSP0/DSP1的时钟源门控
+PARA_WRITEM=4,0x51c42134,3;
+
+@DSP子系统整体软复位
+PARA_WRITEM=4,0x51c42144,4;
+
+@dsp0 boot cfg
+@中断向量入口，需要和DSP版本匹配
+PARA_WRITEM=4,0x51e0a10c,0x500A8000;
+@栈地址，需要和DSP版本匹配
+PARA_WRITEM=4,0x51e0a110,0x588C0000;
+@DSS reg_base，SOC芯片已经规划好的地址
+PARA_WRITEM=4,0x51e0a114,0x51E00000;
+@local地址基地址，SOC芯片已经规划好的地址
+PARA_WRITEM=4,0x51e0a118,0x58800000;
+@global地址基地址，SOC芯片已经规划好的地址
+PARA_WRITEM=4,0x51e0a11c,0x50800000;
+@core reset后的程序入口地址，需要和DSP版本匹配
+PARA_WRITEM=4,0x51e0a108,0x500A9040;
+
+@DSP0软复位，此时DSS0会锁存上面配置的几个dsp_ctl寄存器到DSS0内部控制寄存器
+PARA_WRITEM=4,0x51c42144,5;
+
+@下载dsp0的code_image.bin到SRAM，下载的地址需要与SRAM的地址规划以及DSP版本匹配
+ADDR_FILE_FILES=1,0x500A8000,dsp0_code_image.bin;
+
+@下载dsp0的data_image.bin到DSP0的DTCM，下载的地址需要与DSP版本匹配
+ADDR_FILE_FILES=1,0x50802000,dsp0_data_image.bin;
+
+@dsp1 boot cfg
+@中断向量入口， 需要和DSP版本匹配
+PARA_WRITEM=4,0x51f0a10c,0x500C8000;
+@栈地址，需要和DSP版本匹配
+PARA_WRITEM=4,0x51f0a110,0x588C0000;
+@DSS reg_base，SOC芯片已经规划好的地址
+PARA_WRITEM=4,0x51f0a114,0x51F00000;
+@local地址基地址，SOC芯片已经规划好的地址
+PARA_WRITEM=4,0x51f0a118,0x58800000;
+@global地址基地址，SOC芯片已经规划好的地址
+PARA_WRITEM=4,0x51f0a11c,0x50900000; //
+@core reset后的程序入口地址，需要和DSP版本匹配
+PARA_WRITEM=4,0x51f0a108,0x500C9040;
+
+@DSP1软复位，此时DSS1会锁存上面配置的几个dsp_ctl寄存器到DSS1内部控制寄存器
+PARA_WRITEM=4,0x51c42144,7;
+
+@下载dsp1的code_image.bin到SRAM，下载的地址需要与SRAM的地址规划以及DSP版本匹配
+ADDR_FILE_FILES=1,0x500C8000,dsp1_code_image.bin;
+
+@下载dsp1的data_image.bin到DSP1的DTCM，下载的地址需要与DSP版本匹配
+ADDR_FILE_FILES=1,0x50902000,dsp1_data_image.bin;
+
+
+@关闭 GCPU M0/M1 WIFI侧0x4001_E000~0x4FFF_FFFF、0x0080_0000~0x3FFF_FFFF 、PCIE 0x8000_0000 ~0xFFFF_FFFF地址保护
+PARA_WRITEM=4,0x51c4233c,0x38;
+PARA_WRITEM=4,0x51c4236c,0x38;
+
+@配置1161 dbg-uart IO复用
+PARA_WRITEM=2,0x400004ac,0xc0;
+PARA_WRITEM=2,0x40000430,0xc0;
+PARA_WRITEM=2,0x40000404,0x2648;
+
+@plat cust
+PARA_PLAT_CUST=0x500081c4;
+
+@set gt firmware ok
+PARA_WRITEM=2,0x400008d8,0xbeaf;
+QUIT;

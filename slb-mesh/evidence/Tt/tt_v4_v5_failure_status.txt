@@ -1,0 +1,19 @@
+node=Tt role=tnode profile=tnode0
+link=TT_FAST_FAILOVER active_g=None bssid=None rssi=None ema=-50.0
+radio_ready=True reason=ready private_ioctl=True
+vendor_integrity=True reason=ready
+dataplane=RECOVERING peer=G2 failures=0 rtt_ms=17.589 recovery=FAST_FAILOVER last_recovery=FAST_FAILOVER recovery_count=1
+usb_power_guard=True
+udp=RUNNING rx=0 tx=0 drop=0 target=None
+last_switch=G1->G2 success=False trigger_to_connected_ms=None reason=confirmed_hard_failure_direct_known_bssid
+vap0      IEEE 802.11  Access Point: Not-Associated   
+          Link Quality:0  Signal level:0  Noise level:0
+          Rx invalid nwid:0  invalid crypt:0  invalid misc:0
+
+vap0      cfg:[SUCC]vap_role[1], vap_state[4], user_num[0]
+user_idx mac_addr
+
+vap0      cfg:[SUCC]
+DOMAIN_NAME:, CELL_ID:2, CHANNEL:375, RSSI:-49, DOMAIN_CNT:1, VENDOR_INFO_CNT:0
+BSS SCANED NUM:1.
+

@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+[[ ${EUID:-$(id -u)} -eq 0 ]] || { echo 'ERROR: run with sudo' >&2; exit 1; }
+[[ "$(tr -d '[:space:]' </etc/slb-mesh/node_id 2>/dev/null)" == Tt ]] || {
+  echo 'ERROR: Tt only' >&2; exit 2;
+}
+systemctl is-active --quiet slb-mesh.service || {
+  echo 'ERROR: slb-mesh.service is not active' >&2; exit 3;
+}
+
+status="$(timeout 3 slbctl status 2>/dev/null || true)"
+printf '%s\n' "$status"
+printf '%s\n' "$status" | grep -Eq '(^|[[:space:]])active_g=G2([[:space:]]|$)' || {
+  echo 'ERROR: Tt is not currently connected to G2; nothing changed.' >&2
+  exit 4
+}
+
+echo 'Releasing Tt from G2, restoring tnode0 radio settings and starting Mesh...'
+systemctl stop slb-mesh.service
+recover_service() {
+  trap - ERR
+  systemctl start slb-mesh.service || true
+  echo 'ERROR: radio preparation failed; Mesh service was started again for recovery.' >&2
+}
+trap recover_service ERR
+
+# ExecStopPost has closed vap0 through the real down_vap path.  Restore only
+# tnode0 runtime settings; do not reload modules and do not start another uspd.
+run_cfg() {
+  local output
+  output="$(timeout 2 iwpriv vap0 cfg "$1" 2>&1)" || {
+    printf '%s\n' "$output" >&2; return 1;
+  }
+  printf '%s\n' "$output"
+  printf '%s\n' "$output" | grep -q '\[SUCC\]' &&
+    ! printf '%s\n' "$output" | grep -Eq '\[FAIL\]|\[ERROR\]'
+}
+run_cfg 'channel 2813'
+run_cfg 'bw 20'
+run_cfg 'cell_id 1'
+run_cfg 'set_sec_auth_pwd 12345678'
+run_cfg 'rx_thread_switch on'
+timeout 2 ifconfig vap0 hw ether d4:a1:48:68:8f:00
+timeout 2 ifconfig vap0 192.168.1.100 netmask 255.255.255.0 up
+trap - ERR
+systemctl start slb-mesh.service
+
+for _ in $(seq 1 35); do
+  sleep 0.5
+  status="$(timeout 2 slbctl status 2>/dev/null || true)"
+  if printf '%s\n' "$status" | grep -Eq '(^|[[:space:]])active_g=G1([[:space:]]|$)' &&
+     printf '%s\n' "$status" | grep -Eq '(^|[[:space:]])link=CONNECTED([[:space:]]|$)'; then
+    printf '%s\n' "$status"
+    echo 'PASS: Tt returned to G1 after down_vap released G2.'
+    exit 0
+  fi
+done
+
+echo 'ERROR: G2 was released, but Tt did not confirm G1 within 17.5 s.' >&2
+echo 'The service remains active; inspect with: slbctl status' >&2
+exit 6

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星闪 Mesh 五板方案与自动切换施工单</title>
+<style>
+  :root{
+    --ink:#1f2328; --muted:#5b6572; --line:#d6dde4;
+    --gt:#2f6fb0; --gtbg:#e9f2fb; --t:#2f7d46; --tbg:#eaf6ee;
+    --bak:#b8731a; --warnbg:#fff6e5; --okbg:#eef7f0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+    font-size:14px; line-height:1.75;
+  }
+  .page{max-width:1080px;margin:0 auto;padding:36px 40px 60px;}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px;}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:22px;}
+  h2{font-size:18px;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);}
+  h3{font-size:15px;margin:22px 0 8px;}
+  p{margin:8px 0;}
+  ul,ol{margin:8px 0 8px 22px;padding:0;}
+  li{margin:4px 0;}
+  table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px;}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left;}
+  th{background:#f3f6f9;font-weight:600;white-space:nowrap;}
+  td code,p code,li code{background:#f2f4f7;border-radius:3px;padding:1px 4px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;}
+  pre.code{
+    background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--gt);
+    padding:12px 14px;overflow:auto;font-family:Consolas,"Courier New",monospace;
+    font-size:12.5px;line-height:1.65;margin:10px 0 16px;white-space:pre;
+  }
+  .lead{background:#f7f9fb;border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:14px 0 8px;}
+  .lead b{color:#0f3d6e;}
+  .warn{background:var(--warnbg);border:1px solid #efd39b;border-radius:6px;padding:12px 16px;margin:12px 0;}
+  .ok{background:var(--okbg);border:1px solid #c3e0cd;border-radius:6px;padding:12px 16px;margin:12px 0;}
+  .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;margin-right:6px;}
+  .tag.ok{background:#dff0e4;color:#205c33;border:0;padding:1px 7px;}
+  .tag.no{background:#fbe3e0;color:#8a2b20;border:0;padding:1px 7px;}
+  .tag.mid{background:#fdf0d8;color:#7a4a08;border:0;padding:1px 7px;}
+  figure{margin:16px 0 8px;}
+  figcaption{color:var(--muted);font-size:12.5px;text-align:center;margin-top:4px;}
+  .toc{columns:2;column-gap:36px;font-size:13px;}
+  .toc a{color:#23527c;text-decoration:none;}
+  .toc div{margin:3px 0;break-inside:avoid;}
+  .small{font-size:12.5px;color:var(--muted);}
+  .nobreak{break-inside:avoid;page-break-inside:avoid;}
+  .fill td{height:26px;}
+  @media print{
+    body{font-size:11.5pt;}
+    .page{max-width:none;padding:0;}
+    h2{break-after:avoid;page-break-after:avoid;}
+    table,pre.code,figure,.lead,.warn,.ok{break-inside:avoid;page-break-inside:avoid;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>星闪 Mesh 五板方案与自动切换施工单</h1>
+<div class="sub">
+版本 v0.2 · 2026-12-02<br>
+依据：《SLE三节点GT一体_项目资料_2026-11-30》（下称“GT 包”，负责“一块板同时当 G 和 T”）、《星闪Mesh_项目项目资料_2026-10-14》（下称“Mesh 包”，负责“三条路径 + 断链自动切换”）<br>
+硬件：3 块 BearPi-Pico H3863（绿板）+ 2 块润和 HiHope_NearLink_DK_WS63_V03（黑板）
+</div>
+
+<div class="lead">
+<b>先看这四条，能省两天：</b>
+<ol>
+  <li><b>分工照 GT 包：</b>3 块绿板 = B1/B2/B3，每块板承担原来一对 G+T；2 块黑板 = Tt/Tr，纯 T。</li>
+  <li><b>功能照 Mesh 包：</b>一共三条路径（正常 / B1–B3 遮挡 / B1 失效），一条断了自动改走另一条。原包用 GF61 + LubanCat 的 Python daemon 实现，这里要落到 WS63 固件里。</li>
+  <li><b>两种“自动跳”的成本完全不同：</b>遮挡是<b>本地改出口表</b>，不加新链路，可以做到 1 秒内；B1 失效必须让 <b>B2 重新去连 Tt</b>，3–6 秒，而且默认不回切。</li>
+  <li><b>他验证的是 2 跳，你要的是 3 跳。</b>GT 包自己写了“两跳以上未实现”“多组 GT 并存未测”。所以顺序必须是：先 4 板主链路（M2），再上第 5 板成环（M3），最后做 B1 失效（M4）。</li>
+</ol>
+</div>
+
+<div class="toc">
+  <div><a href="#s1">1. 目标拓扑与板卡分工</a></div>
+  <div><a href="#s2">2. 链路方向与三条路径</a></div>
+  <div><a href="#s3">3. 可以直接复用的部分</a></div>
+  <div><a href="#s4">4. 必须补的四件事</a></div>
+  <div><a href="#s5">5. 固件矩阵、编译与板级适配</a></div>
+  <div><a href="#s6">6. 施工顺序 M0–M4</a></div>
+  <div><a href="#s7">7. 上电、复位与恢复纪律</a></div>
+  <div><a href="#s8">8. 验收用例与切换指标</a></div>
+  <div><a href="#s9">9. 边界、风险与不要承诺的事</a></div>
+  <div><a href="#s10">10. 下一步</a></div>
+</div>
+
+<h2 id="s1">1. 目标拓扑与板卡分工</h2>
+
+<p>Mesh 包的原拓扑是 8 个节点：<code>Tt → G1 — T1 → G3 — T3 → G2 — T2 → G1 …</code>，其中每个 <code>G_i</code> 和 <code>T_i</code> 原来是一对板子，中间用网线（eth0）连。现在用一块 WS63 同时跑 G 和 T 两套栈，把“网线那一跳”变成“板内转发”，于是 <b>B1=G1+T1、B2=G2+T2、B3=G3+T3</b>，再加两端的 Tt、Tr，正好 5 块。</p>
+
+<figure class="nobreak">
+<svg viewBox="0 0 1060 620" width="100%" role="img" aria-label="五板拓扑图">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2f6fb0"/>
+    </marker>
+    <marker id="arb" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#b8731a"/>
+    </marker>
+  </defs>
+
+  <path d="M 200 250 L 486 98" stroke="#2f6fb0" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+  <text x="228" y="170" font-size="13" fill="#2f4f6f">① B1 → Tt</text>
+
+  <path d="M 280 298 L 414 298" stroke="#2f6fb0" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+  <text x="300" y="286" font-size="13" fill="#2f4f6f">② B1 → B2</text>
+
+  <path d="M 640 298 L 774 298" stroke="#2f6fb0" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+  <text x="660" y="286" font-size="13" fill="#2f4f6f">③ B2 → B3</text>
+
+  <path d="M 812 250 C 770 128, 262 128, 222 250" stroke="#2f6fb0" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+  <text x="452" y="120" font-size="13" fill="#2f4f6f">④ B3 → B1（T1 链路）</text>
+
+  <path d="M 862 346 L 578 498" stroke="#2f6fb0" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+  <text x="694" y="432" font-size="13" fill="#2f4f6f">⑤ B3 → Tr</text>
+
+  <path d="M 496 250 L 508 100" stroke="#b8731a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arb)"/>
+  <text x="404" y="196" font-size="12.5" fill="#8a5a12">⑥ B2 → Tt（备份）</text>
+
+  <rect x="460" y="30" width="140" height="66" rx="8" fill="#eaf6ee" stroke="#2f7d46" stroke-width="2"/>
+  <text x="530" y="58" text-anchor="middle" font-size="17" font-weight="600" fill="#205c33">Tt</text>
+  <text x="530" y="80" text-anchor="middle" font-size="12" fill="#205c33">纯 T · 0x61 · 润和</text>
+
+  <rect x="460" y="500" width="140" height="66" rx="8" fill="#eaf6ee" stroke="#2f7d46" stroke-width="2"/>
+  <text x="530" y="528" text-anchor="middle" font-size="17" font-weight="600" fill="#205c33">Tr</text>
+  <text x="530" y="550" text-anchor="middle" font-size="12" fill="#205c33">纯 T · 0x65 · 润和</text>
+
+  <rect x="60" y="250" width="220" height="96" rx="8" fill="#e9f2fb" stroke="#2f6fb0" stroke-width="2"/>
+  <text x="170" y="281" text-anchor="middle" font-size="17" font-weight="600" fill="#0f3d6e">B1 · GT1</text>
+  <text x="170" y="303" text-anchor="middle" font-size="12.5" fill="#24507a">G1 + T1 一体</text>
+  <text x="170" y="324" text-anchor="middle" font-size="12" fill="#24507a">地址 0x62 · BearPi</text>
+
+  <rect x="420" y="250" width="220" height="96" rx="8" fill="#e9f2fb" stroke="#2f6fb0" stroke-width="2"/>
+  <text x="530" y="281" text-anchor="middle" font-size="17" font-weight="600" fill="#0f3d6e">B2 · GT2</text>
+  <text x="530" y="303" text-anchor="middle" font-size="12.5" fill="#24507a">G2 + T2 一体</text>
+  <text x="530" y="324" text-anchor="middle" font-size="12" fill="#24507a">地址 0x63 · BearPi</text>
+
+  <rect x="780" y="250" width="220" height="96" rx="8" fill="#e9f2fb" stroke="#2f6fb0" stroke-width="2"/>
+  <text x="890" y="281" text-anchor="middle" font-size="17" font-weight="600" fill="#0f3d6e">B3 · GT3</text>
+  <text x="890" y="303" text-anchor="middle" font-size="12.5" fill="#24507a">G3 + T3 一体</text>
+  <text x="890" y="324" text-anchor="middle" font-size="12" fill="#24507a">地址 0x64 · BearPi</text>
+
+  <line x1="60" y1="585" x2="120" y2="585" stroke="#2f6fb0" stroke-width="2.2"/>
+  <text x="128" y="590" font-size="12.5" fill="#5b6572">主链路</text>
+  <line x1="210" y1="585" x2="270" y2="585" stroke="#b8731a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="278" y="590" font-size="12.5" fill="#5b6572">备份链路（仅 B1 失效时启用）</text>
+  <text x="640" y="590" font-size="12.5" fill="#5b6572">箭头 = 谁发起连接（client → server）</text>
+</svg>
+<figcaption>图 1 五板逻辑拓扑：3 块 GT 一体板组成有向环，Tt、Tr 挂在两端</figcaption>
+</figure>
+
+<h3>1.1 原 8 节点到 5 板的对应关系</h3>
+<table>
+  <tr><th>原节点</th><th>原载体（Mesh 包）</th><th>新载体</th><th>关键变化</th></tr>
+  <tr><td>G1 + T1</td><td>两块 LubanCat，eth0 点对点 172.20.12.0/30</td><td>B1 单板（绿）</td><td>网线一跳改为板内转发</td></tr>
+  <tr><td>G2 + T2</td><td>两块 LubanCat，172.20.22.0/30</td><td>B2 单板（绿）</td><td>同上</td></tr>
+  <tr><td>G3 + T3</td><td>两块 LubanCat，172.20.32.0/30</td><td>B3 单板（绿）</td><td>同上</td></tr>
+  <tr><td>Tt</td><td>LubanCat + GF61</td><td>黑板 A（润和 WS63）</td><td>只保留 T 角色，不做业务选路</td></tr>
+  <tr><td>Tr</td><td>LubanCat + GF61</td><td>黑板 B（润和 WS63）</td><td>只保留 T 角色，作为数据终点</td></tr>
+</table>
+
+<h3>1.2 两块黑板与绿板不是同一块板，先解决板级差异</h3>
+<table>
+  <tr><th>项</th><th>绿板</th><th>黑板</th><th>影响</th></tr>
+  <tr><td>板卡</td><td>BEARPI Pico H3863</td><td>润和 HiHope_NearLink_DK_WS63_V03（模组 HH-SPARK-H63C）</td><td>同为 WS63/Hi3863 系列，指令集一致</td></tr>
+  <tr><td>USB</td><td>Type-C，板载 USB-TL 转串口</td><td>Type-C，板载 USB 转串口</td><td>都能出 COM 口，但 COM 号不同</td></tr>
+  <tr><td>日志/数据串口</td><td>按 BearPi 的 <code>CONFIG_UART_TXD_PIN/RXD_PIN</code></td><td>板上引出 TXD1/RXD1，板载转串口接哪一路要以原理图为准</td><td><b>固件 UART 引脚不匹配时，板子能跑但串口 0 字节</b></td></tr>
+  <tr><td>Flash/分区</td><td>按 BearPi 目标配置</td><td>模组容量可能不同</td><td>烧录失败或跑不起来时先核对分区表</td></tr>
+</table>
+
+<div class="warn">
+<b>M0 必须单独验黑板：</b>先烧一个纯 server 镜像到润和板，115200 看有没有 <code>APP|[SYS INFO]</code> 和 <code>node addr</code>。<b>没有日志不等于 SLE 代码错</b>，先改 <code>CONFIG_SLE_UART_BUS</code>、<code>CONFIG_UART_TXD_PIN</code>、<code>CONFIG_UART_RXD_PIN</code>，或换润和对应的 flash 分区配置。两块黑板和绿板的 COM 口、日志口不要假设一致。
+</div>
+
+<p class="small">另外，两块黑板实物不完全一样：一块是带金属屏蔽罩的 <code>HH-SPARK-H63C</code> 模组，另一块是裸片方案，丝印都写 <code>HiHope_NearLink_DK_WS63_V03</code>。M0 要分别记录“哪块是哪块”，固件先按同一镜像烧；若其中一块无日志/烧不进，再单独给它做板级配置，不要因此怀疑另一块。</p>
+
+<h2 id="s2">2. 链路方向与三条路径</h2>
+
+<p>星闪里 <b>G 是 client（扫描、发起连接）</b>，<b>T 是 server（广播、被连接）</b>。所以“谁连谁”由角色决定，不是由数据流向决定。5 板一共 5 条主链路 + 1 条备份链路：</p>
+
+<table>
+  <tr><th>编号</th><th>链路</th><th>发起方（client，G 侧）</th><th>被连方（server，T 侧）</th><th>原拓扑对应</th><th>作用</th></tr>
+  <tr><td>①</td><td>B1 → Tt</td><td>B1 的 G1 侧</td><td>Tt</td><td>Tt–G1</td><td>主入口</td></tr>
+  <tr><td>②</td><td>B1 → B2</td><td>B1 的 G1 侧</td><td>B2 的 T2 侧</td><td>T2–G1</td><td>环边 / 备份入口</td></tr>
+  <tr><td>③</td><td>B2 → B3</td><td>B2 的 G2 侧</td><td>B3 的 T3 侧</td><td>T3–G2</td><td>环边</td></tr>
+  <tr><td>④</td><td>B3 → B1</td><td>B3 的 G3 侧</td><td>B1 的 T1 侧</td><td>T1–G3</td><td>环边 / 主链路</td></tr>
+  <tr><td>⑤</td><td>B3 → Tr</td><td>B3 的 G3 侧</td><td>Tr</td><td>Tr–G3</td><td>主出口</td></tr>
+  <tr><td>⑥</td><td>B2 → Tt（备份）</td><td>B2 的 G2 侧</td><td>Tt</td><td>Tt–G2</td><td>仅 B1 失效时启用</td></tr>
+</table>
+
+<p class="small">表中“B1 的 G1 侧”不是另一块板，而是 B1 内部与 G1 对应的 client 栈；同理“B1 的 T1 侧”是 B1 内部与 T1 对应的 server 栈。这就是 GT 一体。</p>
+
+<h3>2.1 三条业务路径</h3>
+<table>
+  <tr><th>路径</th><th>逻辑路径</th><th>实际经过的链路</th><th>触发条件</th><th>是否新增链路</th></tr>
+  <tr><td>A 正常</td><td>Tt → G1 → T1 → G3 → Tr</td><td>① → B1 → ④ → B3 → ⑤</td><td>—</td><td>否</td></tr>
+  <tr><td>B 遮挡</td><td>Tt → G1 → T2 → G2 → T3 → G3 → Tr</td><td>① → B1 → ② → B2 → ③ → B3 → ⑤</td><td>④ 断</td><td>否，②③本来就在</td></tr>
+  <tr><td>C B1 失效</td><td>Tt → G2 → T3 → G3 → Tr</td><td>⑥ → B2 → ③ → B3 → ⑤</td><td>B1 整体失联</td><td>是，必须新建 ⑥</td></tr>
+</table>
+
+<div class="ok">
+<b>这是整个方案最重要的一条：</b>路径 B 不需要新建任何连接，只是 B1、B3 各自把出口从 ④ 改到 ②/③。所以它可以做到“断一条、立刻跳”，而且没有额外的射频建链风险。路径 C 才需要 B2 重新连 Tt，慢且不确定。演示时优先讲路径 B。
+</div>
+
+<h3>2.2 不能加的链路</h3>
+<table>
+  <tr><th>必须存在</th><th>禁止添加</th><th>原因</th></tr>
+  <tr><td>① B1→Tt、② B1→B2、③ B2→B3、④ B3→B1、⑤ B3→Tr</td><td>B2→B1（G2→T1）</td><td>Mesh 包《DESIGN_NOTES》明确写“T1 绝不能把 G2 配成备份”；两板之间也会出现双向双链路</td></tr>
+  <tr><td>⑥ B2→Tt 仅在 B1 失效时建立</td><td>B1→B3（G1→T3）、B3→B2 反向</td><td>同一对板会形成两条 SLE 链路，单射频调度不住，也破坏原有的非对称设计</td></tr>
+</table>
+
+<p class="small"><code>topology.json</code> 的 <code>possible_edges</code> 是“历史上出现过的边”，不是施工清单；里面的 T1–G2 已被设计文档否定，不要照着全接。</p>
+
+<h2 id="s3">3. 可以直接复用的部分</h2>
+
+<table>
+  <tr><th>能力</th><th>他的证据</th><th>我们怎么用</th></tr>
+  <tr><td>一块板同时当 G + T（双栈）</td><td>GT 常态化持有 2 条链路：<code>[+] conn_id:0x01, total:2</code></td><td>直接作为 B1/B2/B3 的基线</td></tr>
+  <tr><td>双向透传</td><td><code>[GT] G-&gt;T 10 bytes</code>、<code>[GT] T-&gt;G 12 bytes</code></td><td>把“唯一的另一个口”换成“表里指定的口”</td></tr>
+  <tr><td>服务发现延后、回调早注册</td><td>0.5 秒完成发现；否则 10 秒超时断开</td><td>不要回退这两处补丁</td></tr>
+  <tr><td>顺序守卫 + 看门狗</td><td>T 没连上不广播；卡死 3 轮强制重扫</td><td>保留，把“T 链路”判据改成“client 端口”</td></tr>
+  <tr><td>烧录与上电纪律</td><td>30 秒内按 Reset；烧完必须拔插；T→GT→G</td><td>5 板照用，顺序见第 7 节</td></tr>
+  <tr><td>地址与身份核对</td><td><code>tail:ce3861/ce3862</code> 判板</td><td>改成固定地址表后，仍用 tail 判板</td></tr>
+  <tr><td>默认连接参数</td><td>0x1F4 / 0x1F3；改过更糟</td><td>不要动</td></tr>
+</table>
+
+<div class="ok">
+<b>结论：</b>他的“双栈骨架 + 发现/注册时序 + 看门狗 + 烧录流程”可以原样保留；要改的是“连接槽位只有一份”“转发目标写死”“断链一刀切”这三类代码，不是推翻重写。
+</div>
+
+<h2 id="s4">4. 必须补的四件事</h2>
+
+<h3>4.1 端口表：把“一个 T 连接 + 一个 G 连接”改成 N 个端口</h3>
+
+<p><b>现状：</b><code>sle_uart_server_adv.c</code> 里 <code>g_gt_t_conn</code> / <code>g_gt_t_handle</code> / <code>g_gt_g_conn</code> 各只有一个；<code>sle_uart_server.c</code> 的断链回调里 <code>gt_link_state_changed(0)</code> 和 <code>t1_on_disconnect()</code> 会把“所有链路”一起判死。三块板各带 2–3 条链路时，这些都会互相覆盖。</p>
+
+<p><b>改法：</b>每块板编译期带一张端口配置表，运行时填 conn_id / handle / alive：</p>
+
+<pre class="code">#define SIDE_CLIENT 0   /* 我发起，对端是 T（server） */
+#define SIDE_SERVER 1   /* 被连，对端是 G（client） */
+#define PORT_MAX    3
+
+typedef struct {
+    uint8_t  side;
+    uint8_t  tail;      /* 对端地址尾字节，例如 0x61 */
+    uint16_t conn_id;
+    uint16_t handle;    /* 仅 client 侧有效，发现服务后填 */
+    uint8_t  alive;
+    uint32_t last_rx;   /* 应用心跳用，可先不用 */
+} mesh_port_t;
+
+static mesh_port_t g_port[PORT_MAX];
+
+static mesh_port_t *port_find(uint8_t side, uint16_t conn_id);
+static mesh_port_t *port_find_tail(uint8_t tail);</pre>
+
+<p><b>落点：</b></p>
+<ul>
+  <li><code>sle_uart_server.c</code> 的 <code>sle_connect_state_changed_cbk</code>：连接/断开时按 <code>addr[5]</code> 匹配端口，只改对应端口，<b>不要</b>再全局清标志。</li>
+  <li><code>sle_uart_server_adv.c</code> 的 <code>gt_find_property_cbk</code>：按 <code>conn_id</code> 存 handle，不能只存最后一个。</li>
+  <li><code>sle_uart_server_adv.c</code> 的 <code>gt_notification_cbk</code>：入参 <code>conn_id</code> 就是入端口，交给转发器。</li>
+  <li><code>sle_uart.c</code> 的 <code>ssaps_server_write_request_cbk</code>：同样带 <code>conn_id</code>，交给转发器。</li>
+</ul>
+
+<h3>4.2 静态出口表：按“从哪个口进来”决定“从哪个口出去”</h3>
+
+<p><b>为什么不用“转给另一个口”：</b>M2 每块板只有 2 个端口时确实可以；但 M3 三块板各有 3 个端口，一旦“另一个口”不唯一，就会走错方向，环网还可能形成回环。用“入端口 → 出口”的静态表，行为确定、可打印、可核对。</p>
+
+<table>
+  <tr><th>板</th><th>入端口（对端 tail）</th><th>主出口</th><th>备出口</th><th>说明</th></tr>
+  <tr><td>B1</td><td>0x61（Tt）</td><td>0x64（B3）</td><td>0x63（B2）</td><td>正常走 ④；④ 断走 ②</td></tr>
+  <tr><td>B1</td><td>0x64（B3）</td><td>0x61（Tt）</td><td>—</td><td>回程</td></tr>
+  <tr><td>B1</td><td>0x63（B2）</td><td>0x61（Tt）</td><td>—</td><td>备份回程</td></tr>
+  <tr><td>B2</td><td>0x62（B1）</td><td>0x64（B3）</td><td>—</td><td>备份正向</td></tr>
+  <tr><td>B2</td><td>0x64（B3）</td><td>0x62（B1）</td><td>0x61（Tt）</td><td>B1 失效时改投 Tt</td></tr>
+  <tr><td>B2</td><td>0x61（Tt）</td><td>0x64（B3）</td><td>—</td><td>B1 失效时的正向</td></tr>
+  <tr><td>B3</td><td>0x62（B1）</td><td>0x65（Tr）</td><td>—</td><td>主链路正向</td></tr>
+  <tr><td>B3</td><td>0x65（Tr）</td><td>0x62（B1）</td><td>0x63（B2）</td><td>④ 断时改投 B2</td></tr>
+  <tr><td>B3</td><td>0x63（B2）</td><td>0x65（Tr）</td><td>—</td><td>备份正向</td></tr>
+</table>
+
+<p><b>转发器骨架（约 60 行，不涉及新的协议栈 API）：</b></p>
+
+<pre class="code">static void mesh_forward(uint8_t in_side, uint16_t conn_id,
+                         const uint8_t *data, uint16_t len)
+{
+    mesh_port_t *in = port_find(in_side, conn_id);
+    if (in == NULL || in->alive == 0) return;
+
+    uint8_t out_tail = route_lookup(in->tail);          /* 主出口 */
+    mesh_port_t *out = port_find_tail(out_tail);
+    if (out == NULL || out->alive == 0) {               /* 主出口断，查备出口 */
+        out_tail = route_backup(in->tail);
+        out = port_find_tail(out_tail);
+    }
+    if (out == NULL || out->alive == 0) return;         /* 或进 256B 缓存 */
+
+    if (out->side == SIDE_SERVER) {
+        (void)sle_uart_server_notify_conn(out->conn_id, data, len);
+    } else {
+        ssapc_write_param_t p = {0};
+        p.handle   = out->handle;
+        p.type     = SSAP_PROPERTY_TYPE_VALUE;
+        p.data     = (uint8_t *)data;
+        p.data_len = len;
+        (void)ssapc_write_req(0, out->conn_id, &p);
+    }
+    osal_printk("[FWD] in=%02x out=%02x len=%d\r\n", in->tail, out->tail, len);
+}</pre>
+
+<p>两个入口只改一行：<code>ssaps_server_write_request_cbk</code> 里把原来的 <code>gt_forward_to_t(...)</code> 换成 <code>mesh_forward(SIDE_SERVER, conn_id, ...)</code>；<code>gt_notification_cbk</code> 里换成 <code>mesh_forward(SIDE_CLIENT, conn_id, ...)</code>。</p>
+
+<h3>4.3 自动切换：两条路径、两种检测</h3>
+
+<p>“断一条自动跳”不是一个开关，而是“端口死亡 → 查备出口 → 必要时重建链路”三件事。按 Mesh 包的三条路径，拆成两个动作：</p>
+
+<table>
+  <tr><th>动作</th><th>对应路径</th><th>切换点</th><th>具体动作</th><th>目标耗时</th></tr>
+  <tr><td>局部改路</td><td>B 遮挡</td><td>B1、B3</td><td>B1：入 0x61 的出口 0x64→0x63；B3：入 0x65 的出口 0x62→0x63</td><td>检测到即切，&lt;100ms；检测本身见下</td></tr>
+  <tr><td>端点重连</td><td>C B1 失效</td><td>B2、Tt</td><td>B2 的 0x62 端口持续断 3 秒后，扫 0x61 并连 Tt；之后入 0x61→0x64、入 0x64→0x61</td><td>3–6 秒</td></tr>
+</table>
+
+<p><b>检测有两种档次，按演示要求选：</b></p>
+<table>
+  <tr><th>档次</th><th>做法</th><th>遮挡发现时间</th><th>代价</th></tr>
+  <tr><td>L1 链路状态</td><td>只用 <code>sle_connect_state_changed_cbk</code> 的 DISCONNECTED</td><td>软件立刻处理，但物理遮挡要等监督超时，约 5 秒（0x1F4）</td><td>零新增代码，M2/M3 先用它</td></tr>
+  <tr><td>L2 应用心跳</td><td>每个端口 200ms 发 4 字节探针，连续 3 次没收到判死</td><td>约 0.6–1.0 秒</td><td>加一个定时任务和一个探针过滤；能对上 Mesh 包 &lt;1s 的验收目标</td></tr>
+</table>
+
+<pre class="code">/* 心跳：200ms 一次，3 次收不到判死；任何数据/探针都刷新 last_rx */
+#define HB_MS      200
+#define HB_MISS    3
+
+static void mesh_heartbeat_tick(void)
+{
+    uint32_t now = osal_get_tick_ms();
+    for (uint8_t i = 0; i < PORT_MAX; i++) {
+        if (g_port[i].alive == 0) continue;
+        if ((now - g_port[i].last_rx) &gt; (HB_MS * HB_MISS)) {
+            port_mark_down(&amp;g_port[i], "hb timeout");
+            continue;
+        }
+        mesh_send_probe(&amp;g_port[i]);          /* 4 字节，收端过滤，不转发 */
+    }
+}
+
+static void mesh_on_data(uint8_t side, uint16_t conn_id,
+                         const uint8_t *data, uint16_t len)
+{
+    mesh_port_t *p = port_find(side, conn_id);
+    if (p != NULL) { p-&gt;last_rx = osal_get_tick_ms(); p-&gt;alive = 1; }
+    if (is_probe(data, len)) return;          /* 心跳不进入业务 */
+    mesh_forward(side, conn_id, data, len);
+}
+
+/* 重连不要放在回调里，交给任务线程（GT 包踩过的坑） */
+static void mesh_failover(mesh_port_t *dead)
+{
+    osal_printk("[FAILOVER] tail=%02x down, route switch\r\n", dead-&gt;tail);
+    if (dead-&gt;tail == 0x62 &amp;&amp; g_self_node == NODE_B2) {
+        g_rejoin_tt_at = osal_get_tick_ms() + 3000;   /* 3 秒后再扫 Tt */
+    }
+}</pre>
+
+<div class="warn">
+<b>三个必须遵守的边界：</b>
+<ul>
+  <li><b>不回切。</b>Mesh 包的 <code>fast_link.failback.enabled</code> 就是 <code>false</code>；我们同样默认关闭。B1 恢复后如果自动回切，Tt 的“最后连接”会来回变，数据可能走到旧口。回切用手动：重启 B1 与 Tt/B2，清掉旧会话。</li>
+  <li><b>不在广播/服务状态下硬扫。</b>B2 重连 Tt 必须走任务线程，并且先停广播、再扫、连上后恢复广播；否则会重演 GT 包“G 先连进来，T 永远连不上”的 10 秒断链。</li>
+  <li><b>Tt 的通知只发给“最后一个连接”。</b><code>sle_uart_server_send_report_by_handle</code> 用的是 <code>g_sle_conn_hdl</code>，所以 B1 和 B2 不能长期同时连 Tt；否则数据会串到后连的那块板。</li>
+</ul>
+</div>
+
+<h3>4.4 断链判据与广播门控</h3>
+
+<p><b>现状的两个坑：</b></p>
+<ul>
+  <li>任何一条连接断开都会触发 <code>gt_link_state_changed(0)</code> / <code>t1_on_disconnect()</code>，把“T 链路正常”误判成“全断”，进而停止广播、强制重扫。三端口下会频繁误动作。</li>
+  <li>广播门控是“T 链路没通就不广播”。在环网里，B1 等 B2、B2 等 B3、B3 等 B1，会形成启动死锁。</li>
+</ul>
+
+<p><b>改法：</b></p>
+<ol>
+  <li>断链只清对应端口；<code>g_gt_t_link_alive</code> 改成 <code>client_alive_count() &gt; 0</code>。</li>
+  <li>广播门控改成“<b>至少一个 client 端口 alive 就允许广播</b>”，并在每个 client 端口连上时重新调一次 <code>sle_uart_server_adv_init()</code>。</li>
+  <li>加 20 秒兜底：到点仍没有 client 端口，也强制广播一次，避免某块板永远静默。</li>
+</ol>
+
+<h2 id="s5">5. 固件矩阵、编译与板级适配</h2>
+
+<h3>5.1 五个镜像</h3>
+
+<table>
+  <tr><th>镜像</th><th>烧到</th><th>角色</th><th>固定地址尾</th><th>client 目标</th><th>预期被谁连（server）</th><th>出口表</th></tr>
+  <tr><td>F-B1</td><td>绿板 1</td><td>GT 中继</td><td>0x62</td><td>0x61（Tt）、0x63（B2）</td><td>0x64（B3）</td><td>见 4.2 B1</td></tr>
+  <tr><td>F-B2</td><td>绿板 2</td><td>GT 中继</td><td>0x63</td><td>0x64（B3）；0x61（Tt，仅失效时）</td><td>0x62（B1）</td><td>见 4.2 B2</td></tr>
+  <tr><td>F-B3</td><td>绿板 3</td><td>GT 中继</td><td>0x64</td><td>0x62（B1）、0x65（Tr）</td><td>0x63（B2）</td><td>见 4.2 B3</td></tr>
+  <tr><td>F-Tt</td><td>黑板 A</td><td>纯 T（server）</td><td>0x61</td><td>无</td><td>0x62（B1）、0x63（B2 备份）</td><td>无</td></tr>
+  <tr><td>F-Tr</td><td>黑板 B</td><td>纯 T（server）</td><td>0x65</td><td>无</td><td>0x64（B3）</td><td>无</td></tr>
+</table>
+
+<p class="small">5 个镜像全部用 <b>SERVER</b> 构建（GT 的 client 栈已经编在 SERVER 固件里）。CLIENT 构建只在 M1 临时借一块板当 G 时用一次。</p>
+
+<h3>5.2 地址定死，别再让 MAC 决定</h3>
+
+<p>GT 包的地址是 <code>01:02:03:MAC[3]:MAC[4]:(MAC[5]^偏移)</code>，5 块板里只要有两块 MAC 低字节相同、偏移又相同，就会撞地址。5 板方案直接写死：</p>
+
+<pre class="code">/* 每块板只改最后一个字节；不要再用 gap_ble_get_local_addr 覆盖 */
+static unsigned char local_addr[6] = {0x01,0x02,0x03,0xCE,0x38,0x62};  /* B1 */
+/* B2: ...0x63   B3: ...0x64   Tt: ...0x61   Tr: ...0x65 */</pre>
+
+<p>如果现场发现与已有设备冲突，再退回“MAC^偏移”方案，并逐板读 <code>node addr</code> 日志核对尾字节。</p>
+
+<h3>5.3 编译与烧录命令（沿用 GT 包）</h3>
+
+<pre class="code">$env:PATH = "C:\tools\ninja;$env:PATH"
+$sdk = 'D:\s'
+$cfg = "$sdk\build\config\target_config\ws63\menuconfig\acore\ws63_liteos_app.config"
+
+# 切 SERVER
+$c = Get-Content $cfg
+$c = $c | Where-Object { $_ -notmatch 'SLE_UART_SERVER_1_VS_8|SLE_UART_CLIENT_1_VS_8' }
+$c += 'CONFIG_SAMPLE_SUPPORT_SLE_UART_SERVER_1_VS_8=y'
+Set-Content -LiteralPath $cfg -Value $c
+
+Remove-Item "$sdk\output" -Recurse -Force
+powershell -ExecutionPolicy Bypass -File '<GT包>\02_补丁脚本\build_sle.ps1' -SdkDir $sdk
+
+# 产物改名保存，避免下一块覆盖
+Copy-Item "$sdk\output\ws63\fwpkg\ws63-liteos-app\ws63-liteos-app_load_only.fwpkg" `
+          '.\fwpkg\F-B1_0x62.fwpkg' -Force</pre>
+
+<pre class="code">$toolDir = 'C:\Program Files\HiSpark Studio\tools\BurnToolCmd'
+&amp; "$toolDir\BurnToolCmd.exe" --burn -n ws63 -m serial COMx 115200 0 0 `
+   -f '.\fwpkg\F-B1_0x62.fwpkg' -re 1 -c 0</pre>
+
+<p><b>烧录三条铁律（他踩过的）：</b>固件用 <code>load_only.fwpkg</code>；工具启动后 30 秒内按板上 Reset；烧完必须拔插一次，否则板子停在下载模式、不运行新固件。</p>
+
+<h3>5.4 润和黑板要单独做一次板级适配</h3>
+<ul>
+  <li><b>USB 转串口接哪一路 UART</b>：润和板引出了 TXD1/RXD1，但板载 USB 转串口未必接 UART1。以润和原理图/例程为准，必要时改 <code>CONFIG_SLE_UART_BUS</code> 与 <code>CONFIG_UART_TXD_PIN/RXD_PIN</code>。</li>
+  <li><b>Flash 与分区</b>：模组容量与 BearPi 可能不同，烧录报错先核对分区表和 <code>load_only</code> 包大小。</li>
+  <li><b>按键与复位</b>：润和板有 RST；烧录时同样要按板上 Reset，不是拔插代替。</li>
+  <li><b>先跑纯 server 再加 GT</b>：黑板只做 T，先用最简 server 固件验证“能烧、能打印、能被连”，不要一上来就烧 GT 固件。</li>
+</ul>
+
+<h2 id="s6">6. 施工顺序 M0–M4</h2>
+
+<p>顺序不能反：先证明板子和工具链，再证明他的两跳，再扩到三跳，再加第五块，最后做失效切换。每一步都有明确的“通过/不通过”，不通过就停在当前步。</p>
+
+<h3>M0 硬件与工具核验（0.5–1 小时）</h3>
+<table>
+  <tr><th>项</th><th>操作</th><th>通过判据</th><th>不通过怎么办</th></tr>
+  <tr><td>USB 识别</td><td>5 块板逐一插电脑，设备管理器看 COM 口</td><td>5/5 有 COM 口</td><td>换数据线；充电线只有电没有 COM</td></tr>
+  <tr><td>绿板</td><td>烧纯 server 镜像，115200 看日志</td><td>3/3 有 <code>node addr</code>，尾字节可改</td><td>查 BearPi 的 UART/flash 配置</td></tr>
+  <tr><td>黑板</td><td>同样烧纯 server 镜像</td><td>2/2 有 <code>APP|[SYS INFO]</code> 和 <code>node addr</code></td><td>改 <code>CONFIG_SLE_UART_BUS</code>/UART 引脚/分区，不要先怀疑 SLE 代码</td></tr>
+  <tr><td>地址</td><td>按 62/63/64/61/65 逐块确认</td><td>5 个尾字节互不相同</td><td>写不进去就退回 MAC^偏移，逐板记录</td></tr>
+  <tr><td>供电</td><td>用电脑 USB 或有源 HUB；不要用充电宝</td><td>上电即打印，不复位</td><td>换 5V 电源/有源 HUB</td></tr>
+</table>
+
+<p><b>M0 结束必须产出一张表：</b>物理板 → 颜色/丝印 → COM 口 → 地址尾 → 贴的标签。GT 包明确写过“认错板子浪费两小时”，5 块板只会更乱。</p>
+
+<h3>M1 复刻他的三节点链路（约 1 小时）</h3>
+<p><b>目的：</b>证明 SDK、烧录、上电顺序、日志判据在这 5 块板上成立，先不动任何新代码。</p>
+<ol>
+  <li>Tt 烧 <b>F-Tt</b>（纯 server，0x61）；B1 烧他的 <b>GT 固件</b>（0x62，目标 0x61）；B2 <b>临时</b>烧 CLIENT 固件当 G。</li>
+  <li>上电顺序：Tt → 等 5 秒 → B1 → 等 10 秒 → G。</li>
+  <li>期望日志：B1 出现 <code>[GT] T handle:0x02 conn:0</code>，随后 <code>total:2</code>；G 出现 <code>target hit ...62</code>；G 串口发 <code>0HELLO</code>，Tt 打印；Tt 串口发任意数据，G 打印。</li>
+</ol>
+<p><b>通过判据：</b>双向数据通、60 秒内无 10 秒周期断链。<b>不通过：</b>先查地址、线、上电顺序，不要改连接参数。</p>
+
+<h3>M2 四板主链路：Tt → B1 → B3 → Tr（约 0.5–1 天，需要改代码）</h3>
+<p><b>目的：</b>用最少的板子跑通“三跳、两个中继”，这是能对外演示的最小闭环。</p>
+<table>
+  <tr><th>板</th><th>镜像</th><th>端口</th></tr>
+  <tr><td>B1</td><td>他的 GT 原样（0x62，client 目标 0x61）</td><td>client→Tt；server←B3</td></tr>
+  <tr><td>B3</td><td>新转发固件 F-B3（0x64，client 目标 0x62、0x65）</td><td>client→B1；client→Tr；server 空闲</td></tr>
+  <tr><td>Tt</td><td>F-Tt（0x61）</td><td>纯 server</td></tr>
+  <tr><td>Tr</td><td>F-Tr（0x65）</td><td>纯 server</td></tr>
+</table>
+<p><b>为什么 B1 可以不改：</b>他的 GT 逻辑正好是“一个 client 连 T（0x61）+ 一个 server 被 G 连（0x64）”，B1 在 M2 就是这个形态，原样可用。B3 需要两个 client 口和 client→client 转发，是这一步唯一的新代码。</p>
+<p><b>上电：</b>Tt → Tr → B1 → B3。<b>判据：</b>B1 端口表 2 条、B3 端口表 2 条；Tt 发 <code>HELLO-MESH-0001</code>，Tr 原样打印；反向也通；日志出现 <code>[FWD] in=61 out=64</code> 和 <code>[FWD] in=62 out=65</code>。</p>
+
+<h3>M3 五板成环 + 路径 B 自动切换（约 1–2 天，风险最高）</h3>
+<p><b>目的：</b>把三组 GT 全部接入，形成 ①—⑤ 的有向环；然后断开 ④，验证数据自动改走 ②③。</p>
+<table>
+  <tr><th>板</th><th>镜像</th><th>端口（3/2/3）</th></tr>
+  <tr><td>B1</td><td>F-B1（0x62）</td><td>client→Tt(61)、client→B2(63)、server←B3(64)</td></tr>
+  <tr><td>B2</td><td>F-B2（0x63）</td><td>server←B1(62)、client→B3(64)、client→Tt(61，备份)</td></tr>
+  <tr><td>B3</td><td>F-B3（0x64）</td><td>client→B1(62)、client→Tr(65)、server←B2(63)</td></tr>
+</table>
+<p><b>先做单点验证：</b>只给 B1 加第二个 client 目标 0x63，看它在“已广播、已有一条 server 连接”的情况下能否建起第二条 client 链路。日志出现 <code>[PORT] add side=C tail=63 conn=x</code> 才算过。</p>
+<p><b>再验切换：</b>只断 ④（遮挡或串口断开 B3→B1），不要断电整块板。期望 B1 打印 <code>[FAILOVER] tail=64</code>，B3 打印 <code>[FAILOVER] tail=62</code>，随后业务日志出现 <code>[FWD] in=61 out=63</code>、<code>[FWD] in=62 out=64</code>、<code>[FWD] in=63 out=65</code>。</p>
+<p><b>通过判据：</b>三块板端口数 3/2/3；切换后数据仍到 Tr；环网静默 60 秒无重复包、无 watchdog 重扫。<b>不通过：</b>退回 M2，B2 只做“上电展示、不接入”，汇报时明确写“三组硬件到位，B2 链路待验证”。</p>
+
+<h3>M4 B1 失效与路径 C（0.5–1 天）</h3>
+<p><b>目的：</b>验证“整块 B1 掉电，Tt 被 B2 接管”。这是三条路径里最难、也最容易被讲成“无缝漫游”的一步。</p>
+<ol>
+  <li>B2 的 0x62 端口断开并持续 3 秒后，任务线程停广播、扫 0x61、连 Tt。</li>
+  <li>连上后 B2 端口表变成 0x61（client）、0x64（client），出口：入 0x61→0x64、入 0x64→0x61。</li>
+  <li>期望日志：<code>[FAILOVER] tail=62 down</code> → <code>[PORT] add side=C tail=61</code> → <code>[FWD] in=61 out=64</code>。</li>
+</ol>
+<p><b>目标耗时：</b>触发 3 秒 + 建链 0.5–3 秒，合计 3.5–6 秒；与 Mesh 包 Tt 切 G2 的 3–5 秒同量级。<b>不要承诺 1 秒内。</b></p>
+<p><b>回切：</b>手动。重启 B1，并重启 Tt/B2 清旧会话；否则 Tt 的“最后连接”会在 B1/B2 之间跳。</p>
+
+<h2 id="s7">7. 上电、复位与恢复纪律</h2>
+
+<table>
+  <tr><th>顺序</th><th>板</th><th>等待</th><th>原因</th></tr>
+  <tr><td>1</td><td>Tt</td><td>5 秒</td><td>纯 T 先广播，作为 B1 的入口</td></tr>
+  <tr><td>2</td><td>Tr</td><td>5 秒</td><td>纯 T 先广播，作为 B3 的出口</td></tr>
+  <tr><td>3</td><td>B1</td><td>10 秒</td><td>连上 Tt 后才有资格广播，供 B3 接入</td></tr>
+  <tr><td>4</td><td>B3</td><td>10 秒</td><td>连 B1、连 Tr，之后广播供 B2 接入</td></tr>
+  <tr><td>5</td><td>B2</td><td>—</td><td>连 B3，广播供 B1 补连</td></tr>
+</table>
+
+<ul>
+  <li>某块板 0 字节输出：先拔插一次；仍无输出就重烧（GT 包验证 6 次有效）。</li>
+  <li>断电静置、按 Reset 对“协议栈疲劳”无效，只能重烧。</li>
+  <li>烧录前先关掉串口监听，否则报 <code>Open serial port failed</code>。</li>
+  <li>不要同时启用 <code>starlink_gnode/tnode.service</code>；本方案不涉及，但别让旧自启动抢射频。</li>
+</ul>
+
+<h2 id="s8">8. 验收用例与切换指标</h2>
+
+<table>
+  <tr><th>编号</th><th>阶段</th><th>操作</th><th>期望现象</th><th>日志判据</th></tr>
+  <tr><td>T1</td><td>M1</td><td>G 串口发 <code>0HELLO</code></td><td>Tt 打印 HELLO</td><td>B1 <code>G-&gt;T</code>；反向 <code>T-&gt;G</code></td></tr>
+  <tr><td>T2</td><td>M2</td><td>Tt 发 <code>HELLO-MESH-0001</code></td><td>Tr 原样打印 15 字节</td><td>B1 <code>in=61 out=64</code>；B3 <code>in=62 out=65</code></td></tr>
+  <tr><td>T3</td><td>M2</td><td>Tr 发 <code>REPLY-MESH-0001</code></td><td>Tt 原样打印</td><td>B3 <code>in=65 out=62</code>；B1 <code>in=64 out=61</code></td></tr>
+  <tr><td>T4</td><td>M3</td><td>不注入数据，静置 60 秒</td><td>无重复包、无周期断链</td><td>无 <code>watchdog: no link</code> 刷屏</td></tr>
+  <tr><td>T5a</td><td>M3</td><td>断开 ④，L1 检测</td><td>数据仍到 Tr</td><td>B1/B3 各一条 <code>[FAILOVER]</code>；切路 ≤6 秒</td></tr>
+  <tr><td>T5b</td><td>M3</td><td>断开 ④，L2 心跳</td><td>同上</td><td>切路 ≤1 秒（目标，需实测）</td></tr>
+  <tr><td>T6</td><td>M4</td><td>断电 B1，等 B2 接管 Tt</td><td>数据仍到 Tr</td><td><code>[FAILOVER] tail=62</code> → <code>[PORT] add tail=61</code>；3.5–6 秒</td></tr>
+  <tr><td>T7</td><td>M2</td><td>1 包/秒连续 30 分钟</td><td>不失联</td><td>记录是否出现只发心跳不响应</td></tr>
+</table>
+
+<p class="small">测试数据建议 10–32 字节；GT 包的断链缓存只有 256 字节，超过 500 字节未验证，不要用大包做首轮验收。切换时间是验收目标，不是代码承诺；最终以实机记录为准。</p>
+
+<h2 id="s9">9. 边界、风险与不要承诺的事</h2>
+
+<table>
+  <tr><th>项</th><th>结论</th><th>影响</th><th>处置</th></tr>
+  <tr><td>多跳</td><td><span class="tag no">未验证</span> GT 包明确写“GT1→GT2→T 不支持”“两跳以上未实现”</td><td>M2 就是三跳，属于首次验证</td><td>先做 M2，失败就退回单中继演示</td></tr>
+  <tr><td>单板 3 条链路</td><td><span class="tag no">未验证</span> 只验证过 2 条</td><td>M3 成环可能起不来</td><td>M3 先做“已广播状态下建第二条 client”单点验证</td></tr>
+  <tr><td>多组 GT 并存</td><td><span class="tag no">未测</span></td><td>地址、射频、连接表都可能冲突</td><td>固定地址 + 端口表 + 逐板日志核对</td></tr>
+  <tr><td>协议栈疲劳</td><td><span class="tag mid">已知</span> 反复建链后只能重烧恢复</td><td>长时间演示有风险</td><td>演示前全部重烧；控制在 30 分钟内</td></tr>
+  <tr><td>缓冲区</td><td>256 字节，超出直接丢</td><td>大包/视频不可用</td><td>首轮只做小数据；要大包先改环形缓冲</td></tr>
+  <tr><td>黑板兼容性</td><td><span class="tag mid">待核</span> 润和 WS63 与 BearPi 板级配置不同</td><td>可能烧不进/无日志</td><td>M0 逐块烧纯 server 验证，先改 UART/分区</td></tr>
+  <tr><td>切换时间</td><td>L1 受 5 秒监督超时限制；L2 才能到 1 秒</td><td>遮挡演示可能看起来“慢”</td><td>要 1 秒就加心跳；不加就如实说 5 秒</td></tr>
+  <tr><td>连接参数</td><td>默认 0x1F4 / 0x1F3 是实测最优</td><td>改了更糟</td><td>不要动</td></tr>
+</table>
+
+<h3>9.1 “自动切换”能讲到什么程度</h3>
+<div class="warn">
+<p><b>可以讲：</b>“三条路径，遮挡时 B1/B3 本地改路，数据不中断到 Tr；B1 整机失效时 B2 接管 Tt，3–6 秒恢复；默认不回切，避免抖动。”</p>
+<p><b>不要讲：</b>“Tt 边走边无缝漫游、随时自动回切。”SLB 方案里那是 LubanCat 上的 Python daemon 在做选路（v10 快切、v12 会话释放），WS63 这边 Tt 只是纯 server，不会自己挑 G；路径 C 本质是“B2 重新连 Tt”，不是终端漫游。</p>
+<p><b>也不要讲：</b>“这套是 IP Mesh，能 ping、能跑 slbctl。”5 板方案是端口级透传，没有 IP 层和 UDP overlay；业务是裸数据转发。</p>
+</div>
+
+<h2 id="s10">10. 下一步</h2>
+
+<p>这次交付的是“施工单”，不含改好的源码。按优先级，下一步可以直接做其中一件：</p>
+<ol>
+  <li><b>出 M2 的代码（推荐先做）：</b>只改 B3 一个文件组——多 client 端口表 + 按入端口转发；B1 用他的原样固件，Tt/Tr 只改地址。工作量最小，能最快拿到“四板三跳”的实机结果。</li>
+  <li><b>出全套 5 个镜像：</b>把端口表、出口表和失效重连做成编译期配置，一次生成 F-B1/F-B2/F-B3/F-Tt/F-Tr，附一键构建与改名脚本。适合确定要冲 M3/M4。</li>
+  <li><b>先只做 M0 的板卡核验表：</b>把 5 块板的 COM、地址、烧录结果、润和 UART 配置登记清楚，再决定后面怎么排。</li>
+</ol>
+
+<h3>附：施工记录表（打印后手填）</h3>
+<table class="fill">
+  <tr><th>板号</th><th>用途</th><th>实物</th><th>COM</th><th>地址尾</th><th>烧录镜像</th><th>烧录时间</th><th>备注</th></tr>
+  <tr><td>B1</td><td>GT1</td><td>绿板 1 / BearPi</td><td></td><td>0x62</td><td>F-B1</td><td></td><td></td></tr>
+  <tr><td>B2</td><td>GT2</td><td>绿板 2 / BearPi</td><td></td><td>0x63</td><td>F-B2</td><td></td><td></td></tr>
+  <tr><td>B3</td><td>GT3</td><td>绿板 3 / BearPi</td><td></td><td>0x64</td><td>F-B3</td><td></td><td></td></tr>
+  <tr><td>Tt</td><td>T 入口</td><td>黑板 A / 润和 WS63</td><td></td><td>0x61</td><td>F-Tt</td><td></td><td></td></tr>
+  <tr><td>Tr</td><td>T 出口</td><td>黑板 B / 润和 WS63</td><td></td><td>0x65</td><td>F-Tr</td><td></td><td></td></tr>
+</table>
+
+<p class="small" style="margin-top:28px;">本施工单基于两个项目资料的源码与文档整理；所有“已验证/未验证”的判断均以包内《03_已知问题与限制》《DESIGN_NOTES》《05_完整验证报告_参考》和实际日志为准。</p>
+
+</div>
+</body>
+</html>

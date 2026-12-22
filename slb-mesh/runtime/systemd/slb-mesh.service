@@ -1,0 +1,21 @@
+[Unit]
+Description=SLB Mesh Unified Eight-Board Runtime
+After=NetworkManager.service network.target
+Wants=NetworkManager.service network.target
+
+[Service]
+Type=simple
+# Give NetworkManager a small head start. The daemon itself then applies a
+# 15-second carrier-scoped DHCP probe before it is allowed to create a P2P eth0
+# address, so a management/SSH lease always wins when one is available.
+ExecStartPre=/bin/sleep 2
+ExecStart=/usr/bin/python3 /opt/slb-mesh/app/slb_meshd.py --topology /etc/slb-mesh/topology.json --node-id-file /etc/slb-mesh/node_id
+Restart=always
+RestartSec=1
+TimeoutStopSec=5
+KillSignal=SIGTERM
+WorkingDirectory=/opt/slb-mesh/app
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

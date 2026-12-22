@@ -1,0 +1,204 @@
+{
+  "branch": {
+    "effective_mode": "primary",
+    "healthy_consecutive": 0,
+    "last_change_at": null,
+    "last_report": null,
+    "last_report_at": null,
+    "mode": "primary",
+    "override": null,
+    "reason": "not_configured",
+    "source_node_id": null,
+    "switch_count": 0,
+    "unhealthy_consecutive": 0
+  },
+  "business": {
+    "bytes_rx": 0,
+    "bytes_tx": 0,
+    "drops": 0,
+    "last_error": null,
+    "last_interarrival_ms": null,
+    "last_packet_at": null,
+    "last_target": null,
+    "max_interarrival_ms": 0.0,
+    "packets_rx": 0,
+    "packets_tx": 0,
+    "state": "RUNNING"
+  },
+  "control": {
+    "drops": 0,
+    "last_error": null,
+    "last_packet_at": 1789281378.5370395,
+    "packets_rx": 0,
+    "packets_tx": 473
+  },
+  "dataplane": {
+    "consecutive_failures": 0,
+    "last_error": "timed out",
+    "last_ok_at": 1789281373.6029048,
+    "last_probe_at": 1789281378.9966345,
+    "last_recovery_action": "FAST_FAILOVER",
+    "last_recovery_at": 1789281378.996641,
+    "last_rtt_ms": 18.664,
+    "peer": "G2",
+    "peers": {},
+    "recovery_action": "FAST_FAILOVER",
+    "recovery_count": 1,
+    "state": "RECOVERING"
+  },
+  "link": {
+    "active_bssid": null,
+    "active_g_id": null,
+    "last_error": null,
+    "last_switch": {
+      "attempt": 22,
+      "from_g": "G1",
+      "reason": "target_locked_completion_scan",
+      "scan_command_ok": true,
+      "success": false,
+      "target_visible": true,
+      "timestamp": 1789281484.1886525,
+      "to_bssid": "88:66:55:44:22:00",
+      "to_g": "G2",
+      "transaction_ms": 1393.663,
+      "trigger_to_connected_ms": null
+    },
+    "rsrp_dbm": null,
+    "rssi_dbm": null,
+    "rssi_ema_dbm": -45.0,
+    "snr_db": null,
+    "state": "TT_V8_SCANNING"
+  },
+  "logical_owner": "Tt",
+  "node_id": "Tt",
+  "profile": "tnode0",
+  "radio": {
+    "actual_mac": "d4:a1:48:68:8f:00",
+    "addresses": [
+      "192.168.1.100/24"
+    ],
+    "exists": true,
+    "expected_ip": "192.168.1.100",
+    "expected_mac": "d4:a1:48:68:8f:00",
+    "failures": [],
+    "interface": "vap0",
+    "ip_ok": true,
+    "iwconfig": {
+      "associated": false,
+      "bssid": null,
+      "essid": "gnode_070",
+      "raw": "vap0      IEEE 802.11  ESSID:\"gnode_070\"  \n          Access Point: Not-Associated   \n          Link Quality:0  Signal level:0  Noise level:0\n          Rx invalid nwid:0  invalid crypt:0  invalid misc:0"
+    },
+    "mac_ok": true,
+    "private_ioctl": {
+      "alg": true,
+      "available": true,
+      "cali": true,
+      "cfg": true,
+      "command_ok": true
+    },
+    "private_ioctl_ok": true,
+    "private_ioctl_raw": "vap0      Available private ioctls :\n          alg              (0101) : set 500 char  & get 1680 char \n          cali             (0102) : set 500 char  & get 1680 char \n          cfg              (0109) : set 500 char  & get 1680 char",
+    "ready": true,
+    "reason": "ready",
+    "timestamp": 1789281488.262081
+  },
+  "role": "tnode",
+  "scan_cache": {
+    "results": [
+      {
+        "bssid": "88:66:55:44:11:00",
+        "cell_id": 2,
+        "channel": 1875,
+        "g_id": "G1",
+        "priority": 10,
+        "rssi_dbm": -43,
+        "sparklink_ip": "192.168.1.213",
+        "ssid": "gnode_070"
+      },
+      {
+        "bssid": "88:66:55:44:22:00",
+        "cell_id": 2,
+        "channel": 375,
+        "g_id": "G2",
+        "priority": 20,
+        "rssi_dbm": -50,
+        "sparklink_ip": "192.168.1.214",
+        "ssid": "gnode_071"
+      }
+    ],
+    "timestamp": 1789281282.0177886
+  },
+  "started_at": 1789281251.4194043,
+  "timestamp": 1789281489.2796912,
+  "usb_power_guard": {
+    "devices": [
+      {
+        "autosuspend_delay_ms": "-1",
+        "control": "on",
+        "errors": [],
+        "path": "/sys/bus/usb/devices/1-1.4"
+      }
+    ],
+    "ok": true,
+    "timestamp": 1789281251.430308
+  },
+  "vendor_integrity": {
+    "failures": [],
+    "files": {
+      "gt_gf61.ko": {
+        "exists": true,
+        "expected_sha256": "6e6be9deebbb16d206363436279e76faa60a05dee99b2d80d96f0269a27982fc",
+        "expected_size": 1511512,
+        "ok": true,
+        "path": "/data/gt_gf61.ko",
+        "sha256": "6e6be9deebbb16d206363436279e76faa60a05dee99b2d80d96f0269a27982fc",
+        "size": 1511512
+      },
+      "ksecurec.ko": {
+        "exists": true,
+        "expected_sha256": "90021affaa867e1fc2952a0f32b644817ca3df6d58e994c6cae5bbaff789931e",
+        "expected_size": 22936,
+        "ok": true,
+        "path": "/data/ksecurec.ko",
+        "sha256": "90021affaa867e1fc2952a0f32b644817ca3df6d58e994c6cae5bbaff789931e",
+        "size": 22936
+      },
+      "load_gt.sh": {
+        "exists": true,
+        "expected_sha256": "e961e9ebf8e8e05070eb3ad19f66eb8b9d297ad79b6be01022ec8fe9598f63d4",
+        "expected_size": 7341,
+        "ok": true,
+        "path": "/data/load_gt.sh",
+        "sha256": "e961e9ebf8e8e05070eb3ad19f66eb8b9d297ad79b6be01022ec8fe9598f63d4",
+        "size": 7341
+      },
+      "plat_gf61.ko": {
+        "exists": true,
+        "expected_sha256": "2f730c52bfdd86c51e2d0752a785eb4fee92b2babf6aeab240d0a180efb54c60",
+        "expected_size": 3154408,
+        "ok": true,
+        "path": "/data/plat_gf61.ko",
+        "sha256": "2f730c52bfdd86c51e2d0752a785eb4fee92b2babf6aeab240d0a180efb54c60",
+        "size": 3154408
+      },
+      "uspd": {
+        "exists": true,
+        "expected_sha256": "d1a87db0913ca0a10ccc2cfab96dedf1513bcad4698b7717f398065ee7e87504",
+        "expected_size": 3285208,
+        "ok": true,
+        "path": "/data/uspd",
+        "sha256": "d1a87db0913ca0a10ccc2cfab96dedf1513bcad4698b7717f398065ee7e87504",
+        "size": 3285208
+      }
+    },
+    "manifest": "/opt/slb-mesh/vendor/vendor_manifest.json",
+    "ok": true,
+    "reason": "ready",
+    "timestamp": 1789281251.6535168
+  },
+  "version": "4.0.9-unified-eight-board-ppt-topology",
+  "wired": {
+    "enabled": false
+  }
+}

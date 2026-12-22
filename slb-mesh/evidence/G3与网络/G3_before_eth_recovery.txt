@@ -1,0 +1,201 @@
+===== BEFORE RECOVERY =====
+Tue Aug 25 04:56:02 CST 2026
+
+===== ADDR =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             DOWN           172.20.32.1/30 
+usb0             DOWN           
+GT0              UNKNOWN        
+vap0             UNKNOWN        192.168.1.215/24 fe80::8a66:55ff:fe44:3300/64 
+
+===== ROUTE =====
+169.254.0.0/16 dev eth0 scope link metric 1000 linkdown 
+172.20.32.0/30 dev eth0 proto kernel scope link src 172.20.32.1 linkdown 
+192.168.1.0/24 dev vap0 proto kernel scope link src 192.168.1.215 
+
+===== NM DEVICE =====
+DEVICE  TYPE      STATE        CONNECTION 
+GT0     ethernet  unavailable  --         
+eth0    ethernet  unavailable  --         
+usb0    ethernet  unavailable  --         
+lo      loopback  unmanaged    --         
+
+===== ACTIVE CONNECTION =====
+
+
+===== WIRED CONNECTION 1 =====
+connection.id:                          Wired connection 1
+connection.uuid:                        ddfbb0ec-c8ee-3255-ad94-ceba3b27347c
+connection.stable-id:                   --
+connection.type:                        802-3-ethernet
+connection.interface-name:              eth0
+connection.autoconnect:                 yes
+connection.autoconnect-priority:        -999
+connection.autoconnect-retries:         -1 (default)
+connection.multi-connect:               0 (default)
+connection.auth-retries:                -1
+connection.timestamp:                   1787603869
+connection.read-only:                   no
+connection.permissions:                 --
+connection.zone:                        --
+connection.master:                      --
+connection.slave-type:                  --
+connection.autoconnect-slaves:          -1 (default)
+connection.secondaries:                 --
+connection.gateway-ping-timeout:        0
+connection.metered:                     unknown
+connection.lldp:                        default
+connection.mdns:                        -1 (default)
+connection.llmnr:                       -1 (default)
+connection.wait-device-timeout:         -1
+802-3-ethernet.port:                    --
+802-3-ethernet.speed:                   0
+802-3-ethernet.duplex:                  --
+802-3-ethernet.auto-negotiate:          no
+802-3-ethernet.mac-address:             --
+802-3-ethernet.cloned-mac-address:      --
+802-3-ethernet.generate-mac-address-mask:--
+802-3-ethernet.mac-address-blacklist:   --
+802-3-ethernet.mtu:                     auto
+802-3-ethernet.s390-subchannels:        --
+802-3-ethernet.s390-nettype:            --
+802-3-ethernet.s390-options:            --
+802-3-ethernet.wake-on-lan:             default
+802-3-ethernet.wake-on-lan-password:    --
+ipv4.method:                            auto
+ipv4.dns:                               --
+ipv4.dns-search:                        --
+ipv4.dns-options:                       --
+ipv4.dns-priority:                      0
+ipv4.addresses:                         --
+ipv4.gateway:                           --
+ipv4.routes:                            --
+ipv4.route-metric:                      -1
+ipv4.route-table:                       0 (unspec)
+ipv4.routing-rules:                     --
+ipv4.ignore-auto-routes:                no
+ipv4.ignore-auto-dns:                   no
+ipv4.dhcp-client-id:                    --
+ipv4.dhcp-iaid:                         --
+ipv4.dhcp-timeout:                      0 (default)
+ipv4.dhcp-send-hostname:                yes
+ipv4.dhcp-hostname:                     --
+ipv4.dhcp-fqdn:                         --
+ipv4.dhcp-hostname-flags:               0x0 (none)
+ipv4.never-default:                     no
+ipv4.may-fail:                          yes
+ipv4.dad-timeout:                       -1 (default)
+ipv6.method:                            auto
+ipv6.dns:                               --
+ipv6.dns-search:                        --
+ipv6.dns-options:                       --
+ipv6.dns-priority:                      0
+ipv6.addresses:                         --
+ipv6.gateway:                           --
+ipv6.routes:                            --
+ipv6.route-metric:                      -1
+ipv6.route-table:                       0 (unspec)
+ipv6.routing-rules:                     --
+ipv6.ignore-auto-routes:                no
+ipv6.ignore-auto-dns:                   no
+ipv6.never-default:                     no
+ipv6.may-fail:                          yes
+ipv6.ip6-privacy:                       -1 (unknown)
+ipv6.addr-gen-mode:                     stable-privacy
+ipv6.ra-timeout:                        0 (default)
+ipv6.dhcp-duid:                         --
+ipv6.dhcp-iaid:                         --
+ipv6.dhcp-timeout:                      0 (default)
+ipv6.dhcp-send-hostname:                yes
+ipv6.dhcp-hostname:                     --
+ipv6.dhcp-hostname-flags:               0x0 (none)
+ipv6.token:                             --
+proxy.method:                           none
+proxy.browser-only:                     no
+proxy.pac-url:                          --
+proxy.pac-script:                       --
+
+===== SLB SERVICE =====
+● slb-mesh.service - SLB Mesh Unified Eight-Board Runtime
+     Loaded: loaded (/etc/systemd/system/slb-mesh.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2026-08-25 04:41:25 CST; 14min ago
+   Main PID: 855 (python3)
+     Memory: 22.6M
+     CGroup: /system.slice/slb-mesh.service
+             ├─ 855 /usr/bin/python3 /opt/slb-mesh/app/slb_meshd.py --topology /etc/slb-mesh/topology.json --node-id-file /etc/slb-mesh/node_id
+             └─1965 ./uspd
+
+===== SLB BOOT LOG =====
+-- Logs begin at Tue 2024-06-18 04:29:39 CST, end at Tue 2026-08-25 04:55:43 CST. --
+-- No entries --
+
+===== NM BOOT LOG =====
+-- Logs begin at Tue 2024-06-18 04:29:39 CST, end at Tue 2026-08-25 04:55:43 CST. --
+Aug 25 04:41:25 lubancat NetworkManager[667]: <info>  [1787604085.2162] NetworkManager (version 1.22.10) is starting... (for the first time)
+Aug 25 04:41:25 lubancat NetworkManager[667]: <info>  [1787604085.2165] Read config: /etc/NetworkManager/NetworkManager.conf (lib: 10-dns-resolved.conf, no-mac-addr-change.conf) (etc: 10-globally-managed-devices.conf, 20-usb-rndis-network.conf, 90-slb-vap0-unmanaged.conf, default-wifi-powersave-on.conf)
+Aug 25 04:41:25 lubancat NetworkManager[667]: <info>  [1787604085.2339] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Aug 25 04:41:25 lubancat NetworkManager[667]: <info>  [1787604085.2833] manager[0x55c2d54030]: monitoring kernel firmware directory '/lib/firmware'.
+Aug 25 04:41:25 lubancat NetworkManager[667]: <info>  [1787604085.2837] monitoring ifupdown state file '/run/network/ifstate'.
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.3654] hostname: hostname: using hostnamed
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.3657] hostname: hostname changed from (none) to "lubancat"
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.3673] dns-mgr[0x55c2d38290]: init: dns=systemd-resolved rc-manager=symlink, plugin=systemd-resolved
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.3688] manager[0x55c2d54030]: rfkill: Wi-Fi hardware radio set enabled
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.3689] manager[0x55c2d54030]: rfkill: WWAN hardware radio set enabled
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4021] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.22.10/libnm-device-plugin-team.so)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4182] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.22.10/libnm-device-plugin-wwan.so)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4308] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.22.10/libnm-device-plugin-adsl.so)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4393] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.22.10/libnm-device-plugin-wifi.so)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4537] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.22.10/libnm-device-plugin-bluetooth.so)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4574] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4594] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4610] manager: Networking is enabled by state file
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4693] dhcp-init: Using DHCP client 'internal'
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4805] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.22.10/libnm-settings-plugin-ifupdown.so")
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4822] settings: Loaded settings plugin: keyfile (internal)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4836] ifupdown: management mode: unmanaged
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4849] ifupdown:       interface-parser: parsing file /etc/network/interfaces
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4862] ifupdown:       interface-parser: source line includes interfaces file(s) /etc/network/interfaces.d
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.4886] ifupdown:       interface-parser: finished parsing file /etc/network/interfaces
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.5016] device (lo): carrier: link connected
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.5048] manager: (lo): new Generic device (/org/freedesktop/NetworkManager/Devices/1)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.5325] device (eth0): driver '(null)' does not support carrier detection.
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.5336] device (eth0): driver 'rk_gmac-dwmac' does not support carrier detection.
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.5386] manager: (eth0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.5834] settings: (eth0): created default wired connection 'Wired connection 1'
+Aug 25 04:41:26 lubancat NetworkManager[667]: <info>  [1787604086.5941] device (eth0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.2861] manager: (usb0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/3)
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.3064] settings: (usb0): created default wired connection 'Wired connection 2'
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.3114] device (usb0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.3895] device (eth0): state change: unavailable -> disconnected (reason 'connection-assumed', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.3946] device (eth0): Activation: starting connection 'eth0' (de40f2b6-b734-441d-9bc6-d79fbea8954b)
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.3961] device (eth0): state change: disconnected -> prepare (reason 'none', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.3999] device (eth0): state change: prepare -> config (reason 'none', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.4011] modem-manager: ModemManager available
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.4024] device (eth0): state change: config -> ip-config (reason 'none', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.4039] device (eth0): state change: ip-config -> ip-check (reason 'none', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.4226] device (eth0): state change: ip-check -> secondaries (reason 'none', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.4301] device (eth0): state change: secondaries -> activated (reason 'none', sys-iface-state: 'external')
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.4432] manager: NetworkManager state is now CONNECTED_LOCAL
+Aug 25 04:41:28 lubancat NetworkManager[667]: <info>  [1787604088.4503] device (eth0): Activation: successful, device activated.
+Aug 25 04:41:29 lubancat NetworkManager[667]: <info>  [1787604089.9188] device (GT0): driver '(null)' does not support carrier detection.
+Aug 25 04:41:29 lubancat NetworkManager[667]: <info>  [1787604089.9198] device (GT0): driver 'unknown' does not support carrier detection.
+Aug 25 04:41:29 lubancat NetworkManager[667]: <info>  [1787604089.9213] manager: (GT0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/4)
+Aug 25 04:41:29 lubancat NetworkManager[667]: <info>  [1787604089.9737] device (GT0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')
+Aug 25 04:41:29 lubancat NetworkManager[667]: <info>  [1787604089.9805] device (GT0): driver 'unknown' does not support carrier detection.
+Aug 25 04:41:29 lubancat NetworkManager[667]: <info>  [1787604089.9900] settings: (GT0): created default wired connection 'Wired connection 3'
+Aug 25 04:41:31 lubancat NetworkManager[667]: <info>  [1787604091.3043] device (eth0): carrier: link connected
+Aug 25 04:41:34 lubancat NetworkManager[667]: <info>  [1787604094.3193] manager: startup complete
+Aug 25 04:41:36 lubancat NetworkManager[667]: <error> [1787604096.6537] wifi-wext: (vap0): couldn't get driver range information (95).
+Aug 25 04:41:36 lubancat NetworkManager[667]: <info>  [1787604096.6539] wifi-wext: (vap0): driver WEXT range request failed
+Aug 25 04:41:36 lubancat NetworkManager[667]: <warn>  [1787604096.6546] (vap0) failed to initialize Wi-Fi driver for ifindex 5
+Aug 25 04:41:36 lubancat NetworkManager[667]: <warn>  [1787604096.6547] manager: vap0: factory failed to create device: Device factory NMWifiFactory failed to create device vap0
+Aug 25 04:41:36 lubancat NetworkManager[667]: <error> [1787604096.7207] wifi-wext: (vap0): couldn't get driver range information (95).
+Aug 25 04:41:36 lubancat NetworkManager[667]: <info>  [1787604096.7209] wifi-wext: (vap0): driver WEXT range request failed
+Aug 25 04:41:36 lubancat NetworkManager[667]: <error> [1787604096.7388] wifi-wext: (vap0): couldn't get driver range information (95).
+Aug 25 04:41:36 lubancat NetworkManager[667]: <info>  [1787604096.7389] wifi-wext: (vap0): driver WEXT range request failed
+Aug 25 04:45:50 lubancat NetworkManager[667]: <info>  [1787604350.3768] agent-manager: agent[09217cafb7e4a83c,:1.117/org.freedesktop.nm-applet/1000]: agent registered
+Aug 25 04:50:11 lubancat NetworkManager[667]: <info>  [1787604611.0730] device (eth0): state change: activated -> unavailable (reason 'carrier-changed', sys-iface-state: 'external')
+Aug 25 04:50:11 lubancat NetworkManager[667]: <info>  [1787604611.0760] manager: NetworkManager state is now DISCONNECTED
+Aug 25 04:50:17 lubancat NetworkManager[667]: <info>  [1787604617.2246] device (eth0): carrier: link connected
+Aug 25 04:50:17 lubancat NetworkManager[667]: <info>  [1787604617.2265] device (eth0): state change: unavailable -> disconnected (reason 'carrier-changed', sys-iface-state: 'external')
+Aug 25 04:53:55 lubancat NetworkManager[667]: <info>  [1787604835.1211] device (eth0): state change: disconnected -> unavailable (reason 'carrier-changed', sys-iface-state: 'external')

@@ -1,0 +1,128 @@
+0.093	[sle uart server] recv 6 bytes from client: SYN000
+0.150	SYN000
+1.267	[sle uart server] recv 6 bytes from client: SYN001
+1.328	SYN001
+2.467	[sle uart server] recv 6 bytes from client: SYN002
+2.531	SYN002
+3.667	[sle uart server] recv 6 bytes from client: SYN003
+3.721	SYN003
+4.880	[sle uart server] recv 6 bytes from client: SYN004
+4.939	SYN004
+6.080	[sle uart server] recv 6 bytes from client: SYN005
+6.146	SYN005
+7.267	[sle uart server] recv 6 bytes from client: SYN006
+7.318	SYN006
+8.775	APP|[SYS INFO] mem: used:104476, free:261960; log: drop/all[0/3], at_recv 0.
+16.892	[sle uart server] recv 6 bytes from client: SYN014
+16.955	SYN014
+18.105	[sle uart server] recv 6 bytes from client: SYN015
+18.165	SYN015
+18.775	APP|[SYS INFO] mem: used:104560, free:261876; log: drop/all[0/3], at_recv 0.
+19.292	[sle uart server] recv 6 bytes from client: SYN016
+19.352	SYN016
+20.492	[sle uart server] recv 6 bytes from client: SYN017
+20.551	SYN017
+21.692	[sle uart server] recv 6 bytes from client: SYN018
+21.753	SYN018
+22.892	[sle uart server] recv 6 bytes from client: SYN019
+22.956	SYN019
+24.092	[sle uart server] recv 6 bytes from client: SYN020
+24.144	SYN020
+25.292	[sle uart server] recv 6 bytes from client: SYN021
+25.352	SYN021
+26.492	[sle uart server] recv 6 bytes from client: SYN022
+26.552	SYN022
+27.692	[sle uart server] recv 6 bytes from client: SYN023
+27.755	SYN023
+28.776	APP|[SYS INFO] mem: used:104468, free:261968; log: drop/all[0/3], at_recv 0.
+28.905	[sle uart server] recv 6 bytes from client: SYN024
+28.972	SYN024
+30.092	[sle uart server] recv 6 bytes from client: SYN025
+30.149	SYN025
+31.304	[sle uart server] recv 6 bytes from client: SYN026
+31.359	SYN026
+32.517	[sle uart server] recv 6 bytes from client: SYN027
+32.581	SYN027
+33.704	[sle uart server] recv 6 bytes from client: SYN028
+33.764	SYN028
+34.917	[sle uart server] recv 6 bytes from client: SYN029
+34.979	SYN029
+36.104	[sle uart server] recv 6 bytes from client: SYN030
+36.163	SYN030
+37.317	[sle uart server] recv 6 bytes from client: SYN031
+37.379	SYN031
+38.504	[sle uart server] recv 6 bytes from client: SYN032
+38.567	SYN032
+38.776	APP|[SYS INFO] mem: used:104564, free:261872; log: drop/all[0/3], at_recv 0.
+39.717	[sle uart server] recv 6 bytes from client: SYN033
+39.780	SYN033
+40.917	[sle uart server] recv 6 bytes from client: SYN034
+40.982	SYN034
+42.104	[sle uart server] recv 6 bytes from client: SYN035
+42.164	SYN035
+43.304	[sle uart server] recv 6 bytes from client: SYN036
+43.366	SYN036
+44.504	[sle uart server] recv 6 bytes from client: SYN037
+44.561	SYN037
+45.704	[sle uart server] recv 6 bytes from client: SYN038
+45.767	SYN038
+46.904	[sle uart server] recv 6 bytes from client: SYN039
+46.955	SYN039
+48.104	[sle uart server] recv 6 bytes from client: SYN040
+48.161	SYN040
+48.776	APP|[SYS INFO] mem: used:104512, free:261924; log: drop/all[0/3], at_recv 0.
+49.304	[sle uart server] recv 6 bytes from client: SYN041
+49.359	SYN041
+50.529	[sle uart server] recv 6 bytes from client: SYN042
+50.592	SYN042
+51.717	[sle uart server] recv 6 bytes from client: SYN043
+51.783	SYN043
+52.929	[sle uart server] recv 6 bytes from client: SYN044
+52.987	SYN044
+54.117	[sle uart server] recv 6 bytes from client: SYN045
+54.178	SYN045
+55.317	[sle uart server] recv 6 bytes from client: SYN046
+55.368	SYN046
+56.517	[sle uart server] recv 6 bytes from client: SYN047
+56.573	SYN047
+57.716	[sle uart server] recv 6 bytes from client: SYN048
+57.778	SYN048
+58.776	APP|[SYS INFO] mem: used:104516, free:261920; log: drop/all[0/3], at_recv 0.
+58.916	[sle uart server] recv 6 bytes from client: SYN049
+58.969	SYN049
+60.117	[sle uart server] recv 6 bytes from client: SYN050
+60.175	SYN050
+61.329	[sle uart server] recv 6 bytes from client: SYN051
+61.392	SYN051
+62.516	[sle uart server] recv 6 bytes from client: SYN052
+62.568	SYN052
+63.716	[sle uart server] recv 6 bytes from client: SYN053
+63.782	SYN053
+64.916	[sle uart server] recv 6 bytes from client: SYN054
+64.979	SYN054
+66.116	[sle uart server] recv 6 bytes from client: SYN055
+66.172	SYN055
+67.316	[sle uart server] recv 6 bytes from client: SYN056
+67.376	SYN056
+68.529	[sle uart server] recv 6 bytes from client: SYN057
+68.593	SYN057
+68.776	APP|[SYS INFO] mem: used:104512, free:261924; log: drop/all[0/3], at_recv 0.
+69.729	[sle uart server] recv 6 bytes from client: SYN058
+69.783	SYN058
+70.929	[sle uart server] recv 6 bytes from client: SYN059
+70.991	SYN059
+72.129	[sle uart server] recv 6 bytes from client: SYN060
+72.191	SYN060
+73.329	[sle uart server] recv 6 bytes from client: SYN061
+73.381	SYN061
+74.529	[sle uart server] recv 6 bytes from client: SYN062
+74.584	SYN062
+75.729	[sle uart server] recv 6 bytes from client: SYN063
+75.785	SYN063
+76.929	[sle uart server] recv 6 bytes from client: SYN064
+76.991	SYN064
+78.129	[sle uart server] recv 6 bytes from client: SYN065
+78.187	SYN065
+78.776	APP|[SYS INFO] mem: used:104572, free:261864; log: drop/all[0/3], at_recv 0.
+79.329	[sle uart server] recv 6 bytes from client: SYN066
+79.379	SYN066

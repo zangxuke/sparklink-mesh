@@ -1,0 +1,869 @@
+2.150	APP|[SYS INFO] mem: used:106004, free:260336; log: drop/all[0/3], at_recv 0.
+4.138	[PORT] stat n2: 64/1/1 62/1/0 61/0/65535 seek:0 pend:10
+6.017	[Disconnected]
+6.019	addr:01:**:**:**:05:64, conn_id:01
+6.030	[sle uart server] connect state changed callback conn_id:0x01, conn_state:0x2, pair_state:0x1,         disc_reason:0x7
+6.036	[sle uart server] connect state changed callback addr:01:**:**:**:05:a138b8
+6.042	[sle uart server] [-] conn_id:0x01, total:1
+6.042	[PORT] down ...64 conn:1
+6.360	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+6.363	[sle uart server] set_local_addr tail:63 ret:0x0
+6.368	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+6.377	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+6.382	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+6.387	[sle uart server] data.announce_data_len = 6
+6.393	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+6.396	[sle uart server] local_name_len = 15
+6.407	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+6.410	[sle uart server] data.seek_rsp_data_len = 20
+6.421	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+6.426	[sle uart server] set announce data success.
+6.429	[ACore] sle start announce in, adv_id:1
+6.434	[sle uart server] start_announce ret:8000600a
+6.438	[sle uart server] restart announce try 1 fail :8000600a
+6.443	[sle uart server] restart announce end, ret:0x8000600a, try:1
+6.446	[PORT] seek enable status:0
+6.475	[PORT] target hit 64, connect ret:0x0
+6.533	[Connected]
+6.536	addr:01:**:**:**:05:64, conn_id:01
+6.547	[sle uart server] connect state changed callback conn_id:0x01, conn_state:0x1, pair_state:0x1,         disc_reason:0x0
+6.552	[sle uart server] connect state changed callback addr:01:**:**:**:05:a138b8
+6.558	[sle uart server] [+] conn_id:0x01, total:2
+6.561	[PORT] client up ...64 conn:1 (discover deferred)
+6.567	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+6.572	[sle uart server] set_local_addr tail:63 ret:0x0
+6.578	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+6.586	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+6.592	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+6.594	[sle uart server] data.announce_data_len = 6
+6.602	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+6.605	[sle uart server] local_name_len = 15
+6.614	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+6.619	[sle uart server] data.seek_rsp_data_len = 20
+6.630	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+6.636	[sle uart server] set announce data success.
+6.638	[ACore] sle start announce in, adv_id:1
+6.642	[sle uart server] start_announce ret:8000600a
+8.660	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+8.662	[sle uart server] set_local_addr tail:63 ret:0x0
+8.668	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+8.677	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+8.682	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+8.687	[sle uart server] data.announce_data_len = 6
+8.693	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+8.696	[sle uart server] local_name_len = 15
+8.707	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+8.710	[sle uart server] data.seek_rsp_data_len = 20
+8.721	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+8.726	[sle uart server] set announce data success.
+8.729	[ACore] sle start announce in, adv_id:1
+8.735	[sle uart server] start_announce ret:8000600a
+8.738	[sle uart server] restart announce try 1 fail :8000600a
+8.743	[sle uart server] restart announce end, ret:0x8000600a, try:1
+8.747	[PORT] discover start conn:1
+8.769	ssapc exchange info, conn_id:1, err_code:0
+8.868	[PORT] 64 handle:0x11 conn:1
+9.749	[Disconnected]
+9.752	addr:01:**:**:**:05:62, conn_id:00
+9.763	[sle uart server] connect state changed callback conn_id:0x00, conn_state:0x2, pair_state:0x1,         disc_reason:0x7
+9.769	[sle uart server] connect state changed callback addr:01:**:**:**:05:a138b8
+9.774	[sle uart server] [-] conn_id:0x00, total:1
+9.774	[PORT] down ...62 conn:0
+10.960	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+10.963	[sle uart server] set_local_addr tail:63 ret:0x0
+10.968	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+10.976	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+10.982	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+10.987	[sle uart server] data.announce_data_len = 6
+10.993	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+10.996	[sle uart server] local_name_len = 15
+11.007	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+11.010	[sle uart server] data.seek_rsp_data_len = 20
+11.021	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+11.026	[sle uart server] set announce data success.
+11.029	[ACore] sle start announce in, adv_id:1
+11.035	[sle uart server] start_announce ret:8000600a
+11.038	[sle uart server] restart announce try 1 fail :8000600a
+11.044	[sle uart server] restart announce end, ret:0x8000600a, try:1
+12.150	APP|[SYS INFO] mem: used:104712, free:261628; log: drop/all[0/4], at_recv 0.
+12.404	[Connected]
+12.407	addr:01:**:**:**:05:61, conn_id:00
+12.410	[ACore] sle adv cbk in, event:7 status:0
+12.421	[sle uart server] connect state changed callback conn_id:0x00, conn_state:0x1, pair_state:0x1,         disc_reason:0x0
+12.427	[sle uart server] connect state changed callback addr:01:**:**:**:05:a138b8
+12.432	[sle uart server] [+] conn_id:0x00, total:2
+12.435	[PORT] server up ...61 conn:0
+12.440	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+12.446	[sle uart server] set_local_addr tail:63 ret:0x0
+12.451	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+12.460	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+12.465	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+12.468	[sle uart server] data.announce_data_len = 6
+12.474	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+12.479	[sle uart server] local_name_len = 15
+12.488	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+12.490	[sle uart server] data.seek_rsp_data_len = 20
+12.504	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+12.507	[sle uart server] set announce data success.
+12.510	[ACore] sle start announce in, adv_id:1
+12.515	[ACore] sle adv cbk in, event:0 status:0
+12.518	[ACore] sle adv cbk in, event:1 status:0
+12.521	[ACore] sle adv cbk in, event:2 status:0
+12.526	[ACore] sle adv cbk in, event:3 status:0
+12.529	[sle uart server] sle announce terminal callback id:01
+12.540	[sle uart server] ssaps ssaps_mtu_changed_cbk callback server_id:0, conn_id:0, mtu_size:fb, status:0
+12.546	[sle uart server] sle announce enable callback id:01, state:0
+12.554	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+12.556	PD047[FWD] in=61 out=64 len=5
+12.570	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+12.695	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+12.699	PD048[FWD] in=61 out=64 len=5
+12.720	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+12.895	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+12.899	PD049[FWD] in=61 out=64 len=5
+12.920	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+13.095	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+13.099	PD050[FWD] in=61 out=64 len=5
+13.132	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+13.260	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+13.263	[sle uart server] set_local_addr tail:63 ret:0x0
+13.269	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+13.276	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+13.282	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+13.288	[sle uart server] data.announce_data_len = 6
+13.301	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 [sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+13.304	PD051[FWD] in=61 out=64 len=5
+13.304	0x02 0x00
+13.307	[sle uart server] local_name_len = 15
+13.318	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+13.321	[sle uart server] data.seek_rsp_data_len = 20
+13.326	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+13.338	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+13.343	[sle uart server] set announce data success.
+13.346	[ACore] sle start announce in, adv_id:1
+13.349	[sle uart server] start_announce ret:8000600a
+13.354	[sle uart server] restart announce try 1 fail :8000600a
+13.360	[sle uart server] restart announce end, ret:0x8000600a, try:1
+13.494	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+13.499	PD052[FWD] in=61 out=64 len=5
+13.533	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+13.695	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+13.699	PD053[FWD] in=61 out=64 len=5
+13.720	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+13.895	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+13.899	PD054[FWD] in=61 out=64 len=5
+13.932	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+14.094	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+14.099	PD055[FWD] in=61 out=64 len=5
+14.120	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+14.294	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+14.299	PD056[FWD] in=61 out=64 len=5
+14.320	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+14.495	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+14.499	PD057[FWD] in=61 out=64 len=5
+14.532	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+14.695	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+14.699	PD058[FWD] in=61 out=64 len=5
+14.720	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+14.894	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+14.898	PD059[FWD] in=61 out=64 len=5
+14.919	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+15.094	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+15.099	PD060[FWD] in=61 out=64 len=5
+15.120	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+15.307	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+15.311	PD061[FWD] in=61 out=64 len=5
+15.332	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+15.507	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+15.511	PD062[FWD] in=61 out=64 len=5
+15.532	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+15.707	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+15.711	PD063[FWD] in=61 out=64 len=5
+15.732	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+15.898	[PORT] stat n2: 64/1/1 62/0/65535 61/1/0 seek:0 pend:8
+15.907	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+15.911	PD064[FWD] in=61 out=64 len=5
+15.932	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+16.107	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+16.111	PD065[FWD] in=61 out=64 len=5
+16.132	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+16.307	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+16.311	PD066[FWD] in=61 out=64 len=5
+16.332	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+16.507	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+16.511	PD067[FWD] in=61 out=64 len=5
+16.532	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+16.707	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+16.711	PD068[FWD] in=61 out=64 len=5
+16.732	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+16.908	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+16.911	PD069[FWD] in=61 out=64 len=5
+16.932	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+17.120	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+17.123	PD070[FWD] in=61 out=64 len=5
+17.145	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+17.307	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+17.311	PD071[FWD] in=61 out=64 len=5
+17.332	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+17.507	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+17.511	PD072[FWD] in=61 out=64 len=5
+17.545	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+17.707	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+17.711	PD073[FWD] in=61 out=64 len=5
+17.732	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+17.920	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+17.923	PD074[FWD] in=61 out=64 len=5
+17.945	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+18.132	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+18.136	PD075[FWD] in=61 out=64 len=5
+18.157	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+18.320	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+18.323	PD076[FWD] in=61 out=64 len=5
+18.345	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+18.520	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+18.523	PD077[FWD] in=61 out=64 len=5
+18.545	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+18.719	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+18.723	PD078[FWD] in=61 out=64 len=5
+18.745	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+18.920	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+18.924	PD079[FWD] in=61 out=64 len=5
+18.944	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+19.132	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+19.136	PD080[FWD] in=61 out=64 len=5
+19.157	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+19.320	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+19.324	PD081[FWD] in=61 out=64 len=5
+19.345	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+19.519	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+19.524	PD082[FWD] in=61 out=64 len=5
+19.545	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+19.720	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+19.724	PD083[FWD] in=61 out=64 len=5
+19.745	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+19.919	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+19.923	PD084[FWD] in=61 out=64 len=5
+19.945	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+20.119	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+20.123	PD085[FWD] in=61 out=64 len=5
+20.145	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+20.319	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+20.323	PD086[FWD] in=61 out=64 len=5
+20.344	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+20.519	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+20.523	PD087[FWD] in=61 out=64 len=5
+20.558	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+20.719	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+20.724	PD088[FWD] in=61 out=64 len=5
+20.745	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+20.919	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+20.923	PD089[FWD] in=61 out=64 len=5
+20.944	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+21.102	[Connected]
+21.105	addr:01:**:**:**:05:62, conn_id:02
+21.107	[ACore] sle adv cbk in, event:7 status:0
+21.119	[sle uart server] connect state changed callback conn_id:0x02, conn_state:0x1, pair_state:0x1,         disc_reason:0x0
+21.124	[sle uart server] connect state changed callback addr:01:**:**:**:05:a138b8
+21.130	[sle uart server] [+] conn_id:0x02, total:3
+21.132	[PORT] server up ...62 conn:2
+21.138	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+21.143	[sle uart server] set_local_addr tail:63 ret:0x0
+21.149	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+21.157	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+21.163	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+21.166	[sle uart server] data.announce_data_len = 6
+21.172	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+21.177	[sle uart server] local_name_len = 15
+21.185	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+21.188	[sle uart server] data.seek_rsp_data_len = 20
+21.202	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+21.205	[sle uart server] set announce data success.
+21.208	[ACore] sle start announce in, adv_id:1
+21.213	[ACore] sle adv cbk in, event:0 status:0
+21.216	[ACore] sle adv cbk in, event:1 status:0
+21.218	[ACore] sle adv cbk in, event:2 status:0
+21.224	[ACore] sle adv cbk in, event:3 status:0
+21.227	[sle uart server] sle announce terminal callback id:01
+21.235	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+21.238	PD090[FWD] in=61 out=64 len=5
+21.244	[sle uart server] sle announce enable callback id:01, state:0
+21.257	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+21.319	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+21.323	PD091[FWD] in=61 out=64 len=5
+21.345	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+21.450	[sle uart server] node addr: mac_ret:0x80006001 fixed tail:040563
+21.453	[sle uart server] set_local_addr tail:63 ret:0x0
+21.459	[sle uart server] sle_uart_local addr: 0x01 0x02 0x03 0x04 0x05 0x63
+21.467	[ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 18
+21.472	[ACore] sle set announce param, own addr:0x01:**:**:**:05:63
+21.478	[sle uart server] data.announce_data_len = 6
+21.483	[sle uart server] data.announce_data: 0x01 0x02 0x01 0x02 0x02 0x00
+21.486	[sle uart server] local_name_len = 15
+21.497	[sle uart server] local_name: 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+21.500	[sle uart server] data.seek_rsp_data_len = 20
+21.511	[sle uart server] data.seek_rsp_data: 0x0c 0x02 0x0a 0x10 0x0b 0x73 0x6c 0x65 0x5f 0x75 0x61 0x72 0x74 0x5f 0x73 0x65 0x72 0x76 0x65 0x72
+21.517	[sle uart server] set announce data success.
+21.520	[ACore] sle start announce in, adv_id:1
+21.528	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+21.531	PD092[FWD] in=61 out=64 len=5
+21.536	[sle uart server] start_announce ret:8000600a
+21.539	[sle uart server] restart announce try 1 fail :8000600a
+21.545	[sle uart server] restart announce end, ret:0x8000600a, try:1
+21.550	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+21.720	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+21.723	PD093[FWD] in=61 out=64 len=5
+21.745	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+21.920	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+21.924	PD094[FWD] in=61 out=64 len=5
+21.944	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+22.133	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+22.136	PD095[FWD] in=61 out=64 len=5
+22.150	APP|[SYS INFO] mem: used:107688, free:258652; log: drop/all[0/5], at_recv 0.
+22.157	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+22.332	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+22.336	PD096[FWD] in=61 out=64 len=5
+22.357	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+22.533	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+22.536	PD097[FWD] in=61 out=64 len=5
+22.557	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+22.733	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+22.736	PD098[FWD] in=61 out=64 len=5
+22.757	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+22.932	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+22.936	PD099[FWD] in=61 out=64 len=5
+22.957	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+23.132	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+23.136	PD100[FWD] in=61 out=64 len=5
+23.170	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+23.306	[sle uart server] ssaps ssaps_mtu_changed_cbk callback server_id:0, conn_id:2, mtu_size:fb, status:0
+23.332	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+23.336	PD101[FWD] in=61 out=64 len=5
+23.357	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+23.532	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+23.536	PD102[FWD] in=61 out=64 len=5
+23.557	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+23.732	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+23.736	PD103[FWD] in=61 out=64 len=5
+23.757	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+23.932	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+23.936	PD104[FWD] in=61 out=64 len=5
+23.957	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+24.132	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+24.136	PD105[FWD] in=61 out=64 len=5
+24.157	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+24.332	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+24.336	PD106[FWD] in=61 out=64 len=5
+24.357	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+24.532	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+24.536	PD107[FWD] in=61 out=64 len=5
+24.557	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+24.732	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+24.736	PD108[FWD] in=61 out=64 len=5
+24.782	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+24.932	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+24.936	PD109[FWD] in=61 out=64 len=5
+24.970	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+25.132	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+25.136	PD110[FWD] in=61 out=64 len=5
+25.157	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+25.344	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+25.348	PD111[FWD] in=61 out=64 len=5
+25.370	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+25.544	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+25.548	PD112[FWD] in=61 out=64 len=5
+25.570	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+25.744	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+25.748	PD113[FWD] in=61 out=64 len=5
+25.770	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+25.945	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+25.948	PD114[FWD] in=61 out=64 len=5
+25.970	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+26.145	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+26.148	PD115[FWD] in=61 out=64 len=5
+26.170	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+26.344	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+26.348	PD116[FWD] in=61 out=64 len=5
+26.369	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+26.544	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+26.548	PD117[FWD] in=61 out=64 len=5
+26.570	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+26.745	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+26.748	PD118[FWD] in=61 out=64 len=5
+26.769	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+26.944	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+26.948	PD119[FWD] in=61 out=64 len=5
+26.970	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+27.144	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+27.148	PD120[FWD] in=61 out=64 len=5
+27.170	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+27.344	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+27.348	PD121[FWD] in=61 out=64 len=5
+27.370	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+27.545	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+27.549	PD122[FWD] in=61 out=64 len=5
+27.570	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+27.744	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+27.748	PD123[FWD] in=61 out=64 len=5
+27.769	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+27.944	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+27.948	PD124[FWD] in=61 out=64 len=5
+27.982	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+28.144	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+28.148	PD125[FWD] in=61 out=64 len=5
+28.170	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+28.344	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+28.348	PD126[FWD] in=61 out=64 len=5
+28.370	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+28.544	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+28.548	PD127[FWD] in=61 out=64 len=5
+28.569	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+28.744	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+28.748	PD128[FWD] in=61 out=64 len=5
+28.769	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+28.957	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+28.961	PD129[FWD] in=61 out=64 len=5
+28.982	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+29.157	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+29.161	PD130[FWD] in=61 out=64 len=5
+29.182	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+29.357	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+29.361	PD131[FWD] in=61 out=64 len=5
+29.395	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+29.557	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+29.561	PD132[FWD] in=61 out=64 len=5
+29.568	[PORT] stat n2: 64/1/1 62/1/2 61/1/0 seek:0 pend:10
+29.595	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+29.757	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+29.761	PD133[FWD] in=61 out=64 len=5
+29.782	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+29.969	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+29.973	PD134[FWD] in=61 out=64 len=5
+29.994	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+30.157	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+30.161	PD135[FWD] in=61 out=64 len=5
+30.194	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+30.357	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+30.361	PD136[FWD] in=61 out=64 len=5
+30.382	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+30.557	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+30.561	PD137[FWD] in=61 out=64 len=5
+30.582	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+30.756	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+30.761	PD138[FWD] in=61 out=64 len=5
+30.782	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+30.957	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+30.961	PD139[FWD] in=61 out=64 len=5
+30.982	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+31.157	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+31.161	PD140[FWD] in=61 out=64 len=5
+31.182	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+31.357	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+31.361	PD141[FWD] in=61 out=64 len=5
+31.395	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+31.557	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+31.561	PD142[FWD] in=61 out=64 len=5
+31.595	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+31.757	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+31.761	PD143[FWD] in=61 out=64 len=5
+31.782	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+31.957	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+31.961	PD144[FWD] in=61 out=64 len=5
+31.983	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+32.151	APP|[SYS INFO] mem: used:107588, free:258752; log: drop/all[0/6], at_recv 0.
+32.169	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+32.174	PD145[FWD] in=61 out=64 len=5
+32.195	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+32.356	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+32.361	PD146[FWD] in=61 out=64 len=5
+32.382	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+32.569	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+32.573	PD147[FWD] in=61 out=64 len=5
+32.595	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+32.769	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+32.773	PD148[FWD] in=61 out=64 len=5
+32.794	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+32.969	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+32.973	PD149[FWD] in=61 out=64 len=5
+32.994	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+33.169	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+33.173	PD150[FWD] in=61 out=64 len=5
+33.194	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+33.369	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+33.373	PD151[FWD] in=61 out=64 len=5
+33.394	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+33.569	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+33.573	PD152[FWD] in=61 out=64 len=5
+33.594	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+33.769	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+33.773	PD153[FWD] in=61 out=64 len=5
+33.794	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+33.969	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+33.973	PD154[FWD] in=61 out=64 len=5
+33.995	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+34.169	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+34.173	PD155[FWD] in=61 out=64 len=5
+34.194	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+34.369	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+34.373	PD156[FWD] in=61 out=64 len=5
+34.395	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+34.569	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+34.573	PD157[FWD] in=61 out=64 len=5
+34.607	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+34.770	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+34.774	PD158[FWD] in=61 out=64 len=5
+34.795	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+34.969	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+34.973	PD159[FWD] in=61 out=64 len=5
+34.995	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+35.182	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+35.186	PD160[FWD] in=61 out=64 len=5
+35.219	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+35.369	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+35.373	PD161[FWD] in=61 out=64 len=5
+35.407	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+35.582	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+35.586	PD162[FWD] in=61 out=64 len=5
+35.607	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+35.782	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+35.786	PD163[FWD] in=61 out=64 len=5
+35.807	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+35.982	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+35.985	PD164[FWD] in=61 out=64 len=5
+36.007	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+36.182	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+36.186	PD165[FWD] in=61 out=64 len=5
+36.207	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+36.382	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+36.386	PD166[FWD] in=61 out=64 len=5
+36.407	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+36.582	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+36.586	PD167[FWD] in=61 out=64 len=5
+36.619	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+36.782	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+36.786	PD168[FWD] in=61 out=64 len=5
+36.807	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+36.982	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+36.986	PD169[FWD] in=61 out=64 len=5
+37.007	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+37.181	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+37.185	PD170[FWD] in=61 out=64 len=5
+37.207	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+37.383	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+37.386	PD171[FWD] in=61 out=64 len=5
+37.407	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+37.582	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+37.586	PD172[FWD] in=61 out=64 len=5
+37.607	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+37.782	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+37.786	PD173[FWD] in=61 out=64 len=5
+37.807	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+37.982	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+37.986	PD174[FWD] in=61 out=64 len=5
+38.007	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+38.182	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+38.186	PD175[FWD] in=61 out=64 len=5
+38.207	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+38.382	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+38.386	PD176[FWD] in=61 out=64 len=5
+38.407	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+38.582	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+38.586	PD177[FWD] in=61 out=64 len=5
+38.620	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+38.782	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+38.786	PD178[FWD] in=61 out=64 len=5
+38.807	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+38.994	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+38.998	PD179[FWD] in=61 out=64 len=5
+39.019	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+39.194	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+39.198	PD180[FWD] in=61 out=64 len=5
+39.219	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+39.394	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+39.398	PD181[FWD] in=61 out=64 len=5
+39.419	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+39.594	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+39.598	PD182[FWD] in=61 out=64 len=5
+39.619	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+39.794	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+39.798	PD183[FWD] in=61 out=64 len=5
+39.819	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+39.994	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+39.998	PD184[FWD] in=61 out=64 len=5
+40.019	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+40.194	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+40.198	PD185[FWD] in=61 out=64 len=5
+40.232	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+40.394	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+40.398	PD186[FWD] in=61 out=64 len=5
+40.419	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+40.594	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+40.598	PD187[FWD] in=61 out=64 len=5
+40.619	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+40.794	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+40.798	PD188[FWD] in=61 out=64 len=5
+40.820	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+40.994	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+40.998	PD189[FWD] in=61 out=64 len=5
+41.032	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+41.194	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+41.198	PD190[FWD] in=61 out=64 len=5
+41.219	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+41.394	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+41.398	PD191[FWD] in=61 out=64 len=5
+41.419	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+41.594	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+41.598	PD192[FWD] in=61 out=64 len=5
+41.619	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+41.794	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+41.798	PD193[FWD] in=61 out=64 len=5
+41.819	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+41.994	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+41.998	PD194[FWD] in=61 out=64 len=5
+42.019	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+42.028	[PORT] stat n2: 64/1/1 62/1/2 61/1/0 seek:0 pend:10
+42.151	APP|[SYS INFO] mem: used:107432, free:258908; log: drop/all[0/6], at_recv 0.
+42.206	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+42.210	PD195[FWD] in=61 out=64 len=5
+42.244	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+42.406	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+42.410	PD196[FWD] in=61 out=64 len=5
+42.444	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+42.606	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+42.610	PD197[FWD] in=61 out=64 len=5
+42.632	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+42.806	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+42.810	PD198[FWD] in=61 out=64 len=5
+42.845	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+43.006	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+43.010	PD199[FWD] in=61 out=64 len=5
+43.032	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+43.206	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+43.210	PD200[FWD] in=61 out=64 len=5
+43.232	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+43.407	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+43.411	PD201[FWD] in=61 out=64 len=5
+43.432	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+43.606	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+43.610	PD202[FWD] in=61 out=64 len=5
+43.632	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+43.807	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+43.811	PD203[FWD] in=61 out=64 len=5
+43.832	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+44.006	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+44.010	PD204[FWD] in=61 out=64 len=5
+44.032	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+44.206	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+44.210	PD205[FWD] in=61 out=64 len=5
+44.232	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+44.406	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+44.410	PD206[FWD] in=61 out=64 len=5
+44.432	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+44.606	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+44.610	PD207[FWD] in=61 out=64 len=5
+44.632	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+44.806	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+44.810	PD208[FWD] in=61 out=64 len=5
+44.832	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+45.018	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+45.023	PD209[FWD] in=61 out=64 len=5
+45.044	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+45.219	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+45.223	PD210[FWD] in=61 out=64 len=5
+45.244	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+45.419	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+45.423	PD211[FWD] in=61 out=64 len=5
+45.444	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+45.619	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+45.623	PD212[FWD] in=61 out=64 len=5
+45.644	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+45.819	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+45.823	PD213[FWD] in=61 out=64 len=5
+45.844	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+46.019	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+46.022	PD214[FWD] in=61 out=64 len=5
+46.044	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+46.219	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+46.223	PD215[FWD] in=61 out=64 len=5
+46.245	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+46.419	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+46.423	PD216[FWD] in=61 out=64 len=5
+46.444	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+46.632	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+46.636	PD217[FWD] in=61 out=64 len=5
+46.657	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+46.819	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+46.823	PD218[FWD] in=61 out=64 len=5
+46.857	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+47.019	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+47.023	PD219[FWD] in=61 out=64 len=5
+47.044	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+47.219	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+47.223	PD220[FWD] in=61 out=64 len=5
+47.244	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+47.419	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+47.423	PD221[FWD] in=61 out=64 len=5
+47.444	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+47.618	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+47.623	PD222[FWD] in=61 out=64 len=5
+47.657	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+47.831	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+47.835	PD223[FWD] in=61 out=64 len=5
+47.857	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+48.031	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+48.035	PD224[FWD] in=61 out=64 len=5
+48.057	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+48.231	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+48.235	PD225[FWD] in=61 out=64 len=5
+48.257	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+48.431	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+48.435	PD226[FWD] in=61 out=64 len=5
+48.457	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+48.632	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+48.635	PD227[FWD] in=61 out=64 len=5
+48.656	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+48.831	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+48.835	PD228[FWD] in=61 out=64 len=5
+48.869	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+49.031	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+49.035	PD229[FWD] in=61 out=64 len=5
+49.057	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+49.231	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+49.236	PD230[FWD] in=61 out=64 len=5
+49.257	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+49.431	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+49.435	PD231[FWD] in=61 out=64 len=5
+49.457	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+49.631	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+49.635	PD232[FWD] in=61 out=64 len=5
+49.657	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+49.831	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+49.835	PD233[FWD] in=61 out=64 len=5
+49.869	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+50.031	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+50.035	PD234[FWD] in=61 out=64 len=5
+50.057	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+50.231	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+50.235	PD235[FWD] in=61 out=64 len=5
+50.257	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+50.431	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+50.435	PD236[FWD] in=61 out=64 len=5
+50.457	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+50.631	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+50.635	PD237[FWD] in=61 out=64 len=5
+50.670	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+50.831	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+50.835	PD238[FWD] in=61 out=64 len=5
+50.857	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+51.031	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+51.035	PD239[FWD] in=61 out=64 len=5
+51.057	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+51.243	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+51.247	PD240[FWD] in=61 out=64 len=5
+51.269	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+51.444	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+51.447	PD241[FWD] in=61 out=64 len=5
+51.469	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+51.644	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+51.648	PD242[FWD] in=61 out=64 len=5
+51.669	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+51.844	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+51.847	PD243[FWD] in=61 out=64 len=5
+51.869	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+52.043	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+52.047	PD244[FWD] in=61 out=64 len=5
+52.069	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+52.151	APP|[SYS INFO] mem: used:107592, free:258748; log: drop/all[0/6], at_recv 0.
+52.243	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+52.247	PD245[FWD] in=61 out=64 len=5
+52.269	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+52.443	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+52.448	PD246[FWD] in=61 out=64 len=5
+52.469	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+52.643	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+52.647	PD247[FWD] in=61 out=64 len=5
+52.669	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+52.844	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+52.847	PD248[FWD] in=61 out=64 len=5
+52.869	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+53.044	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+53.047	PD249[FWD] in=61 out=64 len=5
+53.069	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+53.243	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+53.247	PD250[FWD] in=61 out=64 len=5
+53.269	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+53.444	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+53.447	PD251[FWD] in=61 out=64 len=5
+53.469	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+53.643	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+53.647	PD252[FWD] in=61 out=64 len=5
+53.669	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+53.844	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+53.847	PD253[FWD] in=61 out=64 len=5
+53.869	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+54.043	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+54.047	PD254[FWD] in=61 out=64 len=5
+54.069	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+54.243	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+54.247	PD255[FWD] in=61 out=64 len=5
+54.269	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+54.444	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+54.447	PD256[FWD] in=61 out=64 len=5
+54.469	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+54.644	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+54.647	PD257[FWD] in=61 out=64 len=5
+54.682	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+54.856	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+54.861	PD258[FWD] in=61 out=64 len=5
+54.882	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+55.056	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+55.060	PD259[FWD] in=61 out=64 len=5
+55.095	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+55.256	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+55.260	PD260[FWD] in=61 out=64 len=5
+55.282	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+55.456	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+55.460	PD261[FWD] in=61 out=64 len=5
+55.507	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+55.657	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+55.660	PD262[FWD] in=61 out=64 len=5
+55.682	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+55.856	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+55.860	PD263[FWD] in=61 out=64 len=5
+55.882	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+56.056	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+56.060	PD264[FWD] in=61 out=64 len=5
+56.081	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+56.099	[PORT] stat n2: 64/1/1 62/1/2 61/1/0 seek:0 pend:10
+56.256	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+56.260	PD265[FWD] in=61 out=64 len=5
+56.281	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+56.456	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+56.460	PD266[FWD] in=61 out=64 len=5
+56.482	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+56.656	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+56.660	PD267[FWD] in=61 out=64 len=5
+56.682	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+56.856	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+56.860	PD268[FWD] in=61 out=64 len=5
+56.881	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+57.056	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+57.060	PD269[FWD] in=61 out=64 len=5
+57.082	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+57.256	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+57.260	PD270[FWD] in=61 out=64 len=5
+57.282	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+57.456	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+57.460	PD271[FWD] in=61 out=64 len=5
+57.482	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+57.656	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+57.660	PD272[FWD] in=61 out=64 len=5
+57.694	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+57.868	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+57.872	PD273[FWD] in=61 out=64 len=5
+57.894	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+58.068	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+58.073	PD274[FWD] in=61 out=64 len=5
+58.094	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11
+58.268	[sle uart server] ssaps write request callback cbk server_id:1, conn_id:0, handle:11, status:0
+58.272	PD275[FWD] in=61 out=64 len=5
+58.294	[FWD] write cfm client:0 conn:1 status:0x0 handle:0x11

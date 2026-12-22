@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>星闪 Mesh 八板拓扑</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--muted:#9fb0d0;--green:#3ce6a3;--yellow:#ffd166;--red:#ff6b6b}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:var(--bg);color:#e9eefc;font-family:Arial,"Microsoft YaHei",sans-serif;overflow:hidden}
+#wrap,#canvasWrap{width:100%;height:100%;position:relative}canvas{width:100%;height:100%;display:block}
+#telemetry{position:absolute;left:22px;top:18px;color:#8798b8;font:12px Consolas,"Microsoft YaHei",monospace;letter-spacing:.2px;pointer-events:none}
+#data-note{position:absolute;right:18px;bottom:12px;color:#7183a6;font-size:10px;letter-spacing:.4px;pointer-events:none}
+#panel[hidden],#runtime[hidden]{display:none!important}
+#panel{display:none}.card,.mode-row,.tools,.metric-grid,.metric,.status-list,.legend,.footnote,.h,.v{display:none}
+button{display:none}
+</style>
+</head>
+<body>
+<main id="wrap">
+  <section id="canvasWrap"><canvas id="c" aria-label="Mesh网络拓扑图"></canvas><div id="telemetry">RTT -- ms　切换 -- ms</div><div id="data-note">演示数据</div></section>
+  <aside id="panel" hidden aria-hidden="true">
+    <div id="runtime"><span id="headline"></span><span id="clock"></span></div>
+    <div class="card"><div class="h">演示场景 <span class="muted" id="scenarioLabel">原始传输</span></div>
+      <div class="mode-row">
+        <button class="mode-btn active" data-mode="normal" title="鼠标滚轮按下 MB3">原始传输 <span class="key">MB3</span></button>
+        <button class="mode-btn" data-mode="g1fail" title="鼠标侧键 MB4">1节点失灵 <span class="key">MB4</span></button>
+        <button class="mode-btn" data-mode="obstruct" title="鼠标侧键 MB5">1↔3 遮挡 <span class="key">MB5</span></button>
+      </div>
+      <div class="tools"><button class="tool-btn" id="pauseBtn" title="空格">暂停动态 <span class="kbd">Space</span></button><button class="tool-btn" id="resetBtn" title="R">恢复初始 <span class="kbd">R</span></button><button class="tool-btn" id="fullBtn" title="F">全屏 <span class="kbd">F</span></button></div>
+    </div>
+    <div class="card"><div class="h">当前业务路径 <span class="good" id="pathState">稳定传输</span></div><div class="v" id="path">--</div></div>
+    <div class="metric-grid">
+      <div class="metric"><div class="label">端到端路由时延</div><div class="value" id="latency">-- ms</div></div>
+      <div class="metric"><div class="label">最近切换用时</div><div class="value" id="switchTime">-- ms</div></div>
+      <div class="metric"><div class="label">有效链路 RSSI</div><div class="value" id="rssi">-- dBm</div></div>
+      <div class="metric"><div class="label">演示业务速率</div><div class="value" id="rate">-- Mbps</div></div>
+    </div>
+    <div class="card"><div class="h">切换与链路</div><div class="v" id="switch">--</div></div>
+    <div class="card"><div class="h">节点状态 <span class="muted">动态刷新</span></div><div class="status-list" id="nodes">--</div></div>
+    <div class="card"><div class="h">UDP 业务统计</div><div class="v" id="udp">--</div></div>
+    <div class="card"><div class="h">图例与快捷键</div><div class="legend"><span class="good">● 在线</span><span class="warn">▲ 恢复/弱链路</span><span class="bad">● 故障</span><br><span style="color:#3ce6a3">━━ 当前业务路径</span>　<span class="muted">┄┄ 无线候选</span><br><span class="kbd">1</span> 原始　<span class="kbd">2</span> 1节点失灵　<span class="kbd">3</span> 遮挡　<span class="kbd">Space</span> 暂停　<span class="kbd">F</span> 全屏</div></div>
+    <div class="footnote">所有RSSI、时延、流量和链路状态均为实时生成的演示数据，仅用于汇报彩排，不代表实机测量结果。</div>
+  </aside>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+const ids=['Tt','G1','T1','G2','T2','G3','T3','Tr'];
+// Portrait reference-map coordinates, matching the existing topology view.
+const pos={Tt:[194,638],G1:[145,441],T1:[91,442],G2:[289,442],T2:[241,442],G3:[169,236],T3:[220,236],Tr:[193,53]};
+const edges=[['Tt','G1','wireless'],['Tt','G2','wireless'],['G1','T1','wired'],['G1','T2','wireless'],['T1','G3','wireless'],['T2','G2','wired'],['G2','T3','wireless'],['T3','G3','wired'],['G3','Tr','wireless']];
+const paths={normal:['Tt','G1','T1','G3','Tr'],g1fail:['Tt','G2','T3','G3','Tr'],obstruct:['Tt','G1','T2','G2','T3','G3','Tr']};
+const names={normal:'原始传输',g1fail:'1节点失灵（G1主节点断电）',obstruct:'1↔3遮挡（T1—G3链路衰减）'};
+const edgeRssi={'G1|Tt':-48,'G2|Tt':-58,'G1|T2':-61,'G3|T1':-46,'G2|T3':-51,'G3|Tr':-45};
+let mode='normal',route=[...paths.normal],previousRoute=[...paths.normal],transition=null,paused=false,lastFrame=performance.now(),lastMetric=0,elapsed=0,latency=24,switchMs=682,rssi=-48,rate=5.8,rx=184220,tx=181734,drops=0,packets=[],phase=0;
+const $=id=>document.getElementById(id),now=()=>Date.now()/1000;
+function size(){const rect=canvas.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function graphScale(){return Math.min(canvas.clientWidth/390,canvas.clientHeight/706)}
+function xy(id){const s=graphScale(),ox=(canvas.clientWidth-390*s)/2,oy=(canvas.clientHeight-706*s)/2;return [ox+pos[id][0]*s,oy+pos[id][1]*s]}
+function pair(a,b){return [a,b].sort().join('|')}
+function activePairs(path=route){const s=new Set();for(let i=0;i<path.length-1;i++)s.add(pair(path[i],path[i+1]));return s}
+function block(ids,label){const s=graphScale(),a=xy(ids[0]),b=xy(ids[1]),x=Math.min(a[0],b[0])-48*s,y=Math.min(a[1],b[1])-50*s,w=Math.abs(a[0]-b[0])+96*s,h=Math.abs(a[1]-b[1])+100*s;ctx.save();ctx.strokeStyle='#42547c';ctx.lineWidth=1.5*s;ctx.setLineDash([7*s,6*s]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);ctx.fillStyle='#8193b8';ctx.font=`${13*s}px Arial`;ctx.fillText(label,x+8*s,y+18*s);ctx.restore()}
+function failedLink(a,b){return (mode==='g1fail'&&pair(a,b)==='G1|Tt')||(mode==='obstruct'&&pair(a,b)==='G3|T1'&&transition?.stage!=='restored')}
+function effectiveRoute(){return transition&&transition.stage!=='done'?transition.old:route}
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight,s=graphScale();if(!w||!h)return;ctx.clearRect(0,0,w,h);block(['G1','T1'],'B1');block(['G2','T2'],'B2');block(['G3','T3'],'B3');
+ const shown=effectiveRoute(),ap=activePairs(shown),moving=activePairs(route);
+ for(const [a,b,type] of edges){const A=xy(a),B=xy(b),key=pair(a,b),active=ap.has(key),isBad=failedLink(a,b);ctx.save();ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineWidth=(active?5:(isBad?3:2))*s;ctx.strokeStyle=isBad?'#ff6b6b':active?'#3ce6a3':type==='wired'?'#60769e':'#364866';ctx.setLineDash(isBad?[8*s,6*s]:(active?[]:(type==='wireless'?[7*s,6*s]:[])));ctx.stroke();ctx.setLineDash([]);
+ if(active&&!transition){const t=(elapsed*.25)%1;const px=A[0]+(B[0]-A[0])*t,py=A[1]+(B[1]-A[1])*t;ctx.beginPath();ctx.arc(px,py,4*s,0,Math.PI*2);ctx.fillStyle='#d5fff0';ctx.shadowColor='#3ce6a3';ctx.shadowBlur=12*s;ctx.fill();ctx.shadowBlur=0}
+ const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;ctx.font=`${10*s}px Arial`;ctx.fillStyle=active?'#bfffe6':'#7183a6';ctx.textAlign='left';ctx.fillText(type==='wired'?'ETH':`SL ${Math.round(edgeRssi[key]??-53)} dBm`,mx+5*s,my-5*s);
+ if(isBad){ctx.beginPath();ctx.arc(mx,my,(11+Math.sin(elapsed*5)*2)*s,0,Math.PI*2);ctx.strokeStyle='#ff6b6b';ctx.lineWidth=1.5*s;ctx.stroke();ctx.fillStyle='#ffb3b3';ctx.font=`${10*s}px Arial`;ctx.fillText(mode==='g1fail'?'断电':'遮挡',mx+10*s,my+15*s)}ctx.restore()}
+ for(const id of ids){const [x,y]=xy(id),status=nodeStatus(id),c=status.color;ctx.save();ctx.beginPath();ctx.arc(x,y,29*s,0,Math.PI*2);ctx.fillStyle=c.fill;ctx.fill();ctx.lineWidth=3*s;ctx.strokeStyle=c.stroke;ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font=`bold ${15*s}px Arial`;ctx.fillText(id,x,y+5*s);ctx.font=`${11*s}px Arial`;ctx.fillStyle='#aab9d7';let label=status.label||'';if(id[0]==='T'&&['Tt','T1','T2','T3','Tr'].includes(id)){const target=id==='Tt'?(mode==='g1fail'?'G2':'G1'):id==='T1'?'G3':id==='T2'?'G1':id==='T3'?'G2':'G3';label+=` → ${target}`}ctx.fillText(label,x,y+45*s);ctx.restore()}
+ // Nodes are selectable for a short identity / link hint.
+}
+function nodeStatus(id){const good={fill:'#1e7d59',stroke:'#69e7a5'},warn={fill:'#6d5620',stroke:'#ffd166'},bad={fill:'#552d3a',stroke:'#ff6b6b'};if(mode==='g1fail'&&id==='G1')return{color:bad,label:'失联'};if(mode==='obstruct'&&id==='T1')return{color:warn,label:'弱链路'};if(transition&&transition.stage!=='done'&&['Tt','G1'].includes(id))return{color:warn,label:'切换中'};return{color:good,label:''}}
+function setMode(next){if(!paths[next])return;
+ if(mode===next&&!transition)return;const old=[...route],target=[...paths[next]],from=mode;mode=next;previousRoute=old;transition={stage:'switching',start:performance.now(),duration:next==='g1fail'?2900:next==='obstruct'?2200:1600,old,target,from,to:next};$('scenarioLabel').textContent=names[next];document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===next));$('pathState').textContent=next==='normal'?'恢复主路径中':'链路重构中';$('pathState').className='warn';$('switch').textContent=`${names[next]}\n正在进行模拟检测与路由切换…`;if(next==='g1fail')edgeRssi['G1|Tt']=-92;if(next==='obstruct')edgeRssi['G3|T1']=-82;draw();}
+function reset(){mode='normal';route=[...paths.normal];transition=null;edgeRssi['G1|Tt']=-48;edgeRssi['G3|T1']=-46;switchMs=682;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode==='normal'));$('scenarioLabel').textContent=names.normal;$('pathState').textContent='稳定传输';$('pathState').className='good';draw();updateText()}
+function updateTransition(t){if(!transition)return;const p=Math.min(1,(t-transition.start)/transition.duration);if(p>=1){route=[...transition.target];switchMs=Math.round(transition.duration+(Math.random()*420-170));transition=null;$('pathState').textContent='稳定传输';$('pathState').className='good';return}if(p>.88)transition.stage='restored'}
+function jitter(v,step,min,max){return Math.max(min,Math.min(max,v+(Math.random()-.5)*step))}
+function updateMetrics(dt){if(paused)return;elapsed+=dt;phase+=dt;if(phase>.42){phase=0;for(const k of Object.keys(edgeRssi)){if(mode==='g1fail'&&k==='G1|Tt')edgeRssi[k]=-92;else if(mode==='obstruct'&&k==='G3|T1')edgeRssi[k]=jitter(edgeRssi[k],2.2,-89,-80);else edgeRssi[k]=jitter(edgeRssi[k],1.8,-67,-40)}const active=activePairs(route);const vals=Object.entries(edgeRssi).filter(([k])=>active.has(k)).map(([,v])=>v);rssi=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):-68;const hopCount=Math.max(1,route.length-1);latency=jitter(9+hopCount*4.1+(transition?13:0),5,11,86);rate=jitter((mode==='normal'?6.2:mode==='g1fail'?5.2:4.8)+(transition?-.8:0),.65,2.4,7.4);rx+=Math.floor(60+Math.random()*90);tx+=Math.floor(58+Math.random()*90);if(transition&&Math.random()<.3)drops+=Math.floor(Math.random()*3);if(!transition&&Math.random()<.02)drops++}}
+function text(){const flow=route.join('  →  ');$('path').textContent=transition?`${transition.old.join(' → ')}\n⇢ 正在重构\n${transition.target.join(' → ')}`:flow;$('latency').textContent=transition?'切换中':`${Math.round(latency)} ms`;$('switchTime').textContent=`${switchMs} ms`;$('rssi').textContent=`${rssi} dBm`;$('rate').textContent=`${rate.toFixed(1)} Mbps`;$('telemetry').textContent=transition?'路由切换中':`RTT ${Math.round(latency)} ms　切换 ${switchMs} ms`;
+ const reason=mode==='normal'?'全链路健康，业务沿主路径稳定转发':mode==='g1fail'?'G1失联确认后，Tt切换至G2备用链路': 'T1—G3 RSSI持续降低，G1分支切至备用路径';$('switch').textContent=`场景：${names[mode]}\n触发条件：${reason}\n链路切换耗时：${switchMs} ms\n端到端往返时延：${Math.round(latency)} ms\nG1分支：${mode==='obstruct'?'BACKUP（遮挡绕行）':'PRIMARY'}  ·  ${transition?'切换中':'稳定'}`;
+ const st=transition?'FAST_SWITCHING':'CONNECTED';const rows=ids.map(id=>{const ns=nodeStatus(id);const mark=ns.color===undefined?'●':ns.color===null?'●':ns.color.stroke==='#ff6b6b'?'●':ns.color.stroke==='#ffd166'?'▲':'●';const link=id==='G1'&&mode==='g1fail'?'RADIO_ERROR':id==='Tt'&&transition?'FAST_SWITCHING':id==='T1'&&mode==='obstruct'?'CONNECTED_WEAK':st;const dp=id==='G1'&&mode==='g1fail'?'DEAD':transition?'RECOVERING':'ALIVE';const nodeRssi=id==='Tt'?edgeRssi[mode==='g1fail'?'G2|Tt':'G1|Tt']:id==='T1'?edgeRssi['G3|T1']:id==='Tr'?edgeRssi['G3|Tr']:id==='T3'?edgeRssi['G2|T3']:null;return `${mark} ${id.padEnd(2)} ${link.padEnd(16)} DP=${dp.padEnd(10)} ${id.startsWith('T')?`RSSI=${nodeRssi==null?'--':Math.round(nodeRssi)} dBm`:''}`}).join('\n');$('nodes').textContent=rows;
+ $('udp').textContent=`Tt: RX=${rx}  TX=${tx}  DROP=${drops}\nG1: RX=${Math.floor(rx*.98)}  TX=${Math.floor(tx*.98)}\nT1: MAX_GAP=${transition?'--':Math.round(latency*1.5)} ms\nTr: RX=${Math.floor(rx*.96)}  TX=${Math.floor(tx*.96)}\n演示速率：${rate.toFixed(1)} Mbps`;
+ $('headline').textContent=`${names[mode]} ｜ 模拟遥测刷新 200 ms ｜ 拓扑路径与参数均为演示数据`;}
+function frame(t){const dt=Math.min(.08,(t-lastFrame)/1000);lastFrame=t;if(!paused){updateTransition(t);updateMetrics(dt);if(t-lastMetric>220){text();lastMetric=t}}draw();$('clock').textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false});requestAnimationFrame(frame)}
+function setPaused(){paused=!paused;$('pauseBtn').innerHTML=paused?'继续动态 <span class="kbd">Space</span>':'暂停动态 <span class="kbd">Space</span>';if(!paused)lastFrame=performance.now()}
+document.querySelectorAll('.mode-btn').forEach(b=>{b.id=b.dataset.mode==='cycle'?'mode-cycle':'';b.addEventListener('click',()=>setMode(b.dataset.mode))});$('pauseBtn').addEventListener('click',setPaused);$('resetBtn').addEventListener('click',reset);$('fullBtn').addEventListener('click',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.());
+window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase();if(k==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();else if(e.code==='Space'){e.preventDefault();setPaused()}});
+const mouseModes={1:'normal',3:'g1fail',4:'obstruct'};
+window.addEventListener('mousedown',e=>{const next=mouseModes[e.button];if(!next)return;e.preventDefault();setMode(next)},true);
+const preventMouseNavigation=e=>{if(Object.prototype.hasOwnProperty.call(mouseModes,e.button))e.preventDefault()};
+window.addEventListener('mouseup',preventMouseNavigation,true);
+window.addEventListener('auxclick',preventMouseNavigation,true);
+window.addEventListener('contextmenu',e=>{if(e.button===3||e.button===4)e.preventDefault()},true);
+canvas.addEventListener('click',e=>{const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,s=graphScale();for(const id of ['G1','Tt']){const p=xy(id);if(Math.hypot(x-p[0],y-p[1])<36*s){setMode(id==='G1'?'g1fail':'normal');return}}const A=xy('T1'),B=xy('G3'),dx=B[0]-A[0],dy=B[1]-A[1],t=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy))),d=Math.hypot(x-(A[0]+t*dx),y-(A[1]+t*dy));if(d<18*s)setMode(mode==='obstruct'?'normal':'obstruct')});
+window.addEventListener('resize',size);size();text();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

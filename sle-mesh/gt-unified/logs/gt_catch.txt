@@ -1,0 +1,27 @@
+﻿# gt catch 2026-11-30T16:13:33.7302831+08:00
+[15.6s] cali_set_cali_done_flag:old[0x0] -> new[0x1]
+
+rf cali OK. time cost:22, ret:0
+[ACore] sle enable cbk in, result:0
+sle enable
+[GT] client cbks registered
+[T1] seek enable status:0
+[sle uart server] [T1] seek started ret:0x0
+[sle uart server] init ok
+
+[15.7s]  0x02 0x0a 0x10 0x0b 0x73
+[T1] target hit, connect ret:0x0
+
+[15.8s] [Connected]
+addr:01:**:**:**:38:61, conn_id:00
+[sle uart server] connect state changed callback conn_id:0x00, conn_state:0x1, pair_state:0x1,         disc_reason:0x0
+[sle uart server] connect state changed callback addr:01:**:**:**:38:a13f84
+[sle uart server] [+] conn_id:0x00, total:1
+[GT] T link conn:0, discover start
+
+[15.8s] ssapc exchange info, conn_id:0, err_code:0
+discovery character cbk in
+discovery character cbk complete in
+[15.8s] 
+[GT] T handle:0x02 conn:0
+

@@ -1,0 +1,4 @@
+﻿# t fresh gt 2026-11-30T16:41:36.2280712+08:00
+[COM12 +7.8s] APP|dbg uart init ok.
+[COM12 +8s] [UPG] upgrade init OK! | APP|init_sle_mac, mac_addr:0x 0,0x 0,0x 0,0x19,0x**,0x**, | APP|init_dev_addr, mac_addr:0x 0,0x16,0x3e,0x2b,0x**,0x**, | xo_trim_temp_comp val:0 0
+[COM12 +8.4s] nnounce enable callback id:01, state:0 | [sle uart server] init ok

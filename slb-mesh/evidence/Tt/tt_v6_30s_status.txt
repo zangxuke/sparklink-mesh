@@ -1,0 +1,8 @@
+node=Tt role=tnode profile=tnode0
+link=CONNECTED active_g=G2 bssid=88:66:55:44:22:00 rssi=-51 ema=-51.0
+radio_ready=True reason=ready private_ioctl=True
+vendor_integrity=True reason=ready
+dataplane=ALIVE peer=G2 failures=0 rtt_ms=25.153 recovery=None last_recovery=None recovery_count=0
+usb_power_guard=True
+udp=RUNNING rx=0 tx=0 drop=0 target=None
+last_switch=G1->G2 success=False trigger_to_connected_ms=None reason=confirmed_hard_failure_direct_known_bssid
